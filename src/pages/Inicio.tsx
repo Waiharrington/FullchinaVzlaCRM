@@ -36,7 +36,11 @@ import {
 } from 'lucide-react'
 import Toast from '../components/Toast'
 import { PageSkeleton } from '../components/PageSkeleton'
-import './Inicio.css'
+import { TruckScene } from '../pedir-v2/TruckScene'
+import '../pedir-v2/street.css'
+import './InicioBase.css'
+import './InicioV2.css'
+import '../styles/fcModal.css'
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, BarElement, ArcElement, Title, Tooltip, Legend, Filler)
 
@@ -85,6 +89,7 @@ const PAYMENT_METHOD_LABELS: Record<string, string> = {
   cash: 'Efectivo', card: 'Tarjeta / Punto', mobile: 'Pago móvil',
   transfer: 'Transferencia', binance: 'Binance', zelle: 'Zelle', other: 'Otro',
 }
+const DISHES = '/optimized/pedir-v2/platos'
 const PAYMENT_COLORS = ['#ef4444', '#f59e0b', '#fbbf24', '#3b82f6', '#a855f7', '#10b981', '#8b5cf6']
 
 function formatAlertDateTime(value: string) {
@@ -208,8 +213,6 @@ export function Inicio() {
   const { bcvRate, nextBcvRate, nextBcvUpdatedAt, updatedAt: bcvUpdatedAt, stale: bcvStale, loading: bcvLoading, refresh: refreshBcv } = useRates()
   const bcvRateDate = bcvUpdatedAt ? dateKeyInTimeZone(new Date(bcvUpdatedAt)) : null
   const isNextBcvRate = Boolean(bcvRateDate && bcvRateDate > dateKeyInTimeZone())
-  const nextBcvRateDate = nextBcvUpdatedAt ? dateKeyInTimeZone(new Date(nextBcvUpdatedAt)) : null
-  const hasFutureBcvRate = Boolean(nextBcvRateDate && nextBcvRateDate > dateKeyInTimeZone())
   const nextBcvRateLabel = nextBcvRate && nextBcvUpdatedAt
     ? `Próxima disponible: $1 = ${formatVes(nextBcvRate)} desde ${formatRateDate(nextBcvUpdatedAt)}.`
     : null
@@ -218,15 +221,7 @@ export function Inicio() {
     : nextBcvRateLabel
       ?? `Próxima tasa pendiente de publicación. Última tasa disponible: ${formatRateDate(bcvUpdatedAt)}.`
   // La píldora muestra solo la tasa; el detalle queda en el globo de ayuda.
-  const bcvShortNote = !bcvRate
-    ? null
-    : bcvStale
-      ? 'guardada'
-      : hasFutureBcvRate && nextBcvRate
-        ? `Próx. ${formatVes(nextBcvRate)}`
-        : isNextBcvRate
-          ? 'próxima'
-          : null
+  const bcvShortNote = bcvRate && bcvStale ? 'guardada' : null
   const [selectedDate, setSelectedDate] = useState(() => dateKeyInTimeZone())
   const selectedDateRef = useRef(selectedDate)
   const changeSelectedDate = (date: string) => {
@@ -859,6 +854,11 @@ export function Inicio() {
   return (
     <div className={`db-page animate-fade-in${notificationsOpen ? ' notifications-open' : ''}`}>
       <header className="db-header">
+        <div className="dv-awning" aria-hidden="true">
+          <span className="dv-roof" />
+          <span className="dv-bulbs">{Array.from({ length: 14 }, (_, i) => <i key={i} />)}</span>
+        </div>
+        <div className="dv-street"><TruckScene /></div>
         <div className="db-header-copy">
           <h1 className="page-title"><Flame size={22} className="page-title-icon" /> ¡Buen día, Chef!</h1>
           <p className="db-greeting-sub">Así marcha Full China hoy.</p>
@@ -926,7 +926,8 @@ export function Inicio() {
             <span>Resumen del día</span><span aria-label={`Fecha seleccionada: ${selectedDayDisplay}`}> · {selectedDayDisplay}</span>
           </div>
           <div className="kpi-row">
-            <div className="kpi-card red">
+            <div className="kpi-card red dv-sales">
+              <img className="dv-sales-dish" src={`${DISHES}/41db2c04.webp`} alt="" />
               <div className="kpi-icon-circle red"><DollarSign size={20} /></div>
               <div className="kpi-data">
                 <span className="kpi-label">VENTAS · {selectedDayDisplay.toLocaleUpperCase('es-VE')}</span>
@@ -955,10 +956,6 @@ export function Inicio() {
               </div>
             </button>
           </div>
-        </div>
-        <div className="kpi-banner-img-wrap">
-          <img src="/optimized/root/kpi-bg-new.png" alt="" className="kpi-banner-img" />
-          <div className="kpi-banner-gradient"></div>
         </div>
       </div>
 
@@ -1115,12 +1112,12 @@ export function Inicio() {
         <div className="db-card db-quick-card">
           <div className="db-card-head"><h3>Acciones rápidas</h3></div>
           <div className="db-quick-grid">
-            {hasAccess('/comandas') && <button className="db-qa-btn" type="button" onClick={() => setActiveQuickAccess('comandas')}><ClipboardList size={20} /><span>Comandas</span></button>}
-            {hasAccess('/caja') && <button className="db-qa-btn" type="button" onClick={() => setActiveQuickAccess('ventas')}><TrendingUp size={20} /><span>Ventas</span></button>}
-            {hasAccess('/menu') && <button className="db-qa-btn" type="button" onClick={() => setActiveQuickAccess('menu')}><UtensilsCrossed size={20} /><span>Menú</span></button>}
-            {hasAccess('/mesas') && <button className="db-qa-btn" type="button" onClick={() => setActiveQuickAccess('mesas')}><CreditCard size={20} /><span>Mesas</span></button>}
-            {hasAccess('/inventario') && <button className="db-qa-btn" type="button" onClick={() => setActiveQuickAccess('inventario')}><AlertTriangle size={20} /><span>Inventario</span></button>}
-            {hasAccess('/clientes') && <button className="db-qa-btn" type="button" onClick={() => setActiveQuickAccess('clientes')}><DollarSign size={20} /><span>Clientes</span></button>}
+            {hasAccess('/comandas') && <button className="db-qa-btn" type="button" onClick={() => setActiveQuickAccess('comandas')}><img src={`${DISHES}/b65fdd1e.webp`} alt="" loading="lazy" /><ClipboardList size={20} /><span>Comandas</span></button>}
+            {hasAccess('/caja') && <button className="db-qa-btn" type="button" onClick={() => setActiveQuickAccess('ventas')}><img src={`${DISHES}/a6d1d84a.webp`} alt="" loading="lazy" /><TrendingUp size={20} /><span>Ventas</span></button>}
+            {hasAccess('/menu') && <button className="db-qa-btn" type="button" onClick={() => setActiveQuickAccess('menu')}><img src={`${DISHES}/41db2c04.webp`} alt="" loading="lazy" /><UtensilsCrossed size={20} /><span>Menú</span></button>}
+            {hasAccess('/mesas') && <button className="db-qa-btn" type="button" onClick={() => setActiveQuickAccess('mesas')}><img src={`${DISHES}/b8e60734.webp`} alt="" loading="lazy" /><CreditCard size={20} /><span>Mesas</span></button>}
+            {hasAccess('/inventario') && <button className="db-qa-btn" type="button" onClick={() => setActiveQuickAccess('inventario')}><img src={`${DISHES}/a79e9da6.webp`} alt="" loading="lazy" /><AlertTriangle size={20} /><span>Inventario</span></button>}
+            {hasAccess('/clientes') && <button className="db-qa-btn" type="button" onClick={() => setActiveQuickAccess('clientes')}><img src={`${DISHES}/d82a1cdc.webp`} alt="" loading="lazy" /><DollarSign size={20} /><span>Clientes</span></button>}
           </div>
         </div>
 
@@ -1214,23 +1211,24 @@ export function Inicio() {
       </div>
 
       {selectedPaymentMethod && createPortal(
-        <div className="db-modal-backdrop" role="presentation" onClick={() => setSelectedPaymentMethod(null)}>
-          <section className="db-modal db-payment-detail-modal" role="dialog" aria-modal="true" aria-labelledby="payment-detail-title" onClick={event => event.stopPropagation()}>
-            <header className="db-modal-header">
-              <div>
-                <span className="db-modal-eyebrow">Cobros del día</span>
+        <div className="db-modal-backdrop fc-modal-backdrop" role="presentation" onClick={() => setSelectedPaymentMethod(null)}>
+          <section className="fc-modal db-payment-detail-modal" role="dialog" aria-modal="true" aria-labelledby="payment-detail-title" onClick={event => event.stopPropagation()}>
+            <header className="fc-modal-head">
+              <img className="fc-modal-art" src="/optimized/pedir-v2/caja.webp" alt="" />
+              <div className="fc-modal-title">
+                <span className="fc-modal-eyebrow">Cobros del día</span>
                 <h2 id="payment-detail-title">{paymentMethodLabel(selectedPaymentMethod)}</h2>
                 <p>Comandas cobradas con este método de pago.</p>
               </div>
-              <button type="button" className="db-modal-close" aria-label="Cerrar detalle de pago" onClick={() => setSelectedPaymentMethod(null)}><X size={18} /></button>
+              <button type="button" className="fc-modal-close" aria-label="Cerrar detalle de pago" onClick={() => setSelectedPaymentMethod(null)}><X size={18} /></button>
             </header>
-            <div className="db-modal-summary">
+            <div className="fc-modal-summary">
               <div><span>Total cobrado</span><MoneyWithBcv usd={paymentMethodDetails.reduce((sum, row) => sum + row.payment.amount, 0)} /></div>
               <div><span>Movimientos</span><strong>{paymentMethodDetails.length}</strong></div>
             </div>
-            <div className="db-modal-list">
-              {paymentMethodDetails.length === 0 ? <div className="db-modal-empty"><CreditCard size={24} /><span>No hay cobros registrados con este método ese día.</span></div> : paymentMethodDetails.map(({ order, payment }) => (
-                <button className={`db-payment-detail-row ${expandedPaymentOrderId === order.id ? 'is-expanded' : ''}`} type="button" key={payment.id} onClick={() => setExpandedPaymentOrderId(current => current === order.id ? null : order.id)} aria-expanded={expandedPaymentOrderId === order.id}>
+            <div className="fc-modal-body">
+              {paymentMethodDetails.length === 0 ? <div className="fc-modal-empty"><img src="/optimized/pedir-v2/wok-mark.webp" alt="" /><span>No hay cobros registrados con este método ese día.</span></div> : paymentMethodDetails.map(({ order, payment }) => (
+                <button className={`fc-ticket ${expandedPaymentOrderId === order.id ? 'is-expanded' : ''}`} type="button" key={payment.id} onClick={() => setExpandedPaymentOrderId(current => current === order.id ? null : order.id)} aria-expanded={expandedPaymentOrderId === order.id}>
                   <div><strong>Comanda #{String(order.orderNumber).padStart(4, '0')}</strong><small>{new Date(payment.createdAt || order.createdAt).toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit', hour12: true })} · {order.customerName}</small>{expandedPaymentOrderId === order.id && <div className="db-order-items-detail"><span className="db-order-items-title">Detalle de la orden</span>{order.items.map(item => <span key={item.id}>{item.quantity} × {formatProductTitle(item.productName)}</span>)}</div>}</div>
                   <MoneyWithBcv usd={payment.amount} className="db-payment-detail-amount" compact />
                 </button>
@@ -1241,21 +1239,22 @@ export function Inicio() {
       )}
 
       {todayOrdersOpen && createPortal(
-        <div className="db-modal-backdrop" role="presentation" onClick={() => setTodayOrdersOpen(false)}>
-          <section className="db-modal db-orders-detail-modal" role="dialog" aria-modal="true" aria-labelledby="today-orders-title" onClick={event => event.stopPropagation()}>
-            <header className="db-modal-header">
-              <div>
-                <span className="db-modal-eyebrow">Resumen · {selectedDayDisplay}</span>
+        <div className="db-modal-backdrop fc-modal-backdrop" role="presentation" onClick={() => setTodayOrdersOpen(false)}>
+          <section className="fc-modal db-orders-detail-modal" role="dialog" aria-modal="true" aria-labelledby="today-orders-title" onClick={event => event.stopPropagation()}>
+            <header className="fc-modal-head">
+              <img className="fc-modal-art" src="/optimized/pedir-v2/caja.webp" alt="" />
+              <div className="fc-modal-title">
+                <span className="fc-modal-eyebrow">Resumen · {selectedDayDisplay}</span>
                 <h2 id="today-orders-title">{isSelectedToday ? 'Comandas de hoy' : 'Comandas del día'}</h2>
                 <p>{ordersOnSelectedDay.length} comandas registradas · desglose por orden.</p>
               </div>
-              <button type="button" className="db-modal-close" aria-label="Cerrar comandas de hoy" onClick={() => setTodayOrdersOpen(false)}><X size={18} /></button>
+              <button type="button" className="fc-modal-close" aria-label="Cerrar comandas de hoy" onClick={() => setTodayOrdersOpen(false)}><X size={18} /></button>
             </header>
-            <div className="db-modal-list db-orders-detail-list">
-              {ordersOnSelectedDay.length === 0 ? <div className="db-modal-empty"><ClipboardList size={24} /><span>No hay comandas registradas ese día.</span></div> : ordersOnSelectedDay.map(order => (
+            <div className="fc-modal-body db-orders-detail-list">
+              {ordersOnSelectedDay.length === 0 ? <div className="fc-modal-empty"><img src="/optimized/pedir-v2/wok-mark.webp" alt="" /><span>No hay comandas registradas ese día.</span></div> : ordersOnSelectedDay.map(order => (
                 <button
                   type="button"
-                  className="db-order-detail-row"
+                  className="fc-ticket"
                   key={order.id}
                   aria-label={`Abrir comanda #${String(order.orderNumber).padStart(4, '0')}`}
                   onClick={() => {
@@ -1268,7 +1267,7 @@ export function Inicio() {
                 </button>
               ))}
             </div>
-            <footer className="db-modal-footer"><button type="button" className="db-modal-secondary" onClick={() => { setTodayOrdersOpen(false); navigate('/comandas') }}><ExternalLink size={14} /> Ver módulo de comandas</button></footer>
+            <footer className="fc-modal-foot"><button type="button" className="fc-modal-action" onClick={() => { setTodayOrdersOpen(false); navigate('/comandas') }}><ExternalLink size={14} /> Ver módulo de comandas</button></footer>
           </section>
         </div>, document.body
       )}

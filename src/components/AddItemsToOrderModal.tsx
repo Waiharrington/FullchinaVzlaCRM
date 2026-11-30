@@ -284,7 +284,7 @@ export function AddItemsToOrderModal({ orderId, orderNumber, onClose, onAdded }:
 
   return createPortal(
     <div className={`aito-overlay ${closing ? 'closing' : ''}`} onClick={requestClose}>
-      <section className="aito-modal" role="dialog" aria-modal="true" aria-label="Agregar productos al pedido" onClick={(e) => e.stopPropagation()}>
+      <section className="aito-modal fc-skin" role="dialog" aria-modal="true" aria-label="Agregar productos al pedido" onClick={(e) => e.stopPropagation()}>
         <header className="aito-header">
           <div>
             <span className="aito-eyebrow">Agregar productos</span>

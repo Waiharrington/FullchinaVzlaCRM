@@ -70,7 +70,7 @@ export function CartSidebar({ mobileCartOpen, embedded, isPhoneViewport, mobileC
 
               <div className="cart-header-badges">
 
-                <span className="cart-badge-type">{ORDER_TYPE_LABELS[orderType].label}</span>
+                <span key={orderType} className="cart-badge-type">{ORDER_TYPE_LABELS[orderType].label}</span>
 
                 <span className="cart-time">{new Date().toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit', hour12: true })}</span>
 
@@ -142,13 +142,13 @@ export function CartSidebar({ mobileCartOpen, embedded, isPhoneViewport, mobileC
 
                         <button className="qty-btn-sm" aria-label={`Restar ${item.productName}`} onClick={() => updateQty(lineKey, -1)}><Minus size={18} /></button>
 
-                        <span className="qty-display">{item.quantity}</span>
+                        <span key={item.quantity} className="qty-display">{item.quantity}</span>
 
                         <button className="qty-btn-sm" aria-label={`Agregar ${item.productName}`} onClick={() => updateQty(lineKey, 1)}><Plus size={18} /></button>
 
                       </div>
 
-                      <MoneyWithBcv usd={item.price * item.quantity} className="cart-item-price" compact />
+                      <MoneyWithBcv key={`price-${item.quantity}`} usd={item.price * item.quantity} className="cart-item-price" compact />
 
                       <button className="cart-item-remove" aria-label={`Eliminar ${item.productName}`} onClick={() => removeFromCart(lineKey)}><Trash2 size={18} /></button>
 
@@ -560,7 +560,7 @@ export function CartSidebar({ mobileCartOpen, embedded, isPhoneViewport, mobileC
 
                     >
 
-                      <span className="divide-payment-icon">{currentPay.icon}</span>
+                      <span key={selectedPaymentTab} className="divide-payment-icon">{currentPay.icon}</span>
 
                       <span className="divide-payment-copy">
 
@@ -584,7 +584,7 @@ export function CartSidebar({ mobileCartOpen, embedded, isPhoneViewport, mobileC
 
                 <span className="final-label">Total</span>
 
-                <MoneyWithBcv usd={total} className="final-amount" />
+                <MoneyWithBcv key={total} usd={total} className="final-amount" />
 
               </div>
 

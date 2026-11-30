@@ -19,6 +19,8 @@ import { calculateCashChange, formatUsd, dayRangeInTimeZone, parseMoneyInput } f
 import { printThermalReceipt, type ThermalReceiptData } from '../lib/thermalReceipt'
 import { Search, ChevronLeft, CheckCircle, ShoppingBag, Bike, UtensilsCrossed, Plus, Trash2, X, ShieldCheck, DollarSign, Sparkles, UserPlus } from 'lucide-react'
 import './Comandas.css'
+import './ComandasV2.css'
+import './ComandasModals.css'
 
 /** Cada cuánto se vuelve a leer el tablero aunque no llegue ningún aviso. */
 const BOARD_POLL_MS = 20_000
@@ -1655,7 +1657,7 @@ export function Comandas({ embeddedOrderId, onEmbeddedClose }: ComandasProps = {
       })()}
       {selectedOrder && showAssociateCustomerModal && createPortal(
         <div className="cmd-modal-overlay cmd-associate-customer-overlay" onClick={() => { if (!associatingCustomer && !creatingAssociateCustomer) setShowAssociateCustomerModal(false) }}>
-          <section className="cmd-modal-container cmd-associate-customer-modal" role="dialog" aria-modal="true" aria-labelledby="associate-customer-title" onClick={event => event.stopPropagation()}>
+          <section className="cmd-modal-container cmd-associate-customer-modal fc-skin" role="dialog" aria-modal="true" aria-labelledby="associate-customer-title" onClick={event => event.stopPropagation()}>
             <header className="cmd-modal-header">
               <div className="cmd-associate-customer-heading">
                 {showCreateAssociateCustomer ? <Plus size={19} /> : <UserPlus size={19} />}
@@ -1712,7 +1714,7 @@ export function Comandas({ embeddedOrderId, onEmbeddedClose }: ComandasProps = {
       {/* Modal PIN para eliminar comanda */}
       {showDeleteModal && createPortal(
         <div className={`cmd-modal-overlay ${closingDelete ? 'closing' : ''}`} onClick={() => closeDeleteModal()}>
-          <div className="cmd-pin-modal animate-pop" role="alertdialog" aria-modal="true" aria-labelledby="cmd-delete-dialog-title" onClick={e => e.stopPropagation()}>
+          <div className="cmd-pin-modal animate-pop fc-skin" role="alertdialog" aria-modal="true" aria-labelledby="cmd-delete-dialog-title" onClick={e => e.stopPropagation()}>
             <div className="cmd-pin-header">
               <ShieldCheck size={24} className="cmd-pin-icon" />
               <h3 id="cmd-delete-dialog-title">Autorización requerida</h3>

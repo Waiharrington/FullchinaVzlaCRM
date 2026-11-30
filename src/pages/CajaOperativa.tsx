@@ -360,7 +360,7 @@ export function CajaOperativa() {
       )}
 
       <section className="cash-history">
-        <div><span className="cash-ops-eyebrow">Historial operativo</span><h2>Turnos cerrados recientemente</h2></div>
+        <div><span className="cash-ops-eyebrow">Historial operativo</span><h2 className="cash-history-title">Turnos cerrados recientemente</h2></div>
         <div className="cash-history-list">
           {history.length === 0 && <p className="cash-empty">No hay turnos cerrados todavía.</p>}
           {history.map(item => {

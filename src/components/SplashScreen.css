@@ -1,165 +1,57 @@
-.splash-screen {
-  position: fixed;
-  inset: 0;
-  z-index: 99999;
-  background: #0a0a0a;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1),
-              transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+@import url('https://fonts.googleapis.com/css2?family=Alfa+Slab+One&display=swap');
+/* Carga de Full China: toda la pantalla es la ventanilla del food truck que se abre. */
+.splash-screen { position: fixed; inset: 0; z-index: 99999; overflow: hidden; background: #0A0706; transition: opacity .4s ease; }
+.splash-exit { opacity: 0; pointer-events: none; }
+.splash-exit .splash-window { transform: scale(1.14); }
+
+.splash-window { position: absolute; inset: 0; transition: transform .4s cubic-bezier(.5, 0, .75, 0); }
+
+/* La cocina iluminada, de borde a borde. */
+.splash-opening { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; background: radial-gradient(70% 55% at 50% 48%, #FFFDF6, #FFE9B8 55%, #F6B94A 100%); }
+.splash-opening::before { content: ''; position: absolute; left: 50%; top: 48%; width: 220vmax; height: 220vmax; translate: -50% -50%; background: repeating-conic-gradient(rgba(255,255,255,.4) 0 8deg, transparent 8deg 20deg); -webkit-mask-image: radial-gradient(closest-side, #000 10%, transparent 62%); mask-image: radial-gradient(closest-side, #000 10%, transparent 62%); animation: sp-spin 30s linear infinite; }
+.splash-logo { position: relative; z-index: 1; width: min(80vw, 560px); max-height: 36dvh; height: auto; object-fit: contain; filter: drop-shadow(0 14px 18px rgba(130, 50, 0, .28)); animation: sp-logo .6s .55s cubic-bezier(.3, 1.7, .5, 1) both; }
+.splash-steam { position: absolute; inset: 0; pointer-events: none; }
+.splash-steam i { position: absolute; left: 18%; bottom: 0; width: 150px; height: 230px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.95), transparent); opacity: 0; animation: sp-steam 2.4s .8s ease-out infinite; }
+.splash-steam i:nth-child(2) { left: 46%; animation-delay: 1.6s; }
+.splash-steam i:nth-child(3) { left: 70%; animation-delay: 2.4s; }
+
+/* Santamaría: cubre toda la pantalla y sube. */
+.splash-shutter { position: absolute; z-index: 2; inset: 0; background: repeating-linear-gradient(180deg, #E4202A 0 5px, #C4101A 5px 33px, #8E0710 33px 39px); animation: sp-open .9s .25s cubic-bezier(.65, 0, .3, 1) both; }
+.splash-shutter::after { content: ''; position: absolute; left: 0; right: 0; bottom: -24px; height: 24px; background: #FFC21A; box-shadow: 0 10px 18px rgba(0,0,0,.35); }
+.splash-shutter i { position: absolute; left: 50%; bottom: 22px; width: 110px; height: 18px; translate: -50% 0; border: 6px solid #FFC21A; border-radius: 99px; box-sizing: border-box; }
+
+/* Toldo a rayas con borde festoneado, de lado a lado. */
+.splash-awning { --w: clamp(96px, 16vw, 180px); position: absolute; z-index: 3; top: 0; left: 0; right: 0; height: calc(clamp(70px, 13dvh, 120px) + env(safe-area-inset-top, 0px)); filter: drop-shadow(0 14px 12px rgba(0,0,0,.35)); transform-origin: top; animation: sp-awning .6s .05s cubic-bezier(.3, 1.5, .5, 1) both; }
+.splash-awning::before { content: ''; position: absolute; inset: 0 0 26px; background: linear-gradient(90deg, #D9141E 50%, #FFF8EE 50%) 50% 0 / var(--w) 100%; }
+.splash-awning::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 27px; background: radial-gradient(ellipse 25% 100% at 25% 0, #D9141E 98%, transparent 100%) 50% 0 / var(--w) 100%, radial-gradient(ellipse 25% 100% at 75% 0, #FFF8EE 98%, transparent 100%) 50% 0 / var(--w) 100%; }
+
+/* Mostrador al pie. */
+.splash-counter { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: calc(clamp(86px, 15dvh, 130px) + env(safe-area-inset-bottom, 0px)); border-top: 14px solid #FFC21A; background: linear-gradient(#8E0710, #4A0508); box-shadow: 0 -14px 28px -12px rgba(0,0,0,.5); animation: sp-counter .55s .05s cubic-bezier(.3, 1.4, .5, 1) both; }
+
+.splash-note { position: absolute; z-index: 4; left: 0; right: 0; bottom: calc(clamp(86px, 15dvh, 130px) / 2 - 22px + env(safe-area-inset-bottom, 0px)); height: 30px; margin: 0; color: #FFF8EE; font: 400 clamp(18px, 4.8vw, 26px)/30px 'Alfa Slab One', Rockwell, serif; text-align: center; }
+.splash-note span { position: absolute; inset: 0; }
+.splash-note-wait { animation: sp-wait .3s 1s ease forwards; }
+.splash-note-open { color: #FFC21A; opacity: 0; animation: sp-ready .45s 1.05s cubic-bezier(.3, 1.7, .5, 1) forwards; }
+
+@media (max-height: 520px) {
+  .splash-awning { height: 58px; }
+  .splash-counter { height: 62px; border-top-width: 10px; }
+  .splash-note { bottom: 11px; font-size: 18px; }
+  .splash-logo { max-height: 50dvh; width: min(60vw, 420px); }
 }
 
-.splash-screen::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('/optimized/root/splash-bg-desktop.webp');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  animation: splash-bg-drift 2s ease-out forwards;
-}
+@keyframes sp-spin { to { rotate: 360deg; } }
+@keyframes sp-awning { from { transform: translateY(-110%); } }
+@keyframes sp-counter { from { transform: translateY(110%); } }
+@keyframes sp-open { to { transform: translateY(calc(-100% - 30px)); } }
+@keyframes sp-logo { from { opacity: 0; scale: .7; } }
+@keyframes sp-steam { 0% { opacity: 0; transform: translateY(0) scale(.6); } 35% { opacity: .75; } 100% { opacity: 0; transform: translateY(-46dvh) scale(1.5); } }
+@keyframes sp-wait { to { opacity: 0; transform: translateY(-10px); } }
+@keyframes sp-ready { from { opacity: 0; transform: translateY(14px) scale(.8); } to { opacity: 1; transform: none; } }
 
-.splash-screen > * {
-  position: relative;
-  z-index: 1;
-}
-
-@keyframes splash-bg-drift {
-  from { transform: scale(1) translate(0, 0); }
-  to { transform: scale(1.12) translate(-2%, -2%); }
-}
-
-.splash-exit {
-  opacity: 0;
-  transform: scale(1.05);
-  pointer-events: none;
-}
-
-.splash-logo {
-  width: clamp(220px, 40vw, 420px);
-  height: auto;
-  opacity: 0;
-  transform: scale(0.7) translateY(30px);
-  animation: splashLogoIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0s forwards;
-  filter: drop-shadow(0 0 40px rgba(227, 27, 43, 0.4));
-}
-
-@keyframes splashLogoIn {
-  0% {
-    opacity: 0;
-    transform: scale(0.7) translateY(30px);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
-
-.splash-tagline {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  font-weight: 600;
-  letter-spacing: 0.45em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.7);
-  margin-top: 1.5rem;
-  opacity: 0;
-  animation: splashFadeIn 0.3s ease 0.15s forwards;
-}
-
-.splash-tagline-desktop {
-  font-size: clamp(11px, 1.4vw, 16px);
-}
-
-.splash-tagline-mobile {
-  display: none;
-  font-size: 11px;
-}
-
-@keyframes splashFadeIn {
-  to { opacity: 1; }
-}
-
-.splash-bar-wrap {
-  width: clamp(240px, 30vw, 380px);
-  height: 8px;
-  background: rgba(255, 255, 255, 0.08);
-  border-radius: 100px;
-  margin-top: 2rem;
-  overflow: hidden;
-  opacity: 0;
-  animation: splashFadeIn 0.25s ease 0.25s forwards;
-}
-
-.splash-bar-fill {
-  height: 100%;
-  width: 0%;
-  border-radius: 100px;
-  background: linear-gradient(90deg, #E31B2B 0%, #FF4D3D 40%, #f97316 100%);
-  animation: splashBarFill 0.75s cubic-bezier(0.4, 0, 0.2, 1) 0.3s forwards;
-  box-shadow: 0 0 16px rgba(255, 77, 61, 0.5);
-}
-
-@keyframes splashBarFill {
-  0% { width: 0%; }
-  30% { width: 35%; }
-  60% { width: 65%; }
-  100% { width: 100%; }
-}
-
-.splash-loading-text {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  font-size: clamp(10px, 1.1vw, 13px);
-  font-weight: 500;
-  letter-spacing: 0.35em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.45);
-  margin-top: 1rem;
-  opacity: 0;
-  animation: splashFadeIn 0.25s ease 0.3s forwards;
-}
-
-/* Tablet */
-@media (max-width: 1024px) {
-  .splash-logo {
-    width: clamp(200px, 50vw, 340px);
-  }
-  .splash-bar-wrap {
-    width: clamp(220px, 50vw, 320px);
-  }
-}
-
-/* Tablet vertical / Teléfono */
-@media (max-width: 1024px) and (orientation: portrait) {
-  .splash-screen::before {
-    background-image: url('/optimized/root/splash-bg-mobile.webp');
-  }
-}
-
-/* Teléfono */
-@media (max-width: 640px) {
-  .splash-logo {
-    width: clamp(180px, 55vw, 280px);
-  }
-
-  .splash-tagline-desktop {
-    display: none;
-  }
-
-  .splash-tagline-mobile {
-    display: block;
-  }
-
-  .splash-bar-wrap {
-    width: clamp(200px, 70vw, 300px);
-    height: 6px;
-  }
-
-  .splash-loading-text {
-    font-size: 10px;
-  }
+@media (prefers-reduced-motion: reduce) {
+  .splash-screen, .splash-screen *, .splash-screen *::before, .splash-screen *::after { animation: none !important; transition: none !important; }
+  .splash-shutter { display: none; }
+  .splash-note-wait { display: none; }
+  .splash-note-open { opacity: 1; }
 }

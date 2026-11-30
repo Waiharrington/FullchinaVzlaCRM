@@ -35,7 +35,7 @@ export function PaymentModal({ form, bcvRate, customerName, closingPayment, payi
   const { selectedPaymentTab, refNumber, setRefNumber, extraRefs, setExtraRefs, amountReceived, setAmountReceived, amountReceivedSecondary, setAmountReceivedSecondary, splitPrimaryCashReceived, setSplitPrimaryCashReceived, splitSecondaryCashReceived, setSplitSecondaryCashReceived, splitPrimaryMethod, setSplitPrimaryMethod, splitSecondaryMethod, setSplitSecondaryMethod, splitPrimaryCashCurrency, setSplitPrimaryCashCurrency, splitSecondaryCashCurrency, setSplitSecondaryCashCurrency, splitPrimaryReference, setSplitPrimaryReference, splitSecondaryReference, setSplitSecondaryReference, splitPrimaryExtraRefs, setSplitPrimaryExtraRefs, splitSecondaryExtraRefs, setSplitSecondaryExtraRefs, paymentNote, setPaymentNote, financialAccounts, personalAccounts, paymentAccountId, setPaymentAccountId, paymentPersonalAccountId, setPaymentPersonalAccountId, splitPrimaryAccountId, setSplitPrimaryAccountId, splitSecondaryAccountId, setSplitSecondaryAccountId, cashCurrency, setCashCurrency, changeAccountId, setChangeAccountId } = form
         return createPortal(
       <div className={`modal-overlay-dark ${closingPayment ? 'closing' : ''}`} onClick={() => closePaymentModal()}>
-        <div className="payment-modal-box animate-pop caja-payment-modal-glow" onClick={(e) => e.stopPropagation()}>
+        <div className="payment-modal-box fc-skin animate-pop caja-payment-modal-glow" onClick={(e) => e.stopPropagation()}>
           {/* Modal Header */}
           <div className="payment-modal-header caja-payment-header-glow">
             <h2 className="payment-modal-title">

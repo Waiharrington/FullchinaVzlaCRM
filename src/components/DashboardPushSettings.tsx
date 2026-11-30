@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { BellRing, BellOff, LoaderCircle, X } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import './DashboardPushSettings.css'
+import '../styles/fcModal.css'
 
 type Props = { role: 'owner' | 'manager' | 'cashier'; isDrawerOpen: boolean; promptOnEntry?: boolean }
 
@@ -158,34 +159,32 @@ export function DashboardPushSettings({ role, isDrawerOpen, promptOnEntry = fals
         {error && <p role="alert">{error}</p>}
       </section>}
 
-      {supported && preferenceChecked && promptOpen && !enabled && <div className="db-modal-backdrop db-push-entry-backdrop" role="presentation">
-        <section className="db-modal db-push-entry-dialog" role="dialog" aria-modal="true" aria-labelledby="db-push-entry-title" aria-describedby="db-push-entry-description">
-          <div className="db-modal-header db-push-entry-header">
-            <div className="db-push-entry-heading">
-              <span className="db-push-entry-icon"><BellRing size={20} aria-hidden="true" /></span>
-              <div>
-                <h2 id="db-push-entry-title">Activa avisos</h2>
-              </div>
+      {supported && preferenceChecked && promptOpen && !enabled && <div className="db-modal-backdrop fc-modal-backdrop db-push-entry-backdrop" role="presentation">
+        <section className="fc-modal db-push-entry-dialog" role="dialog" aria-modal="true" aria-labelledby="db-push-entry-title" aria-describedby="db-push-entry-description">
+          <header className="fc-modal-head">
+            <img className="fc-modal-art" src="/optimized/pedir-v2/wok-mark.webp" alt="" />
+            <div className="fc-modal-title">
+              <h2 id="db-push-entry-title">Activa avisos</h2>
             </div>
-            <button className="db-modal-close" type="button" onClick={() => {
+            <button className="fc-modal-close" type="button" onClick={() => {
               dismissEntryPrompt()
               setPromptOpen(false)
-            }} aria-label="Ahora no"><X size={16} /></button>
+            }} aria-label="Ahora no"><X size={18} /></button>
+          </header>
+          <div className="fc-modal-body">
+            <p className="fc-modal-text" id="db-push-entry-description">{audience} Puedes cambiar esta opción cuando quieras desde la campana.</p>
+            {error && <p className="fc-modal-error" role="alert">{error}</p>}
           </div>
-          <div className="db-push-entry-content">
-            <p id="db-push-entry-description">{audience} Puedes cambiar esta opción cuando quieras desde la campana.</p>
-            {error && <p className="db-push-entry-error" role="alert">{error}</p>}
-          </div>
-          <div className="db-push-entry-actions">
-            <button className="db-modal-secondary" type="button" onClick={() => {
+          <footer className="fc-modal-foot is-split">
+            <button className="fc-modal-secondary" type="button" onClick={() => {
               dismissEntryPrompt()
               setPromptOpen(false)
             }}>Ahora no</button>
-            <button className="db-push-entry-primary" type="button" onClick={() => void toggle()} disabled={busy}>
+            <button className="fc-modal-action" type="button" onClick={() => void toggle()} disabled={busy}>
               {busy ? <LoaderCircle size={15} className="is-spinning" /> : <BellRing size={15} />}
               {busy ? 'Activando…' : 'Activar'}
             </button>
-          </div>
+          </footer>
         </section>
       </div>}
     </>

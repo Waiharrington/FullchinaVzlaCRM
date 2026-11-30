@@ -28,7 +28,7 @@ export function StoreClosedNotice({ formattedCloseTime, formattedOpenTime, pageS
         <div className="pd-sleepy" aria-hidden="true"><span>z</span><span>z</span><span>z</span><Wok lit={false} /></div>
         <div className="public-store-closed-content">
           <h2 id="public-store-closed-title"><Fit>El wok descansa por ahora</Fit></h2>
-          <p id="public-store-closed-copy">Puedes recorrer el menú y elegir tus favoritos. Te esperamos cuando abramos para preparar tu pedido.</p>
+          <p id="public-store-closed-copy">Mira el menú y pide cuando abramos.</p>
           <div className="public-store-closed-hours">
             <span><Clock size={15} /> Horario del local</span>
             <strong>{formattedOpenTime} <i>a</i> {formattedCloseTime}</strong>

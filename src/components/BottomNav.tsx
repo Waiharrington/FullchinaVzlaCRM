@@ -4,6 +4,7 @@ import { useAuth } from '../context/auth-context'
 import { Menu, X, LogOut } from 'lucide-react'
 import { allNavItems, canAccessModule } from './navItems'
 import './BottomNav.css'
+import './BottomNavV2.css'
 
 export function BottomNav() {
   const location = useLocation()
@@ -101,8 +102,12 @@ export function BottomNav() {
         <div className={`bottom-nav-overlay${isMenuClosing ? ' closing' : ''}`}>
           <div className={`bottom-nav-drawer${isMenuClosing ? ' closing' : ''}`}>
             <div className="bottom-nav-drawer-header">
-              <h2>Menú Principal</h2>
-              <button className="bottom-nav-close" onClick={closeMenu}>
+              <img src="/optimized/pedir-v2/caja.webp" alt="" aria-hidden="true" />
+              <div>
+                <h2>Menú Principal</h2>
+                <p aria-hidden="true">¿Qué se cocina hoy?</p>
+              </div>
+              <button className="bottom-nav-close" onClick={closeMenu} aria-label="Cerrar menú">
                 <X size={24} />
               </button>
             </div>
@@ -116,7 +121,7 @@ export function BottomNav() {
                 return (
                   <div key={item.path}>
                     {showGroup && (
-                      <div className="bottom-nav-group">{item.group.toUpperCase()}</div>
+                      <div className="bottom-nav-group" data-group={item.group}>{item.group.toUpperCase()}</div>
                     )}
                     <NavLink
                       to={item.path}

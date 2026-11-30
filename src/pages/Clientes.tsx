@@ -13,6 +13,7 @@ import { LoadingSkeleton } from '../components/LoadingSkeleton'
 import { getCredits, getCreditPayments, setCustomerActive, getCustomers, getCustomerOrders, getCustomerPurchaseMetrics, getProducts, type Credit as CreditType, type CreditPayment, type Customer, type CustomerOrderSummary, type CustomerPurchaseMetric, type Product } from '../lib/dataService'
 import { Search, Users, Calendar, User, Plus, Crown, CreditCard, DollarSign, Eye, Edit2, Trash2, X, Phone, Gift, ShoppingBag, MapPin, ArrowLeft, Tag, ChevronLeft, ChevronRight, IdCard, ShoppingCart, ClipboardList, Package, Wallet } from 'lucide-react'
 import './Clientes.css'
+import './ClientesV2.css'
 import { QuickOrderModal } from './clientes/QuickOrderModal'
 import { NewClientModal } from './clientes/NewClientModal'
 import { EditClientModal } from './clientes/EditClientModal'
@@ -859,6 +860,7 @@ export function Clientes() {
             </p>
           </div>
         </div>
+        <span className="cli-art" aria-hidden="true"><img src="/optimized/pedir-v2/platos/a6d1d84a.webp" alt="" /><img src="/optimized/pedir-v2/caja.webp" alt="" /></span>
         <button className="btn-nuevo-cliente-red" onClick={() => setShowNewModal(true)}>
           <Plus size={18} /> Nuevo cliente
         </button>

@@ -48,7 +48,7 @@ const HISTORY_FILTERS = [
 export function HistoryModal({ closingHistory, closeHistoryModal, historyLoading, filteredHistoryOrders, historySearch, setHistorySearch, setHistorySelectedDate, setHistoryMonthCursor, Date, historyMonthCursor, canGoNextMonth, historySelectedDate, handleHistoryDateChange, clearHistoryDate, historyYearMenuRef, setShowHistoryYearMenu, showHistoryYearMenu, Array, historyWeeksRef, historyWeeksInMonth, historyWeekStartKey, setHistoryWeekStartKey, historyFilter, setHistoryFilter, historyGroups, setSelectedOrder }: HistoryModalProps) {
   return (
     <div className={`cmd-modal-overlay ${closingHistory ? 'closing' : ''}`} onClick={() => closeHistoryModal()}>
-          <div className={`cmd-history-modal ${closingHistory ? 'animate-pop-out' : 'animate-pop'}`} onClick={e => e.stopPropagation()}>
+          <div className={`cmd-history-modal fc-skin ${closingHistory ? 'animate-pop-out' : 'animate-pop'}`} onClick={e => e.stopPropagation()}>
             <header className="cmd-history-header">
               <div className="cmd-history-title">
                 <span className="cmd-history-icon"><Clock size={18} /></span>

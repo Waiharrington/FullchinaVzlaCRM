@@ -28,7 +28,7 @@ export function PaymentModal({ form, closingPayment, paymentOrder, paymentRate, 
   const { accountsForMethod, paymentAccountId, setPaymentAccountId, splitPrimaryAccountId, setSplitPrimaryAccountId, splitSecondaryAccountId, setSplitSecondaryAccountId, selectedPaymentTab, personalAccounts, paymentPersonalAccountId, setPaymentPersonalAccountId, refNumber, setRefNumber, extraRefs, setExtraRefs, amountReceived, setAmountReceived, amountReceivedSecondary, setAmountReceivedSecondary, splitPrimaryCashReceived, setSplitPrimaryCashReceived, splitSecondaryCashReceived, setSplitSecondaryCashReceived, splitPrimaryCashCurrency, setSplitPrimaryCashCurrency, splitSecondaryCashCurrency, setSplitSecondaryCashCurrency, splitPrimaryMethod, setSplitPrimaryMethod, splitSecondaryMethod, setSplitSecondaryMethod, splitPrimaryReference, setSplitPrimaryReference, splitSecondaryReference, setSplitSecondaryReference, paymentNote, setPaymentNote, paymentError, setPaymentError, creditAuthorizationPin, setCreditAuthorizationPin, paying, cashCurrency, setCashCurrency, financialAccounts, changeAccountId, setChangeAccountId } = form
         return createPortal(
       <div className={`modal-overlay-dark ${closingPayment ? 'closing' : ''}`} onClick={() => closePaymentModal()}>
-        <div className="payment-modal-box animate-pop" onClick={(e) => e.stopPropagation()}>
+        <div className="payment-modal-box animate-pop fc-skin" onClick={(e) => e.stopPropagation()}>
           {/* Modal Header */}
           <div className="payment-modal-header">
             <h2 className="payment-modal-title">

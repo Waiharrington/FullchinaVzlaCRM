@@ -1,0 +1,129 @@
+/* Ventanas de Menú con el modelo Full China: toldo rojo, papel y acción amarilla.
+   Van en document.body, por eso no dependen de .admin-app. */
+.mnu-modal-overlay:has(> .fc-skin) { background: rgba(8, 3, 2, .82); }
+.mnu-modal.fc-skin.fc-skin { --paper: #FFF8EE; --ink: #17100E; --dash: #E4D0BC; --soft: #6B5B55; padding: 0; border: 0; border-radius: 28px; color: var(--ink); background: var(--paper); box-shadow: 0 40px 90px -30px #000, 0 0 0 1px rgba(255,194,26,.28); font-family: Archivo, system-ui, sans-serif; }
+
+/* Cabecera con toldo. */
+.mnu-modal.fc-skin.fc-skin .mnu-modal-header { position: relative; justify-content: flex-start; margin: 0; padding: 16px 20px 24px; border: 0; border-radius: 0; background: repeating-linear-gradient(105deg, rgba(255,255,255,.055) 0 22px, transparent 22px 44px), radial-gradient(120% 140% at 0% 0%, #F0242E, #C8111B 55%, #8E0710); }
+.mnu-modal.fc-skin .mnu-modal-header::before { content: ''; flex: 0 0 auto; width: 60px; height: 52px; margin-right: 12px; background: center / contain no-repeat url('/optimized/pedir-v2/wok-mark.webp'); filter: drop-shadow(0 6px 6px rgba(0,0,0,.35)); animation: mm-bob 3.6s ease-in-out infinite; }
+.mnu-modal.fc-skin .mnu-modal-header::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 12px; background: radial-gradient(circle at 12px 12px, var(--paper) 11px, transparent 12px) 0 0 / 24px 12px repeat-x; }
+.mnu-modal.fc-skin .mnu-modal-header h3 { color: #fff; font: 400 clamp(20px, 5vw, 27px)/1.15 'Alfa Slab One', Rockwell, serif; letter-spacing: 0; text-shadow: 0 3px 0 rgba(60,0,4,.45); }
+.mnu-modal.fc-skin .mnu-modal-header h3 svg { display: none; }
+
+.mnu-modal.fc-skin.fc-skin .mnu-modal-body { padding: 14px 18px; scrollbar-color: var(--dash) transparent; }
+.mnu-modal.fc-skin .mnu-modal-actions { margin: 0; padding: 12px 18px 16px; border-top: 2px dashed var(--dash); }
+.mnu-modal.fc-skin.fc-skin .mnu-btn { justify-content: center; min-height: 48px; border: 0; border-radius: 16px; color: var(--ink); background: #FFC21A; box-shadow: 0 5px 0 #C98F00; font: 900 14.5px Archivo, system-ui, sans-serif; transition: translate .15s, box-shadow .15s; }
+.mnu-modal.fc-skin.fc-skin .mnu-btn:hover:not(:disabled) { transform: none; translate: 0 -2px; filter: none; box-shadow: 0 7px 0 #C98F00; }
+.mnu-modal.fc-skin.fc-skin .mnu-btn:active:not(:disabled) { translate: 0 4px; box-shadow: 0 1px 0 #C98F00; }
+.mnu-modal.fc-skin.fc-skin .mnu-btn:disabled { opacity: .55; }
+.mnu-modal.fc-skin .mnu-cancel { min-height: 48px; border: 2px solid var(--dash); border-radius: 16px; color: var(--ink); background: #fff; font: 800 14.5px Archivo, system-ui, sans-serif; }
+.mnu-modal.fc-skin .mnu-cancel:hover { border-color: #D9141E; color: var(--ink); background: #fff; }
+.mnu-modal.fc-skin :focus-visible { outline: 3px solid #FFC21A; outline-offset: 2px; }
+
+/* ---------- Campos ---------- */
+.mnu-modal.fc-skin .mnu-field label { color: var(--soft); font-weight: 800; }
+.mnu-modal.fc-skin :is(.mnu-field input, .mnu-field textarea, .mnu-recipe-quantity, .mnu-cat-add input, .mnu-photo-library > input, .search-select-input) { border: 2px solid var(--dash); border-radius: 13px; color: var(--ink); background: #fff; }
+.mnu-modal.fc-skin :is(.mnu-field input, .mnu-field textarea, .mnu-recipe-quantity, .mnu-cat-add input, .mnu-photo-library > input, .search-select-input):focus { border-color: #D9141E; background: #fff; box-shadow: 0 0 0 3px rgba(217,20,30,.12); }
+.mnu-modal.fc-skin ::placeholder { color: #9A8880; }
+.mnu-modal.fc-skin .num-stepper { border: 2px solid var(--dash); border-radius: 13px; background: #fff; }
+.mnu-modal.fc-skin .num-stepper:focus-within { border-color: #D9141E; box-shadow: 0 0 0 3px rgba(217,20,30,.12); }
+.mnu-modal.fc-skin .num-stepper .num-stepper-input { color: var(--ink) !important; border: 0; background: transparent; box-shadow: none; }
+.mnu-modal.fc-skin .num-stepper-prefix { color: #C10F19; }
+.mnu-modal.fc-skin .fc-select-trigger { border: 2px solid var(--dash); border-radius: 13px; color: var(--ink); background: #fff; }
+
+/* ---------- Secciones del plato ---------- */
+.mnu-modal.fc-skin .mnu-product-section { border-color: var(--dash); }
+.mnu-modal.fc-skin .mnu-product-section::before { display: none; }
+.mnu-modal.fc-skin .mnu-product-section-title { color: #A50A13; font: 400 14px/1.3 'Alfa Slab One', Rockwell, serif; letter-spacing: .02em; text-transform: none; }
+.mnu-modal.fc-skin .mnu-product-section-title small { color: var(--soft); font-family: Archivo, system-ui, sans-serif; }
+.mnu-modal.fc-skin .mnu-product-aside { border-color: var(--dash); }
+.mnu-modal.fc-skin .mnu-product-status { border-color: #F0E0CD; background: #fff; }
+.mnu-modal.fc-skin .mnu-product-status { border-radius: 16px; }
+@media (max-width: 700px) { .mnu-modal.fc-skin .mnu-product-status { margin-bottom: 10px; padding: 12px 14px; box-shadow: 0 4px 0 var(--dash); } }
+.mnu-modal.fc-skin .mnu-product-status strong { color: var(--ink); white-space: normal; }
+.mnu-modal.fc-skin .mnu-product-status small { color: var(--soft); }
+.mnu-modal.fc-skin .mnu-switch:not(.on) { background: #B7A59B; }
+.mnu-modal.fc-skin .mnu-switch.on { background: #17803D; box-shadow: none; }
+
+.mnu-modal.fc-skin .mnu-cat-chip { border: 2px solid var(--dash); color: var(--ink); background: #fff; font-weight: 700; transition: translate .2s cubic-bezier(.3,1.6,.5,1), background .2s; }
+.mnu-modal.fc-skin .mnu-cat-chip:hover { transform: none; translate: 0 -2px; border-color: #FFC21A; color: var(--ink); }
+.mnu-modal.fc-skin .mnu-cat-chip:active { scale: .94; }
+.mnu-modal.fc-skin .mnu-cat-chip.on { border-color: #D9141E; color: #fff; background: #D9141E; box-shadow: 0 3px 0 #8E0710; font-weight: 900; }
+.mnu-modal.fc-skin .mnu-cat-chip.on svg { color: #FFC21A; animation: mm-pop .35s cubic-bezier(.3,1.7,.5,1); }
+
+/* ---------- Foto ---------- */
+.mnu-modal.fc-skin .mnu-photo-card-filled { border: 0; background: #fff; box-shadow: 0 5px 0 var(--dash); }
+.mnu-modal.fc-skin .mnu-photo-preview { border: 0; }
+.mnu-modal.fc-skin .mnu-photo-info small, .mnu-modal.fc-skin .mnu-photo-empty-copy small { color: var(--soft); }
+.mnu-modal.fc-skin .mnu-field .mnu-photo-change { border: 2px solid var(--dash); border-radius: 99px; color: var(--ink); background: #fff; }
+.mnu-modal.fc-skin .mnu-field .mnu-photo-change:hover { border-color: #FFC21A; background: #FFF1DC; }
+.mnu-modal.fc-skin .mnu-photo-delete { width: 38px; height: 38px; min-width: 38px; min-height: 38px; border: 2px solid #F3B9B4; border-radius: 50%; color: #C10F19; background: #fff; }
+.mnu-modal.fc-skin .mnu-photo-delete:hover { color: #fff; border-color: #D9141E; background: #D9141E; }
+.mnu-modal.fc-skin .mnu-field .mnu-photo-empty { border: 2px dashed #D9141E; background: #fff; }
+.mnu-modal.fc-skin .mnu-photo-empty-icon { border: 0; border-radius: 50%; color: #FFC21A; background: #D9141E; }
+.mnu-modal.fc-skin .mnu-photo-empty-copy strong { color: var(--ink); }
+.mnu-modal.fc-skin .mnu-photo-select { color: var(--ink); background: #FFC21A; }
+.mnu-modal.fc-skin .mnu-photo-library-toggle { border: 2px solid var(--dash); border-radius: 99px; color: #A50A13; background: #fff; }
+.mnu-modal.fc-skin .mnu-photo-library-toggle:hover { border-color: #D9141E; color: #A50A13; background: #FFF1DC; }
+.mnu-modal.fc-skin .mnu-photo-library { border: 2px dashed var(--dash); border-radius: 16px; background: #FFF1DC; box-shadow: none; }
+.mnu-modal.fc-skin .mnu-photo-library-item { border: 2px solid transparent; color: var(--ink); background: #fff; }
+.mnu-modal.fc-skin .mnu-photo-library-item:hover { border-color: #D9141E; background: #fff; }
+.mnu-modal.fc-skin .mnu-photo-library-empty { color: var(--soft); }
+
+/* ---------- Receta ---------- */
+.mnu-modal.fc-skin .mnu-recipe-help { color: var(--soft); font-size: 12px; }
+.mnu-modal.fc-skin .mnu-recipe-warning { color: #8A4B00; }
+.mnu-modal.fc-skin .mnu-recipe-name { color: var(--ink); }
+.mnu-modal.fc-skin .mnu-recipe-legacy { border: 2px solid var(--dash); color: var(--soft); background: #fff; }
+.mnu-modal.fc-skin .mnu-recipe-remove { width: 40px; height: 40px; min-width: 40px; min-height: 40px; padding: 0; border: 2px solid #F3B9B4; border-radius: 50%; color: #C10F19; background: #fff; }
+.mnu-modal.fc-skin .mnu-recipe-remove:hover:not(:disabled) { color: #fff; border-color: #D9141E; background: #D9141E; }
+.mnu-modal.fc-skin .mnu-recipe-add { min-height: 40px; padding: 0 16px; border: 2px dashed #D9141E; border-radius: 99px; color: #A50A13; background: #fff; font-size: 12.5px; }
+.mnu-modal.fc-skin .search-select-mobile-label { color: var(--ink); }
+@media (max-width: 700px) {
+  .mnu-modal.fc-skin .mnu-recipe-row { grid-template-columns: minmax(68px, 1fr) minmax(100px, 1.4fr) 40px; border: 2px solid #F0E0CD; background: #fff; }
+}
+
+/* ---------- Categorías ---------- */
+.mnu-modal.fc-skin .mnu-modal-body > .page-subtitle { color: var(--soft) !important; }
+.mnu-modal.fc-skin textarea, .mnu-modal.fc-skin input { font-family: Archivo, system-ui, sans-serif; }
+.mnu-modal.fc-skin .mnu-cat-add .mnu-btn { min-height: 46px; }
+.mnu-modal.fc-skin .mnu-cat-row { position: relative; border: 1px solid #F0E0CD; background: #fff; box-shadow: 0 4px 0 var(--dash); animation: mm-slide .35s ease backwards; }
+.mnu-modal.fc-skin .mnu-cat-row:hover { border-color: #D9141E; background: #fff; }
+.mnu-modal.fc-skin .mnu-cat-name strong { color: var(--ink); font-weight: 900; }
+.mnu-modal.fc-skin .mnu-cat-name span { color: var(--soft); font-size: 12px; }
+.mnu-modal.fc-skin .mnu-cat-edit { border: 2px solid #D9141E; color: var(--ink); background: #fff; }
+.mnu-modal.fc-skin .mnu-icon-btn { color: var(--ink); }
+.mnu-modal.fc-skin .mnu-cat-actions .mnu-icon-btn { display: grid; place-items: center; width: 36px; height: 36px; min-width: 36px; min-height: 36px; padding: 0; border-radius: 50%; background: #FFF1DC; }
+.mnu-modal.fc-skin .mnu-cat-actions .mnu-icon-btn:hover { background: #FFC21A; }
+.mnu-modal.fc-skin .mnu-cat-actions .mnu-icon-danger { color: #C10F19; }
+.mnu-modal.fc-skin .mnu-cat-actions .mnu-icon-danger:hover { color: #fff; background: #D9141E; }
+.mnu-modal.fc-skin .mnu-cat-order .mnu-icon-btn { color: #A50A13; }
+.mnu-modal.fc-skin .mnu-cat-order .mnu-icon-btn:disabled { opacity: .25; }
+
+/* ---------- Tamaños ---------- */
+@media (max-width: 767px) {
+  .mnu-modal-overlay:has(> .fc-skin) { padding: max(14px, env(safe-area-inset-top, 0px)) 12px max(14px, env(safe-area-inset-bottom, 0px)) !important; }
+  .mnu-modal-overlay > .mnu-modal.fc-skin { max-height: calc(100dvh - max(14px, env(safe-area-inset-top, 0px)) - max(14px, env(safe-area-inset-bottom, 0px))) !important; border-radius: 26px; }
+  .mnu-modal.fc-skin.fc-skin .mnu-modal-header { padding: 12px 16px 22px; }
+  .mnu-modal.fc-skin .mnu-modal-header::before { width: 46px; height: 40px; margin-right: 10px; }
+  .mnu-modal.fc-skin.fc-skin .mnu-modal-body { padding: 12px 14px; }
+  .mnu-modal.fc-skin .mnu-modal-actions { padding: 10px 14px 14px; }
+  .mnu-modal.fc-skin.mnu-product-modal .mnu-modal-actions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 8px; }
+  .mnu-modal.fc-skin.mnu-product-modal .mnu-modal-actions button { width: 100%; min-width: 0; padding-inline: 6px; justify-content: center; white-space: nowrap; }
+  .mnu-modal.fc-skin.mnu-cat-modal .mnu-modal-actions .mnu-btn { width: 100%; }
+}
+@media (max-width: 380px) {
+  .mnu-modal.fc-skin.mnu-product-modal .mnu-modal-actions button { font-size: 13px; gap: 6px; }
+  .mnu-modal.fc-skin .mnu-modal-header h3 { font-size: 19px; }
+}
+@media (max-height: 600px) {
+  .mnu-modal.fc-skin.fc-skin { padding: 0; }
+  .mnu-modal.fc-skin.fc-skin .mnu-modal-header { margin: 0; padding: 8px 16px 18px; }
+  .mnu-modal.fc-skin .mnu-modal-header::before { width: 40px; height: 32px; }
+  .mnu-modal.fc-skin .mnu-modal-actions { padding-block: 8px 10px; }
+  .mnu-modal.fc-skin.fc-skin .mnu-btn, .mnu-modal.fc-skin .mnu-cancel { min-height: 42px; }
+}
+@keyframes mm-bob { 50% { translate: 0 -4px; rotate: -4deg; } }
+@keyframes mm-pop { from { scale: 0; } }
+@keyframes mm-slide { from { opacity: 0; translate: 0 12px; } }
+@media (prefers-reduced-motion: reduce) { .mnu-modal.fc-skin *, .mnu-modal.fc-skin *::before { animation: none !important; transition: none !important; } }

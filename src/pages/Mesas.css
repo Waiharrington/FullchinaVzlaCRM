@@ -1,405 +1,166 @@
-﻿.mesas-page {
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
+﻿@import url('https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo:wdth,wght@75..100,400..900&display=swap');
+/* Mesas — «El comedor del camión»: el toldo arriba y, debajo, la terraza de
+   madera con farolitos; cada mesa servida con sus sillas. */
+.mesas-page, .mesas-modal-overlay { --red: #D9141E; --yellow: #FFC21A; --paper: #FFF8EE; --ink: #17100E; --soft: #6B5B55; --dash: #E4D0BC; --display: 'Alfa Slab One', Rockwell, serif; --spring: cubic-bezier(.3,1.6,.5,1); font-family: Archivo, system-ui, sans-serif; }
+.mesas-page { width: 100%; max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
 
-.mesas-page-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
-}
+/* ---------- Toldo ---------- */
+.mesas-page-header { position: relative; display: flex; align-items: center; gap: 14px; padding: 30px 18px 16px; overflow: hidden; border-radius: 24px; background: repeating-linear-gradient(105deg, rgba(255,255,255,.055) 0 22px, transparent 22px 44px), radial-gradient(120% 160% at 0% 0%, #F0242E, #C8111B 55%, #9E0B13); }
+.mesas-page-header::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 20px; filter: drop-shadow(0 5px 4px rgba(0,0,0,.3)); background: radial-gradient(circle at 18px 0, #D9141E 17px, transparent 18px) 0 9px / 72px 18px repeat-x, radial-gradient(circle at 18px 0, #FFF8EE 17px, transparent 18px) 36px 9px / 72px 18px repeat-x, repeating-linear-gradient(90deg, #D9141E 0 36px, #FFF8EE 36px 72px) 0 0 / 100% 10px no-repeat; }
+.mesas-page-title-wrap { display: flex; align-items: center; min-width: 0; }
+.mesas-page .mesas-page-header .page-title { display: flex; align-items: center; gap: 10px; margin: 0; color: #fff; font: 400 clamp(24px, 3vw, 36px)/1.15 var(--display); letter-spacing: 0; white-space: nowrap; text-shadow: 0 4px 0 rgba(60,0,4,.45); }
+.mesas-page-header .page-title svg { flex: 0 0 auto; width: 28px; height: 28px; color: var(--yellow); }
+.mesas-page .mesas-page-header p { margin: 4px 0 0; color: #FFE5DA; font-size: 13.5px; }
+.mesas-art { flex: 1 1 0; display: flex; justify-content: center; align-items: center; min-width: 0; height: 74px; pointer-events: none; }
+.mesas-art img { width: auto; height: 86px; max-width: 52%; object-fit: contain; filter: drop-shadow(0 10px 10px rgba(0,0,0,.4)); animation: ms-bob 4s ease-in-out infinite; }
+.mesas-art img + img { height: 100px; margin-left: -22px; animation-delay: -2s; }
+.mesas-header-actions { flex: 0 0 auto; display: flex; gap: 10px; margin-left: auto; }
 
-.mesas-page-title-wrap { display: flex; align-items: center; gap: 14px; min-width: 0; }
-
-.mesas-page-icon {
-  width: 52px;
-  height: 52px;
-  flex: 0 0 52px;
-  display: grid;
-  place-items: center;
-  color: #fca5a5;
-  background: linear-gradient(145deg, rgba(227, 27, 43, 0.28), rgba(127, 29, 29, 0.18));
-  border: 1px solid rgba(248, 113, 113, 0.24);
-  border-radius: 15px;
-  box-shadow: 0 10px 26px rgba(127, 29, 29, 0.18);
-}
-
-.mesas-page-header p:not(.mesas-eyebrow) { margin: 4px 0 0; color: var(--text-secondary); font-size: 0.88rem; }
-.mesas-eyebrow { margin: 0 0 4px; color: #f87171; font-size: 0.6875rem; font-weight: 800; letter-spacing: 1.2px; }
-
-.mesas-header-actions { display: flex; gap: 8px; }
-
-.mesas-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 9px 14px;
-  border-radius: 10px;
-  border: 1px solid var(--border-color);
-  background: rgba(255, 255, 255, 0.03);
-  color: var(--text-secondary);
-  font-weight: 650;
-  font-size: 0.85rem;
-  cursor: pointer;
-  transition: 140ms ease;
-}
-.mesas-btn:hover { color: #fff; border-color: rgba(255, 255, 255, 0.2); }
-.mesas-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-.mesas-btn-ghost { background: rgba(255, 255, 255, 0.03); }
-.mesas-btn-active { background: linear-gradient(135deg, #E31B2B, #b91c1c); border-color: #E31B2B; color: #fff; box-shadow: 0 0 16px 1px rgba(227, 27, 43, 0.4); }
-.mesas-btn-primary { background: linear-gradient(135deg, #E31B2B, #b91c1c); border-color: #E31B2B; color: #fff; width: 100%; justify-content: center; }
-.mesas-btn-primary:hover { background: linear-gradient(135deg, #FF4D3D, #E31B2B); box-shadow: 0 0 18px 2px rgba(255, 77, 61, 0.4); }
-.mesas-btn-danger { background: rgba(227, 27, 43, 0.1); border-color: rgba(227, 27, 43, 0.4); color: #f87171; }
-
-.mesas-error-banner {
-  padding: 10px 14px;
-  border-radius: 10px;
-  background: rgba(227, 27, 43, 0.12);
-  border: 1px solid rgba(227, 27, 43, 0.3);
-  color: #fca5a5;
-  font-size: 0.85rem;
-}
+.mesas-page .mesas-btn, .mesas-modal-overlay .mesas-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 46px; padding: 0 18px; border: 0; border-radius: 14px; font: 900 14px Archivo, system-ui, sans-serif; white-space: nowrap; cursor: pointer; transition: translate .2s var(--spring), box-shadow .2s; }
+.mesas-btn:active:not(:disabled) { translate: 0 3px; }
+.mesas-btn:disabled { opacity: .6; cursor: not-allowed; }
+.mesas-page .mesas-btn-ghost { color: var(--ink); background: #fff; box-shadow: 0 5px 0 rgba(60,0,4,.45); }
+.mesas-page .mesas-btn-active { color: var(--ink); background: var(--yellow); box-shadow: 0 5px 0 #8A6200; }
+.mesas-btn svg { transition: rotate .3s var(--spring); }
+.mesas-btn:hover:not(:disabled) svg { rotate: -12deg; }
+.mesas-page :focus-visible, .mesas-modal :focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
 
 .mesas-zone-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
-.mesas-zone-tab {
-  padding: 7px 14px;
-  border-radius: 100px;
-  border: 1px solid var(--border-color);
-  background: rgba(255, 255, 255, 0.03);
-  color: var(--text-secondary);
-  font-size: 0.82rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-.mesas-zone-tab.active { background: #E31B2B; border-color: #E31B2B; color: #fff; }
+.mesas-zone-tab { min-height: 42px; padding: 0 18px; border: 2px solid #35241F; border-radius: 99px; color: #FFE5DA; background: #1A1210; font: 900 13px Archivo, system-ui, sans-serif; cursor: pointer; transition: translate .2s var(--spring); }
+.mesas-zone-tab:hover { translate: 0 -2px; }
+.mesas-zone-tab.active { border-color: var(--yellow); color: var(--ink); background: var(--yellow); }
 
-.mesas-empty {
-  padding: 48px 20px;
-  text-align: center;
-  color: var(--text-muted);
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px dashed var(--border-color);
-  border-radius: 16px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-}
+.mesas-empty { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 36px 20px; border-radius: 24px; color: var(--soft); background: var(--paper); font-weight: 800; text-align: center; }
+.mesas-empty img { width: 120px; animation: ms-bob 3.4s ease-in-out infinite; }
+.mesas-empty .mesas-btn { color: var(--ink); background: var(--yellow); box-shadow: 0 5px 0 #C98F00; }
 
-.mesas-canvas {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  min-height: 360px;
+/* ---------- Terraza ---------- */
+.mesas-canvas { position: relative; width: 100%; aspect-ratio: 16 / 9; min-height: 360px; max-height: max(360px, calc(100dvh - 220px)); overflow: hidden; touch-action: none; border: 8px solid #2A170F; border-radius: 26px; box-shadow: inset 0 0 90px rgba(0,0,0,.55), 0 6px 0 #140A06;
   background:
-    radial-gradient(ellipse 60% 45% at 22% 12%, rgba(227, 27, 43, 0.16), transparent 70%),
-    radial-gradient(ellipse 55% 40% at 82% 88%, rgba(255, 200, 61, 0.09), transparent 70%),
-    linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px) 0 0 / 26px 26px,
-    linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px) 0 0 / 26px 26px,
-    #121216;
-  border: 1px solid var(--border-color);
-  border-radius: 18px;
-  overflow: hidden;
-  touch-action: none;
-  box-shadow: inset 0 0 80px rgba(0,0,0,0.5);
-}
-
-.mesas-canvas.edit-mode { border-color: rgba(227, 27, 43, 0.4); }
-
-.mesas-tile {
-  position: absolute;
-  z-index: 10;
-  left: var(--mesa-pos-x);
-  top: var(--mesa-pos-y);
-  width: 76px;
-  height: 76px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  cursor: pointer;
-  border: 4px solid rgba(0, 0, 0, 0.3);
-  box-shadow:
-    0 8px 24px rgba(0,0,0,0.4),
-    inset 0 4px 6px rgba(255,255,255,0.1),
-    inset 0 -4px 6px rgba(0,0,0,0.2);
-  transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 220ms ease, border-color 220ms ease;
-  touch-action: none;
-  background: #2a2a32;
-  color: #fff;
-}
-
-.mesas-tile.square { border-radius: 20px; }
-.mesas-tile.round { border-radius: 50%; }
-
-.mesas-tile::before {
-  content: "";
-  position: absolute;
-  top: 18%; left: 18%; right: 18%; bottom: 18%;
-  pointer-events: none;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
-  border: 1.5px solid rgba(255,255,255,0.06);
-  background: rgba(255,255,255,0.02);
-}
-.mesas-tile.round::before { border-radius: 50%; }
-.mesas-tile.square::before { border-radius: 8px; }
-
-.mesas-tile:hover {
-  transform: translateY(-4px) scale(1.05);
-}
-
-.mesas-tile.free {
-  background: linear-gradient(145deg, #32323a 0%, #202028 100%);
-  border-color: rgba(0,0,0,0.4);
-}
-.mesas-tile.free:hover {
-  background: linear-gradient(145deg, #3a3a42 0%, #26262e 100%);
-  border-color: rgba(255, 200, 61, 0.5);
-  box-shadow: 0 12px 30px rgba(0,0,0,0.5), inset 0 4px 6px rgba(255,255,255,0.15), inset 0 -4px 6px rgba(0,0,0,0.2), 0 0 22px 2px rgba(74, 222, 128, 0.35);
-}
-
-.mesas-tile.occupied {
-  background: linear-gradient(145deg, #ff4d3d 0%, #b91c1c 55%, #7f1d1d 100%);
-  border-color: rgba(0,0,0,0.25);
-  animation: mesas-occupied-glow 2.6s ease-in-out infinite;
-}
-@keyframes mesas-occupied-glow {
-  0%, 100% {
-    box-shadow: 0 8px 24px rgba(227, 27, 43, 0.35), inset 0 4px 6px rgba(255,255,255,0.2), inset 0 -4px 6px rgba(0,0,0,0.3), 0 0 0 0 rgba(255, 77, 61, 0.5);
-  }
-  50% {
-    box-shadow: 0 8px 28px rgba(227, 27, 43, 0.5), inset 0 4px 6px rgba(255,255,255,0.22), inset 0 -4px 6px rgba(0,0,0,0.3), 0 0 26px 7px rgba(255, 77, 61, 0.55);
-  }
-}
-.mesas-tile.occupied:hover {
-  box-shadow: 0 12px 32px rgba(227, 27, 43, 0.55), inset 0 4px 6px rgba(255,255,255,0.25), inset 0 -4px 6px rgba(0,0,0,0.3), 0 0 30px 8px rgba(255, 200, 61, 0.4);
-  border-color: rgba(255, 200, 61, 0.5);
-}
-
-.mesas-tile.occupied::before {
-  border-color: rgba(255,255,255,0.15);
-  background: rgba(0,0,0,0.08);
-}
-
-.mesas-tile.inactive {
-  background: linear-gradient(145deg, #232327 0%, #17171a 100%);
-  border-color: rgba(0,0,0,0.4);
-  opacity: 0.5;
-  filter: grayscale(0.4);
-}
-
-.mesas-tile-number {
-  font-size: 1.4rem;
-  font-weight: 850;
-  line-height: 1;
-  letter-spacing: -0.5px;
-  text-shadow: 0 2px 4px rgba(0,0,0,0.4);
-  z-index: 2;
-}
-
-.mesas-tile-seats {
-  display: flex; align-items: center; gap: 4px;
-  font-size: 0.6875rem; font-weight: 700; color: #a1a1aa;
-  opacity: 0.9;
-  z-index: 2;
-}
-.mesas-tile.occupied .mesas-tile-seats {
-  color: rgba(255,255,255,0.9);
-}
-
-.mesas-tile::after {
-  content: "";
-  position: absolute;
-  top: -9px; left: -9px; right: -9px; bottom: -9px;
-  z-index: -1;
-  pointer-events: none;
-  border-radius: inherit;
-  transition: background 150ms ease;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 114 114'%3E%3Cg fill='%234ade80' opacity='0.35'%3E%3C!-- Top Chair --%3E%3Crect x='41' y='0' width='32' height='7' rx='3.5'/%3E%3Crect x='45' y='6' width='24' height='7' rx='2'/%3E%3C!-- Bottom Chair --%3E%3Crect x='41' y='107' width='32' height='7' rx='3.5'/%3E%3Crect x='45' y='101' width='24' height='7' rx='2'/%3E%3C!-- Left Chair --%3E%3Crect x='0' y='41' width='7' height='32' rx='3.5'/%3E%3Crect x='6' y='45' width='7' height='24' rx='2'/%3E%3C!-- Right Chair --%3E%3Crect x='107' y='41' width='7' height='32' rx='3.5'/%3E%3Crect x='101' y='45' width='7' height='24' rx='2'/%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat;
-}
-
-.mesas-tile.occupied::after {
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 114 114'%3E%3Cg fill='%23ff4d3d' opacity='0.75'%3E%3C!-- Top Chair --%3E%3Crect x='41' y='0' width='32' height='7' rx='3.5'/%3E%3Crect x='45' y='6' width='24' height='7' rx='2'/%3E%3C!-- Bottom Chair --%3E%3Crect x='41' y='107' width='32' height='7' rx='3.5'/%3E%3Crect x='45' y='101' width='24' height='7' rx='2'/%3E%3C!-- Left Chair --%3E%3Crect x='0' y='41' width='7' height='32' rx='3.5'/%3E%3Crect x='6' y='45' width='7' height='24' rx='2'/%3E%3C!-- Right Chair --%3E%3Crect x='107' y='41' width='7' height='32' rx='3.5'/%3E%3Crect x='101' y='45' width='7' height='24' rx='2'/%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat;
-}
-
-.mesas-tile-elapsed {
-  display: flex; align-items: center; gap: 3px;
-  font-size: 0.6875rem; font-weight: 700; color: #fff;
-  position: absolute; bottom: -20px; white-space: nowrap;
-  background: linear-gradient(135deg, rgba(227,27,43,0.9), rgba(127,29,29,0.9));
-  padding: 2px 7px; border-radius: 100px;
-  box-shadow: 0 2px 8px rgba(227, 27, 43, 0.4);
-}
-
+    radial-gradient(ellipse 55% 45% at 20% 18%, rgba(255,194,26,.2), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 82% 80%, rgba(240,36,46,.2), transparent 70%),
+    repeating-linear-gradient(90deg, transparent 0 168px, rgba(0,0,0,.28) 168px 170px),
+    repeating-linear-gradient(0deg, #4A2C1C 0 38px, #25140C 38px 40px, #42271A 40px 78px, #25140C 78px 80px); }
+/* Guirnalda de farolitos. */
+.mesas-canvas::before { content: ''; position: absolute; z-index: 1; inset: 0 0 auto 0; height: 30px; pointer-events: none; filter: drop-shadow(0 0 7px rgba(255,170,40,.75));
+  background:
+    radial-gradient(ellipse 7px 9px at 50% 17px, #FFC21A 98%, transparent) 0 0 / 64px 30px repeat-x,
+    radial-gradient(ellipse 7px 9px at 50% 14px, #F0242E 98%, transparent) 32px 0 / 64px 30px repeat-x,
+    linear-gradient(#140A06, #140A06) 0 5px / 100% 2px no-repeat; }
+.mesas-canvas.edit-mode { border-style: dashed; border-color: var(--yellow); }
+.mesas-canvas.edit-mode .mesas-tile { cursor: grab; animation: none; }
 .mesas-canvas.edit-mode .mesas-tile:active { cursor: grabbing; }
 
-.mesas-legend {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  color: var(--text-secondary);
-  font-size: 0.8rem;
-}
-.mesas-legend span { display: inline-flex; align-items: center; gap: 6px; }
-.mesas-legend .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-.mesas-legend .dot.free { background: #4ade80; box-shadow: 0 0 8px 1px rgba(74, 222, 128, 0.5); }
-.mesas-legend .dot.occupied { background: #ff4d3d; box-shadow: 0 0 8px 1px rgba(255, 77, 61, 0.55); }
-.mesas-legend-hint { color: var(--text-muted); font-style: italic; }
+/* ---------- Mesas ---------- */
+.mesas-tile { position: absolute; z-index: 10; left: min(var(--mesa-pos-x), calc(100% - 76px)); top: min(var(--mesa-pos-y), calc(100% - 76px)); width: 76px; height: 76px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; margin: 0; padding: 0; border: 4px solid #8A5A32; color: var(--ink); background: radial-gradient(circle at 35% 25%, #FFFDF8, #F6E4C8); box-shadow: 0 7px 0 #5A371D, 0 16px 22px rgba(0,0,0,.5); cursor: pointer; touch-action: none; animation: ms-set .5s var(--spring) backwards; transition: scale .25s var(--spring), border-color .2s; }
+.mesas-tile:nth-child(2) { animation-delay: .05s; } .mesas-tile:nth-child(3) { animation-delay: .1s; } .mesas-tile:nth-child(4) { animation-delay: .15s; } .mesas-tile:nth-child(5) { animation-delay: .2s; } .mesas-tile:nth-child(n+6) { animation-delay: .25s; }
+.mesas-tile.square { border-radius: 20px; }
+.mesas-tile.round { border-radius: 50%; }
+/* El borde del plato. */
+.mesas-tile::before { content: ''; position: absolute; inset: 6px; border: 2px dashed #D9B98F; pointer-events: none; border-radius: 12px; }
+.mesas-tile.round::before { border-radius: 50%; }
+/* Las sillas. */
+.mesas-tile::after { content: ''; position: absolute; inset: -17px; z-index: -1; pointer-events: none; background:
+    linear-gradient(#17803F, #17803F) 50% 0 / 34px 9px no-repeat, linear-gradient(#17803F, #17803F) 50% 100% / 34px 9px no-repeat,
+    linear-gradient(#17803F, #17803F) 0 50% / 9px 34px no-repeat, linear-gradient(#17803F, #17803F) 100% 50% / 9px 34px no-repeat;
+  filter: drop-shadow(0 3px 0 rgba(0,0,0,.45)); transition: inset .3s var(--spring); }
+.mesas-tile:hover:not(:disabled) { scale: 1.08; border-color: var(--yellow); }
+.mesas-tile:hover:not(:disabled)::after { inset: -21px; }
+.mesas-tile:active:not(:disabled) { scale: .96; }
 
-.mesas-modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.6);
-  display: grid;
-  place-items: center;
-  z-index: 1000;
-  padding: 16px;
-}
-.mesas-modal {
-  width: 100%;
-  max-width: 360px;
-  background: #1c1c20;
-  border: 1px solid rgba(227, 27, 43, 0.25);
-  border-radius: 18px;
-  padding: 24px;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(227, 27, 43, 0.06);
-}
-.mesas-modal-header {
-  margin: -24px -24px 0;
-  padding: 22px 24px 16px;
-  background: linear-gradient(135deg, rgba(227, 27, 43, 0.14) 0%, rgba(227, 27, 43, 0.02) 45%, transparent 70%);
-  border-bottom: 1px solid rgba(227, 27, 43, 0.18);
-  border-radius: 18px 18px 0 0;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.mesas-modal-header .mesas-modal-icon { margin-bottom: 2px; }
-.mesas-modal-header h3 { margin: 0; }
-.mesas-modal-header .mesas-modal-order { margin: 0; }
-.mesas-modal-close {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  background: rgba(255,255,255,0.06);
-  border: none;
-  border-radius: 8px;
-  color: var(--text-secondary);
-  width: 30px;
-  height: 30px;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-}
-.mesas-modal-icon {
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  color: #fca5a5;
-  background: rgba(227, 27, 43, 0.15);
-  border-radius: 12px;
-}
-.mesas-modal h3 { margin: 0; color: var(--text-primary); font-size: 1.15rem; }
-.mesas-modal-order { margin: -8px 0 0; color: var(--text-muted); font-size: 0.82rem; }
+.mesas-tile.occupied { border-color: var(--yellow); color: #fff; background: repeating-linear-gradient(0deg, rgba(255,255,255,.16) 0 9px, transparent 9px 18px), repeating-linear-gradient(90deg, rgba(255,255,255,.16) 0 9px, transparent 9px 18px), #C8111B; box-shadow: 0 7px 0 #8A6200, 0 0 26px 4px rgba(255,77,61,.55); animation: ms-set .5s var(--spring) backwards, ms-hot 2.4s ease-in-out .6s infinite; }
+.mesas-tile.occupied::before { border-color: rgba(255,255,255,.55); }
+.mesas-tile.occupied::after { filter: drop-shadow(0 3px 0 rgba(0,0,0,.45)) sepia(1) saturate(7) hue-rotate(-8deg) brightness(1.7); }
+.mesas-tile.inactive { border-color: #55473F; color: #D6CBC3; background: #3A2F29; box-shadow: 0 5px 0 #201914; opacity: .7; }
+.mesas-tile.inactive::before { border-color: #6B5B55; }
+.mesas-tile.inactive::after { filter: grayscale(1) brightness(.7); }
 
-.mesas-form-field { display: flex; flex-direction: column; gap: 6px; font-size: 0.82rem; color: var(--text-secondary); font-weight: 600; }
-.mesas-form-field input {
-  background: #0f0f12;
-  border: 1px solid var(--border-color);
-  border-radius: 10px;
-  padding: 9px 12px;
-  color: #fff;
-  font-size: 0.95rem;
-  font-weight: 500;
-}
-.mesas-form-field input:focus { outline: none; border-color: #E31B2B; }
+.mesas-tile-number { z-index: 2; font: 400 24px/1.05 var(--display); }
+.mesas-tile.occupied .mesas-tile-number { text-shadow: 0 3px 0 rgba(60,0,4,.6); }
+.mesas-tile-seats { z-index: 2; display: flex; align-items: center; gap: 4px; color: var(--soft); font-size: 11px; font-weight: 900; }
+.mesas-tile.occupied .mesas-tile-seats { color: #fff; }
+.mesas-tile.inactive .mesas-tile-seats { color: #D6CBC3; }
+.mesas-tile-dish { position: absolute; z-index: 3; top: -20px; right: -22px; width: 42px; height: 34px; object-fit: contain; pointer-events: none; filter: drop-shadow(0 5px 4px rgba(0,0,0,.55)); animation: ms-bob 2.8s ease-in-out infinite; }
+.mesas-tile-elapsed { position: absolute; z-index: 3; left: 50%; bottom: -24px; display: flex; align-items: center; gap: 3px; padding: 2px 8px; border-radius: 99px; color: var(--ink); background: var(--yellow); box-shadow: 0 3px 0 #8A6200; font-size: 11px; font-weight: 900; white-space: nowrap; translate: -50% 0; }
 
-.mesas-shape-picker { display: flex; gap: 8px; }
-.mesas-shape-picker button {
-  flex: 1;
-  padding: 9px;
-  border-radius: 10px;
-  border: 1px solid var(--border-color);
-  background: rgba(255,255,255,0.03);
-  color: var(--text-secondary);
-  font-weight: 600;
-  cursor: pointer;
-}
-.mesas-shape-picker button.active { background: #E31B2B; border-color: #E31B2B; color: #fff; }
+/* ---------- Leyenda ---------- */
+.mesas-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--ink); font-size: 12.5px; font-weight: 900; }
+.mesas-legend span { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 99px; background: var(--paper); }
+.mesas-legend .dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; }
+.mesas-legend .dot.free { border: 3px solid #17803F; background: #FFF3DD; }
+.mesas-legend .dot.occupied { border: 3px solid var(--yellow); background: var(--red); }
+.mesas-legend .mesas-legend-hint { color: #4A3300; background: #FFE9A8; }
 
-.mesas-form-error { color: #fca5a5; font-size: 0.82rem; background: rgba(227, 27, 43,0.1); border-radius: 8px; padding: 8px 10px; }
+/* ---------- Ventana de mesa ---------- */
+.mesas-modal-overlay { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 16px; background: rgba(8,3,2,.82); backdrop-filter: blur(6px); }
+.mesas-modal { position: relative; display: flex; flex-direction: column; gap: 14px; width: 100%; max-width: 400px; max-height: calc(100dvh - 32px); overflow-y: auto; overscroll-behavior: contain; padding: 0 18px 18px; border-radius: 28px; color: var(--ink); background: var(--paper); box-shadow: 0 40px 90px -30px #000, 0 0 0 1px rgba(255,194,26,.28); scrollbar-width: thin; }
+.mesas-modal > * { flex: 0 0 auto; }
+.mesas-modal-overlay .mesas-modal .mesas-modal-header { position: relative; display: flex; flex-direction: row; align-items: center !important; gap: 12px; margin: 0 -18px; padding: 20px 66px 28px 16px !important; border: 0; border-radius: 0; color: #fff; background: repeating-linear-gradient(105deg, rgba(255,255,255,.055) 0 22px, transparent 22px 44px), radial-gradient(120% 140% at 0% 0%, #F0242E, #C8111B 55%, #8E0710); }
+.mesas-modal-header::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 12px; background: radial-gradient(circle at 12px 12px, #FFF8EE 11px, transparent 12px) 0 0 / 24px 12px repeat-x; }
+.mesas-modal-header img { flex: 0 0 auto; width: 58px; height: auto; filter: drop-shadow(0 8px 10px rgba(0,0,0,.35)); animation: ms-bob 3.6s ease-in-out infinite; }
+.mesas-modal-overlay .mesas-modal h3 { min-width: 0; margin: 0; color: #fff; font: 400 clamp(19px, 5.4vw, 24px)/1.2 var(--display); white-space: nowrap; }
+.mesas-modal-overlay .mesas-modal .mesas-modal-close { position: absolute; z-index: 5; top: 16px; right: 14px; display: grid; place-items: center; width: 44px !important; height: 44px !important; min-width: 44px !important; min-height: 44px !important; padding: 0; border: 0; border-radius: 50% !important; color: var(--ink) !important; background: #fff !important; box-shadow: 0 5px 0 rgba(0,0,0,.22); cursor: pointer; transition: rotate .3s var(--spring); }
+.mesas-modal .mesas-modal-close:hover { rotate: 90deg; }
+.mesas-modal .mesas-form-field { display: flex; flex-direction: column; gap: 6px; color: var(--soft); font-size: 12px; font-weight: 900; text-transform: uppercase; letter-spacing: .04em; }
+.mesas-modal .mesas-form-field input { min-height: 48px; padding: 0 14px; border: 2px solid var(--dash); border-radius: 14px; color: var(--ink); background: #fff; font: 800 16px Archivo, system-ui, sans-serif; text-transform: none; }
+.mesas-modal .mesas-form-field input:focus { border-color: var(--red); outline: none; }
+.mesas-modal .mesas-form-field .num-stepper { border: 2px solid var(--dash); border-radius: 14px; background: #fff; }
+.mesas-modal .mesas-form-field .num-stepper:focus-within { border-color: var(--red); }
+.mesas-modal .mesas-form-field .num-stepper .num-stepper-input { min-height: 44px; padding: 0 12px !important; color: var(--ink) !important; background: transparent; font: 400 18px var(--display); }
+.mesas-modal .mesas-form-field .num-stepper .num-stepper-input:focus { border: 0; }
+.mesas-shape-picker { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mesas-modal .mesas-shape-picker button { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; border: 2px solid var(--dash); border-radius: 14px; color: var(--ink); background: #fff; font: 900 14px Archivo, system-ui, sans-serif; cursor: pointer; }
+.mesas-shape-picker button::before { content: ''; width: 16px; height: 16px; border: 3px solid currentColor; border-radius: 5px; }
+.mesas-shape-picker button:last-child::before { border-radius: 50%; }
+.mesas-modal .mesas-shape-picker button.active { border-color: var(--red); color: #fff; background: var(--red); box-shadow: 0 4px 0 #8E0710; }
+.mesas-form-error { padding: 10px 12px; border-radius: 12px; color: #8E0710; background: #FFE1DD; font-size: 13px; font-weight: 700; }
+.mesas-form-actions { display: flex; gap: 10px; padding-top: 14px; border-top: 2px dashed var(--dash); }
+.mesas-modal-overlay .mesas-btn-primary { flex: 1; min-height: 52px; color: var(--ink); background: var(--yellow); box-shadow: 0 5px 0 #C98F00; }
+.mesas-modal-overlay .mesas-btn-danger { min-height: 52px; color: #8E0710; background: #FFE1DD; box-shadow: 0 5px 0 #E8B4AC; }
 
-.mesas-form-actions { display: flex; gap: 10px; margin-top: 6px; }
-.mesas-form-actions .mesas-btn-primary { flex: 1; }
-
-@media (max-width: 767px) {
-  .mesas-modal-overlay { place-items: end center; padding: 6px; overflow: hidden; }
-  .mesas-modal {
-    max-width: none;
-    max-height: calc(100dvh - 6px);
-    overflow-y: auto;
-    padding: 20px 16px 16px;
-    border-radius: 18px 18px 10px 10px;
-  }
-  .mesas-modal-close { width: 36px; height: 36px; }
-  .mesas-modal-header {
-    margin: -20px -16px 0;
-    padding: 18px 16px 14px;
-    border-radius: 18px 18px 0 0;
-  }
-  .mesas-form-actions { display: grid; grid-template-columns: 1fr 1.2fr; }
-  .mesas-form-actions button { width: 100%; min-height: 44px; }
-}
-
-/* El plano conserva sus coordenadas, pero las mesas se compactan en teléfono. */
+/* ---------- Pantallas ---------- */
+@media (max-width: 1100px) { .mesas-art { display: none; } }
 @media (max-width: 600px) {
-  .mesas-page { gap: 14px; }
-
-  .mesas-canvas {
-    min-height: 320px;
-    aspect-ratio: 1.08 / 1;
-    background-size: auto, auto, 22px 22px, 22px 22px, auto;
-  }
-
-  .mesas-tile {
-    left: var(--mesa-phone-x, min(var(--mesa-pos-x), calc(100% - 66px)));
-    top: min(var(--mesa-pos-y), calc(100% - 88px));
-    width: 54px;
-    height: 58px;
-    border-width: 3px;
-    gap: 2px;
-  }
-
-  .mesas-canvas:not(.edit-mode) .mesas-tile {
-    left: var(--mesa-phone-x, var(--mesa-pos-x));
-    top: var(--mesa-phone-y, var(--mesa-pos-y));
-  }
-
+  .mesas-page { gap: 12px; }
+  .mesas-page-header { flex-wrap: wrap; row-gap: 12px; padding: 28px 12px 12px; border-radius: 22px; }
+  .mesas-page-title-wrap { flex: 1 1 0; }
+  .mesas-page .mesas-page-header .page-title { font-size: clamp(19px, 6vw, 24px); }
+  .mesas-header-actions { flex-wrap: wrap; width: 100%; margin: 0; }
+  .mesas-page .mesas-header-actions .mesas-btn { flex: 1 1 40%; padding: 0 10px; }
+  .mesas-page .mesas-page-header p { font-size: 12.5px; }
+  .mesas-art { display: flex; flex: 0 0 56px; height: 52px; }
+  .mesas-art img:first-child { display: none; }
+  .mesas-art img + img { height: 58px; max-width: 100%; margin: 0; }
+  /* El plano conserva sus coordenadas, pero las mesas se compactan. */
+  .mesas-canvas { min-height: 380px; max-height: none; aspect-ratio: 4 / 5; border-width: 5px; border-radius: 22px; }
+  .mesas-tile { left: min(var(--mesa-pos-x), calc(100% - 54px)); top: min(var(--mesa-pos-y), calc(100% - 58px)); width: 54px; height: 58px; border-width: 3px; }
   .mesas-tile.square { border-radius: 15px; }
-  .mesas-tile-number { font-size: 1.08rem; }
-  .mesas-tile-seats { gap: 2px; font-size: 0.6875rem; }
+  .mesas-tile::before { inset: 3px; border-radius: 9px; }
+  .mesas-tile::after { inset: -8px; background-size: 24px 4px, 24px 4px, 4px 24px, 4px 24px; }
+  .mesas-tile:hover:not(:disabled)::after { inset: -9px; }
+  .mesas-tile-number { font-size: 18px; }
+  .mesas-tile-seats { gap: 2px; }
   .mesas-tile-seats svg { width: 9px; height: 9px; }
-
-  .mesas-tile-elapsed {
-    left: 50%;
-    bottom: -15px;
-    max-width: 60px;
-    padding: 2px 4px;
-    overflow: hidden;
-    font-size: 0.6875rem;
-    text-overflow: ellipsis;
-    transform: translateX(-50%);
-  }
+  .mesas-tile-dish { top: -15px; right: -12px; width: 28px; height: 24px; }
+  .mesas-tile-elapsed { bottom: -19px; max-width: 64px; padding: 1px 5px; overflow: hidden; font-size: 10px; }
+  .mesas-tile-elapsed svg { display: none; }
+  .mesas-modal-overlay { padding: 14px 12px; }
+  .mesas-form-actions .mesas-btn { padding: 0 14px; }
 }
+@media (max-width: 340px) { .mesas-art { display: none; } }
+/* Teléfono apaisado. */
+@media (max-height: 520px) {
+  .mesas-page-header { flex-wrap: nowrap; padding-block: 26px 10px; }
+  .mesas-page .mesas-page-header .page-title { font-size: 20px; }
+  .mesas-art { display: none; }
+  .mesas-header-actions { width: auto; margin-left: auto; }
+  .mesas-modal-overlay { padding-block: 8px; }
+  .mesas-modal { max-height: calc(100dvh - 16px); }
+  .mesas-modal-overlay .mesas-modal .mesas-modal-header { padding-block: 10px 18px !important; }
+  .mesas-modal-header img { width: 44px; }
+}
+
+@keyframes ms-bob { 50% { translate: 0 -5px; rotate: -3deg; } }
+@keyframes ms-set { from { opacity: 0; scale: .4; } }
+@keyframes ms-hot { 50% { box-shadow: 0 7px 0 #8A6200, 0 0 36px 11px rgba(255,150,40,.6); } }
+@media (prefers-reduced-motion: reduce) { .mesas-page, .mesas-page *, .mesas-page *::after, .mesas-modal, .mesas-modal * { animation: none !important; transition: none !important; } }

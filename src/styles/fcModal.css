@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo:wdth,wght@75..100,400..900&display=swap');
+/* Modelo único de ventana emergente Full China:
+   toldo rojo con la caja del local, cuerpo de papel de comanda y acción amarilla.
+   Estructura: .fc-modal-backdrop > .fc-modal > (.fc-modal-head, .fc-modal-body, .fc-modal-foot) */
+.fc-modal-backdrop.fc-modal-backdrop { position: fixed; inset: 0; z-index: 1400; display: grid; place-items: center; padding: 20px; background: rgba(8, 3, 2, .82); backdrop-filter: blur(6px); animation: fc-fade .2s ease both; }
+.fc-modal { --fc-paper: #FFF8EE; --fc-ink: #17100E; --fc-red: #D9141E; position: relative; display: flex; flex-direction: column; width: min(560px, 100%); max-height: min(760px, calc(100dvh - 40px)); overflow: hidden; border-radius: 28px; color: var(--fc-ink); background: var(--fc-paper); box-shadow: 0 40px 90px -30px #000, 0 0 0 1px rgba(255, 194, 26, .28); font-family: Archivo, system-ui, sans-serif; animation: fc-rise .45s cubic-bezier(.3, 1.35, .5, 1) both; }
+.fc-modal-head { position: relative; flex: 0 0 auto; display: flex; align-items: center; gap: 14px; padding: 22px 66px 30px 20px; color: #fff; background: repeating-linear-gradient(105deg, rgba(255,255,255,.055) 0 22px, transparent 22px 44px), radial-gradient(120% 140% at 0% 0%, #F0242E, #C8111B 55%, #8E0710); }
+/* Borde festoneado, como un toldo. */
+.fc-modal-head::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 12px; background: radial-gradient(circle at 12px 12px, var(--fc-paper) 11px, transparent 12px) 0 0 / 24px 12px repeat-x; }
+.fc-modal-art { flex: 0 0 auto; width: 84px; height: auto; filter: drop-shadow(0 8px 10px rgba(0,0,0,.35)); animation: fc-bob 3.6s ease-in-out infinite; }
+.fc-modal-title { min-width: 0; }
+.fc-modal-eyebrow { display: inline-block; margin-bottom: 6px; padding: 3px 10px; border-radius: 99px; color: #17100E; background: #FFC21A; font: 800 11px/1.5 Archivo, system-ui, sans-serif; text-transform: uppercase; letter-spacing: .05em; }
+.fc-modal h2 { margin: 0; color: #fff; font: 400 clamp(20px, 5.6vw, 28px)/1.12 'Alfa Slab One', Rockwell, serif; letter-spacing: 0; }
+.fc-modal-title p { margin: 5px 0 0; color: #FFE5DA; font-size: 13px; line-height: 1.4; }
+.fc-modal-close.fc-modal-close { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 44px; height: 44px; min-height: 0; padding: 0; border: 0; border-radius: 50%; color: #17100E; background: #fff; box-shadow: 0 5px 0 rgba(0,0,0,.22); cursor: pointer; transition: transform .3s cubic-bezier(.3,1.6,.5,1); }
+.fc-modal-close.fc-modal-close:hover { transform: rotate(90deg) scale(1.06); }
+.fc-modal-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: grid; align-content: start; grid-auto-rows: max-content; gap: 10px; padding: 18px 18px 14px; scrollbar-width: thin; scrollbar-color: #E4D0BC transparent; }
+.fc-modal .fc-ticket.fc-ticket { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 13px 16px 13px 20px; border: 1px solid #F0E3D4; border-radius: 16px; color: #17100E; background: #fff; box-shadow: 0 14px 24px -20px rgba(90,30,10,.6); text-align: left; cursor: pointer; animation: fc-slide .4s cubic-bezier(.2,.8,.2,1) backwards; transition: transform .25s cubic-bezier(.3,1.6,.5,1), border-color .2s; }
+.fc-ticket::before { content: ''; position: absolute; left: 0; top: 12px; bottom: 12px; width: 5px; border-radius: 0 5px 5px 0; background: var(--fc-red); }
+.fc-ticket:nth-child(2) { animation-delay: .04s; } .fc-ticket:nth-child(3) { animation-delay: .08s; } .fc-ticket:nth-child(4) { animation-delay: .12s; } .fc-ticket:nth-child(n+5) { animation-delay: .16s; }
+.fc-modal .fc-ticket.fc-ticket:hover { border-color: #D9141E; transform: translateX(4px); }
+.fc-modal .fc-ticket.fc-ticket:active { transform: scale(.98); }
+.fc-modal .fc-ticket > div:first-child { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
+.fc-modal .fc-ticket strong { font: 400 18px/1.2 'Alfa Slab One', Rockwell, serif; color: #17100E; }
+.fc-modal .fc-ticket small { flex-basis: 100%; color: #6B5B55; font-size: 12.5px; }
+.fc-modal .fc-ticket .ord-badge { padding: 3px 9px; border: 0; border-radius: 99px; font-size: 11px; font-weight: 800; }
+.fc-modal .fc-ticket .ord-badge.paid { color: #fff; background: #14803F; }
+.fc-modal .fc-ticket .ord-badge.pending { color: #17100E; background: #FFC21A; }
+.fc-modal .fc-ticket > .money-with-bcv { flex: 0 0 auto; display: grid; justify-items: end; text-align: right; }
+.fc-modal .fc-ticket .money-with-bcv * { color: #6B5B55; font-size: 12px; }
+.fc-modal .fc-ticket .money-with-bcv > :first-child { color: #C10F19; font-size: 17px; font-weight: 900; }
+.fc-modal-empty { display: grid; justify-items: center; gap: 10px; padding: 40px 16px; color: #6B5B55; text-align: center; }
+.fc-modal-empty img { width: 110px; height: auto; animation: fc-bob 3s ease-in-out infinite; }
+.fc-modal-foot { flex: 0 0 auto; padding: 14px 18px calc(18px + env(safe-area-inset-bottom, 0px)); border-top: 2px dashed #E4D0BC; }
+.fc-modal-action.fc-modal-action { display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; min-height: 52px; border: 0; border-radius: 16px; color: #17100E; background: #FFC21A; box-shadow: 0 5px 0 #C98F00; font: 900 15px Archivo, system-ui, sans-serif; cursor: pointer; transition: transform .15s, box-shadow .15s; }
+.fc-modal-action.fc-modal-action:active { transform: translateY(4px); box-shadow: 0 1px 0 #C98F00; }
+.fc-modal :focus-visible { outline: 3px solid #FFC21A; outline-offset: 2px; }
+@keyframes fc-fade { from { opacity: 0; } }
+@keyframes fc-rise { from { opacity: 0; transform: translateY(50px) scale(.94); } }
+@keyframes fc-slide { from { opacity: 0; transform: translateY(14px); } }
+@keyframes fc-bob { 50% { transform: translateY(-6px) rotate(-3deg); } }
+/* Teléfono: centrada, con margen alrededor. */
+@media (max-width: 600px) {
+  .fc-modal-backdrop.fc-modal-backdrop { place-items: center; padding: max(14px, env(safe-area-inset-top, 0px)) 12px max(14px, env(safe-area-inset-bottom, 0px)); }
+  .fc-modal { width: 100%; max-height: calc(100dvh - max(14px, env(safe-area-inset-top, 0px)) - max(14px, env(safe-area-inset-bottom, 0px))); border-radius: 26px; }
+  .fc-modal-foot { padding-bottom: 18px; }
+  .fc-modal-art { width: 62px; }
+  .fc-modal-head { gap: 11px; padding: 18px 62px 28px 15px; }
+}
+/* Teléfono horizontal: cabecera compacta para dejar sitio a la lista. */
+@media (max-height: 520px) {
+  .fc-modal-backdrop.fc-modal-backdrop { padding-block: 8px; }
+  .fc-modal { max-height: calc(100dvh - 16px); }
+  .fc-modal-head { padding-block: 10px 18px; }
+  .fc-modal-art { width: 48px; }
+  .fc-modal-title p { display: none; }
+  .fc-modal-foot { padding-block: 8px 10px; }
+  .fc-modal-action.fc-modal-action { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .fc-modal-backdrop, .fc-modal, .fc-modal * { animation: none !important; transition: none !important; } }
+
+/* Resumen en dos cifras, entre la cabecera y la lista. */
+.fc-modal-summary { flex: 0 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px 18px 0; }
+.fc-modal .fc-modal-summary > div { display: grid; align-content: start; justify-items: start; gap: 3px; min-width: 0; padding: 11px 14px; border: 2px dashed #E4D0BC; border-radius: 16px; background: #FFF1DC; }
+.fc-modal .fc-modal-summary > div > span:first-child { color: #6B5B55; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
+.fc-modal .fc-modal-summary > div > strong { color: #17100E; font: 400 22px/1.2 'Alfa Slab One', Rockwell, serif; }
+.fc-modal .fc-modal-summary .money-with-bcv { display: grid; justify-items: start; text-align: left; }
+.fc-modal .fc-modal-summary .money-with-bcv > * { color: #6B5B55; font-size: 12px; }
+.fc-modal .fc-modal-summary .money-with-bcv > :first-child { color: #C10F19; font: 400 22px/1.2 'Alfa Slab One', Rockwell, serif; }
+/* Ticket que se despliega con el detalle de la orden. */
+.fc-modal .fc-ticket.is-expanded { align-items: flex-start; border-color: #D9141E; }
+.fc-modal .fc-ticket > div:first-child { flex: 1 1 auto; }
+.fc-modal .fc-ticket .db-order-items-detail { flex-basis: 100%; display: flex; flex-direction: column; gap: 4px; margin-top: 8px; padding: 9px 12px; border: 0; border-radius: 12px; color: #17100E; background: #FFF1DC; font-size: 13px; }
+.fc-modal .fc-ticket .db-order-items-title { color: #A50A13; font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: .06em; }
+/* Aviso con texto y dos acciones. */
+.fc-modal .fc-modal-text { margin: 0; color: #3D2F2A; font-size: 15px; line-height: 1.55; }
+.fc-modal .fc-modal-error { margin: 0; padding: 10px 12px; border-radius: 12px; color: #8E0710; background: #FFE1DD; font-size: 13px; line-height: 1.4; }
+.fc-modal-foot.is-split { display: grid; grid-template-columns: 1fr 1.5fr; gap: 10px; }
+.fc-modal .fc-modal-secondary.fc-modal-secondary { min-height: 52px; border: 2px solid #E4D0BC; border-radius: 16px; color: #17100E; background: #fff; font: 800 15px Archivo, system-ui, sans-serif; cursor: pointer; }
+.fc-modal .fc-modal-action:disabled { opacity: .65; cursor: wait; }
+@media (max-height: 520px) { .fc-modal-summary { padding-top: 8px; } .fc-modal .fc-modal-summary > div { padding-block: 6px; } .fc-modal .fc-modal-secondary.fc-modal-secondary { min-height: 44px; } }

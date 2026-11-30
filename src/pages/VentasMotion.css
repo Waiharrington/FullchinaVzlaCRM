@@ -1,0 +1,136 @@
+/* Microinteracciones de Ventas. Solo mueven y adornan; no cambian nada más.
+   Se usan translate/scale/rotate para no pisar los transform existentes. */
+
+/* ---------- Toldo ---------- */
+.page.caja-v2 .cash-session-strip { animation: vm-drop .5s cubic-bezier(.3,1.4,.5,1) backwards; }
+.page.caja-v2 .cash-awning-brand h1 { animation: vm-rise .5s .12s cubic-bezier(.3,1.5,.5,1) backwards; }
+.page.caja-v2 .cash-awning-brand:hover img { animation: vm-shake .6s ease-in-out infinite; }
+.page.caja-v2 .bcv-refresh-btn svg:not(.is-spinning) { transition: rotate .5s cubic-bezier(.3,1.6,.5,1); }
+.page.caja-v2 .bcv-refresh-btn:hover svg:not(.is-spinning) { rotate: 180deg; }
+.page.caja-v2 .cash-session-primary-btn:hover svg { animation: vm-wiggle .5s ease-in-out; }
+
+/* ---------- Categorías y búsqueda ---------- */
+.page.caja-v2 .category-tab { animation: vm-rise .4s cubic-bezier(.3,1.5,.5,1) backwards; }
+.page.caja-v2 .category-tab:nth-child(2) { animation-delay: .04s; }
+.page.caja-v2 .category-tab:nth-child(3) { animation-delay: .08s; }
+.page.caja-v2 .category-tab:nth-child(4) { animation-delay: .12s; }
+.page.caja-v2 .category-tab:nth-child(n+5) { animation-delay: .16s; }
+.page.caja-v2 .category-tab:active { scale: .92; }
+.page.caja-v2 .category-tab.active { animation: vm-jelly .5s ease; }
+.page.caja-v2 .search-box { transition: scale .3s cubic-bezier(.3,1.6,.5,1), border-color .2s, box-shadow .2s; }
+.page.caja-v2 .search-box:focus-within { scale: 1.012; }
+.page.caja-v2 .search-box:focus-within .search-icon { animation: vm-search .7s ease; }
+.page.caja-v2 .search-clear-btn { animation: vm-pop .3s cubic-bezier(.3,1.7,.5,1); }
+.page.caja-v2 .category-picker-btn { transition: scale .2s; }
+.page.caja-v2 .category-picker-btn:active { scale: .96; }
+.page.caja-v2 .category-picker-btn > svg:first-child { animation: vm-wiggle .6s .8s ease-in-out; }
+
+/* ---------- Carta ---------- */
+.page.caja-v2 .products-container .product-card:not(.product-card-skeleton) { animation: vm-card .5s cubic-bezier(.3,1.35,.5,1) backwards; }
+.page.caja-v2 .products-container .product-card:nth-child(2) { animation-delay: .05s; }
+.page.caja-v2 .products-container .product-card:nth-child(3) { animation-delay: .1s; }
+.page.caja-v2 .products-container .product-card:nth-child(4) { animation-delay: .15s; }
+.page.caja-v2 .products-container .product-card:nth-child(5) { animation-delay: .2s; }
+.page.caja-v2 .products-container .product-card:nth-child(n+6) { animation-delay: .25s; }
+/* Brillo que cruza la foto al pasar o tocar. */
+.page.caja-v2 .product-image-area::after { content: ''; position: absolute; z-index: 1; top: -20%; bottom: -20%; left: -60%; width: 35%; rotate: 14deg; background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent); pointer-events: none; opacity: 0; }
+.page.caja-v2 .product-card:is(:hover, :active) .product-image-area::after { animation: vm-shine .75s ease; }
+.page.caja-v2 .product-card:hover .product-card-price { animation: vm-jelly .5s ease; }
+.page.caja-v2 .product-card:active .product-quick-add-btn { animation: vm-burst .45s ease; }
+.page.caja-v2 .badge-variants { animation: vm-wiggle 3.5s 1.2s ease-in-out infinite; }
+.page.caja-v2 .badge-popular { animation: vm-beat 2.4s ease-in-out infinite; }
+
+/* ---------- La comanda ---------- */
+.cart-sidebar .cart-badge-type { animation: vm-pop .35s cubic-bezier(.3,1.7,.5,1); }
+.cart-sidebar .cart-item-thumb { transition: scale .3s cubic-bezier(.3,1.6,.5,1), rotate .3s; }
+.cart-sidebar .cart-item-row:hover .cart-item-thumb { scale: 1.12; rotate: -5deg; }
+.cart-sidebar :is(.qty-btn-sm, .cart-item-remove, .customer-add-btn, .customer-chip-clear, .mobile-cart-close) { transition: scale .2s cubic-bezier(.3,1.8,.5,1), rotate .3s cubic-bezier(.3,1.6,.5,1), background .2s; }
+.cart-sidebar :is(.qty-btn-sm, .cart-item-remove, .customer-add-btn, .customer-chip-clear, .mobile-cart-close):hover { scale: 1.12; }
+.cart-sidebar :is(.qty-btn-sm, .cart-item-remove, .customer-add-btn, .customer-chip-clear, .mobile-cart-close):active { scale: .82; }
+.cart-sidebar :is(.customer-add-btn, .mobile-cart-close):hover { rotate: 90deg; }
+.cart-sidebar .cart-item-remove:hover svg { animation: vm-shake .45s ease-in-out; }
+.cart-sidebar .qty-display { display: inline-block; animation: vm-bump .4s cubic-bezier(.3,1.8,.5,1); }
+.cart-sidebar .cart-item-price { animation: vm-flash .6s ease; }
+.cart-sidebar .final-amount { transform-origin: right center; animation: vm-bump .5s cubic-bezier(.3,1.8,.5,1); }
+.cart-sidebar .notes-wrap:focus-within .notes-icon { animation: vm-write .8s ease-in-out; }
+.cart-sidebar .customer-selected-chip { animation: vm-card .4s cubic-bezier(.3,1.5,.5,1); }
+.cart-sidebar .customer-dropdown-menu { animation: vm-drop .25s ease; }
+.cart-sidebar .customer-dropdown-item { transition: translate .2s cubic-bezier(.3,1.6,.5,1); }
+.cart-sidebar .customer-dropdown-item:hover { translate: 5px 0; }
+.cart-sidebar .order-type-card { transition: scale .2s cubic-bezier(.3,1.8,.5,1), background .2s, border-color .2s, box-shadow .2s; }
+.cart-sidebar .order-type-card:active { scale: .93; }
+.cart-sidebar .order-type-card.active { animation: vm-jelly .5s ease; }
+.cart-sidebar .order-type-card:hover .order-type-icon { animation: vm-wiggle .5s ease-in-out; }
+.cart-sidebar .order-type-card.active .order-type-icon { animation: vm-drive .8s cubic-bezier(.3,1.5,.5,1); }
+.cart-sidebar .table-picker-grid .table-picker-btn { animation: vm-pop .35s cubic-bezier(.3,1.6,.5,1) backwards; transition: scale .2s cubic-bezier(.3,1.8,.5,1); }
+.cart-sidebar .table-picker-grid .table-picker-btn:nth-child(2n) { animation-delay: .05s; }
+.cart-sidebar .table-picker-grid .table-picker-btn:nth-child(3n) { animation-delay: .1s; }
+.cart-sidebar .table-picker-grid .table-picker-btn:hover:not(:disabled) { scale: 1.08; }
+.cart-sidebar .table-picker-grid .table-picker-btn:active:not(:disabled) { scale: .88; }
+.cart-sidebar .table-picker-grid .table-picker-btn.selected { animation: vm-jelly .5s ease; }
+.cart-sidebar .delivery-fee-input:focus-within .delivery-fee-icon { animation: vm-drive .8s ease; }
+.cart-sidebar .divide-payment-arrow { transition: translate .3s cubic-bezier(.3,1.8,.5,1); }
+.cart-sidebar .divide-payment-link:hover:not(:disabled) .divide-payment-arrow { translate: 6px 0; }
+.cart-sidebar .divide-payment-icon { animation: vm-pop .4s cubic-bezier(.3,1.7,.5,1); }
+.cart-sidebar .pay-error { animation: vm-shake .45s ease-in-out; }
+.cart-sidebar :is(.btn-pay-red, .btn-kitchen-red) { position: relative; overflow: hidden; }
+.cart-sidebar .btn-pay-red:not(:disabled)::after { content: ''; position: absolute; top: -20%; bottom: -20%; left: -40%; width: 28%; rotate: 14deg; background: linear-gradient(90deg, transparent, rgba(255,255,255,.75), transparent); pointer-events: none; animation: vm-sweep 3.2s ease-in-out infinite; }
+.cart-sidebar .btn-kitchen-red:not(:disabled) svg { transform-origin: bottom center; animation: vm-flame .9s ease-in-out infinite; }
+.cart-sidebar .btn-pay-red:hover:not(:disabled) svg { animation: vm-wiggle .5s ease-in-out; }
+.cart-sidebar .payment-badge-pill { transition: translate .25s cubic-bezier(.3,1.8,.5,1), rotate .25s; }
+.cart-sidebar .payment-badge-pill:hover { translate: 0 -3px; rotate: -2deg; }
+
+/* ---------- Barra «Ver pedido» ---------- */
+.mobile-cart-trigger .mobile-cart-trigger-summary svg { animation: vm-wiggle .6s ease-in-out; }
+.mobile-cart-trigger .mobile-cart-trigger-summary strong { display: inline-block; animation: vm-bump .5s cubic-bezier(.3,1.8,.5,1); }
+.mobile-cart-trigger .mobile-cart-trigger-action { animation: vm-beat 2s ease-in-out infinite; }
+.mobile-cart-trigger.mobile-cart-trigger:active { scale: .97; }
+
+/* ---------- Ventanas ---------- */
+.fc-skin :is(.variant-option-card, .category-sheet-grid button) { animation: vm-card .4s cubic-bezier(.3,1.4,.5,1) backwards; transition: scale .2s cubic-bezier(.3,1.8,.5,1), border-color .2s, background .2s; }
+.fc-skin :is(.variant-option-card, .category-sheet-grid button):nth-child(2n) { animation-delay: .05s; }
+.fc-skin :is(.variant-option-card, .category-sheet-grid button):nth-child(3n) { animation-delay: .1s; }
+.fc-skin :is(.variant-option-card, .category-sheet-grid button):active { scale: .96; }
+.fc-skin .variant-option-card:hover .variant-option-img { animation: vm-wiggle .5s ease-in-out; }
+.fc-skin .variant-option-card.is-selected .variant-option-emoji { animation: vm-check .5s cubic-bezier(.3,1.7,.5,1); }
+.fc-skin .quantity-modifier-controls strong { display: inline-block; animation: vm-bump .4s cubic-bezier(.3,1.8,.5,1); }
+.fc-skin :is(.quantity-modifier-controls button, .payment-tab-btn, .cash-currency-btn, .variant-selector-cta, .btn-modal-submit-red, .btn-modal-cancel, .btn-confirm-payment-red) { transition: scale .2s cubic-bezier(.3,1.8,.5,1), background .2s; }
+.fc-skin :is(.quantity-modifier-controls button, .payment-tab-btn, .cash-currency-btn, .variant-selector-cta, .btn-modal-submit-red, .btn-modal-cancel, .btn-confirm-payment-red):active:not(:disabled) { scale: .9; }
+.fc-skin .payment-tab-btn.active { animation: vm-jelly .45s ease; }
+
+/* ---------- Venta registrada ---------- */
+.page.caja-v2 .success-hero-title { animation: vm-rise .6s .2s cubic-bezier(.3,1.6,.5,1) backwards; }
+.page.caja-v2 .confetti-dots-bg { animation: vm-confetti 6s ease-in-out infinite; }
+.page.caja-v2 .metric-box { animation: vm-card .5s .35s cubic-bezier(.3,1.5,.5,1) backwards; }
+.page.caja-v2 .metric-box:nth-child(2) { animation-delay: .43s; }
+.page.caja-v2 .metric-box:nth-child(3) { animation-delay: .51s; }
+.page.caja-v2 .badge-status { animation: vm-pop .4s .65s cubic-bezier(.3,1.7,.5,1) backwards; }
+.page.caja-v2 .ticket-receipt-card { animation: vm-print .9s .25s cubic-bezier(.2,.9,.3,1) backwards; }
+.page.caja-v2 .timeline-step { animation: vm-card .5s .6s cubic-bezier(.3,1.5,.5,1) backwards; }
+.page.caja-v2 .timeline-step:nth-of-type(3) { animation-delay: .8s; }
+.page.caja-v2 .timeline-step:nth-of-type(4) { animation-delay: 1s; }
+
+@keyframes vm-drop { from { opacity: 0; translate: 0 -16px; } }
+@keyframes vm-rise { from { opacity: 0; translate: 0 14px; } }
+@keyframes vm-card { from { opacity: 0; translate: 0 22px; scale: .92; } }
+@keyframes vm-pop { from { opacity: 0; scale: .3; } }
+@keyframes vm-jelly { 30% { scale: 1.12 .9; } 55% { scale: .94 1.07; } 78% { scale: 1.03 .98; } }
+@keyframes vm-bump { 0% { scale: .6; } 60% { scale: 1.22; } }
+@keyframes vm-flash { 0% { opacity: .2; translate: 0 6px; } }
+@keyframes vm-shake { 25% { rotate: -9deg; } 75% { rotate: 9deg; } }
+@keyframes vm-wiggle { 5% { rotate: -12deg; } 10% { rotate: 9deg; } 15% { rotate: -5deg; } 20% { rotate: 0deg; } }
+@keyframes vm-search { 25% { translate: 3px -3px; } 50% { translate: -2px 2px; } 75% { translate: 2px 1px; } }
+@keyframes vm-write { 25% { translate: 5px 0; rotate: 10deg; } 50% { translate: 0 0; rotate: -6deg; } 75% { translate: 4px 0; } }
+@keyframes vm-drive { 0% { translate: -16px 0; opacity: 0; } 60% { translate: 4px 0; opacity: 1; } }
+@keyframes vm-shine { 0% { left: -60%; opacity: 1; } 100% { left: 135%; opacity: 1; } }
+@keyframes vm-sweep { 0%, 55% { left: -40%; } 90%, 100% { left: 130%; } }
+@keyframes vm-burst { 35% { scale: 1.35; box-shadow: 0 0 0 12px rgba(255,194,26,.4); } 100% { box-shadow: 0 0 0 22px rgba(255,194,26,0); } }
+@keyframes vm-beat { 8% { scale: 1.08; } 16% { scale: 1; } }
+@keyframes vm-flame { 50% { scale: 1.12 1.22; rotate: -6deg; } }
+@keyframes vm-check { from { scale: 0; rotate: -120deg; } }
+@keyframes vm-confetti { 50% { translate: 0 10px; scale: 1.04; } }
+@keyframes vm-print { from { opacity: 0; translate: 0 -60px; clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .page.caja-v2 *, .page.caja-v2 *::after, .cart-sidebar.cart-sidebar *, .cart-sidebar.cart-sidebar *::after, .mobile-cart-trigger.mobile-cart-trigger, .mobile-cart-trigger.mobile-cart-trigger *, .fc-skin.fc-skin * { animation: none !important; transition: none !important; }
+}

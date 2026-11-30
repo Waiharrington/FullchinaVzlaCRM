@@ -15,6 +15,10 @@ import { accountsForPaymentMethod } from '../lib/paymentAccounts'
 import { getProducts, getTodayOrders, getTopSellingProducts, getActiveCashSession, checkout, sendToKitchen, getCustomers, createCustomer, getProductModifiers, getAllProductModifiers, getOccupiedTables, getMenuCategories, getFinancialAccounts, getPersonalAccountOptions, isQuantityModifierGroup, type Product, type CartItem, type OrderResult, type TodayOrder, type CashSessionSnapshot, type ProductModifierGroup, type SelectedModifier } from '../lib/dataService'
 import { X, ShoppingCart, WalletCards, RefreshCw } from 'lucide-react'
 import './Caja.css'
+import './VentasV2.css'
+import './ComandasModals.css'
+import './VentasModals.css'
+import './VentasMotion.css'
 import { useLiveDataRefresh } from '../lib/liveDataRefresh'
 import { formatProductTitle, formatSpanishText, normalizeForSearch } from '../lib/textFormat'
 
@@ -1026,7 +1030,7 @@ export function Caja({ embedded = false, onClose, onOrderCreated }: CajaProps = 
   }
 
   return (
-    <div className={`page animate-fade-in ${embedded ? 'caja-embedded' : ''}`}>
+    <div className={`page caja-v2 animate-fade-in ${embedded ? 'caja-embedded' : ''}`}>
       {printPrompt && <PrintChoiceDialog documentName="la precuenta de comanda" onPrint={() => resolvePrintPrompt(true)} onSkip={() => resolvePrintPrompt(false)} />}
       {bcvSuccessToast && (
         <Toast
@@ -1036,6 +1040,13 @@ export function Caja({ embedded = false, onClose, onOrderCreated }: CajaProps = 
         />
       )}
       <div className={`cash-session-strip ${cashSession ? 'open' : 'closed'}`}>
+        <div className="cash-awning-brand">
+          <img src="/optimized/pedir-v2/caja.webp" alt="" />
+          <div>
+            <h1>Nueva venta</h1>
+            <p>Crea pedidos, cobra y envía a cocina.</p>
+          </div>
+        </div>
         <div className="cash-session-info">
           <span className="cash-session-title">
             <i className="cash-session-status-dot" aria-hidden="true" />
@@ -1066,7 +1077,7 @@ export function Caja({ embedded = false, onClose, onOrderCreated }: CajaProps = 
 
         {selectedProductGroup && createPortal(
           <div className={`modal-overlay-dark variant-selector-overlay ${closingProductGroup ? 'closing' : ''}`} onClick={() => closeProductGroupModal()}>
-            <section className="variant-selector-modal animate-pop" role="dialog" aria-modal="true" aria-labelledby="variant-selector-title" onClick={(event) => event.stopPropagation()}>
+            <section className="variant-selector-modal fc-skin animate-pop" role="dialog" aria-modal="true" aria-labelledby="variant-selector-title" onClick={(event) => event.stopPropagation()}>
               <div className="variant-selector-header">
                 <div>
                   <span className="variant-selector-eyebrow">Selecciona una presentación</span>
@@ -1114,9 +1125,9 @@ export function Caja({ embedded = false, onClose, onOrderCreated }: CajaProps = 
                 onClick={openMobileCart}
               >
                 <span className="mobile-cart-trigger-summary">
-                  <ShoppingCart size={18} aria-hidden="true" />
+                  <ShoppingCart key={mobileCartItemCount} size={18} aria-hidden="true" />
                   <span>{mobileCartItemCount === 1 ? '1 artículo' : `${mobileCartItemCount} artículos`}</span>
-                  <strong>{formatUsd(total)}</strong>
+                  <strong key={total}>{formatUsd(total)}</strong>
                 </span>
                 <span className="mobile-cart-trigger-action">Ver pedido</span>
               </button>

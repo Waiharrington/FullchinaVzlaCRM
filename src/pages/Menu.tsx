@@ -9,6 +9,8 @@ import {
   ChevronUp, ChevronDown, Check, Flame, Zap, Star, CupSoda, Ban,
 } from 'lucide-react'
 import './Menu.css'
+import './MenuV2.css'
+import './MenuModals.css'
 import { useLiveDataRefresh } from '../lib/liveDataRefresh'
 import { PageSkeleton } from '../components/PageSkeleton'
 import Toast from '../components/Toast'
@@ -23,6 +25,8 @@ import { categoryLabel, classifyMenuCategory, menuItemRank, menuCategoryRank, is
 
 const catLabel = categoryLabel
 const EDIT_MODAL_EXIT_MS = 300
+// Platos que se muestran al entrar y que suma cada toque de "Ver más platos".
+const MENU_BATCH_SIZE = 12
 
 const MENU_LABEL_OPTIONS: Array<{ value: SellableProduct['menuLabel'] | ''; label: string; icon: typeof Flame }> = [
   { value: '', label: 'Sin etiqueta', icon: Ban },
@@ -72,6 +76,9 @@ export function Menu() {
   const [catFilter, setCatFilter] = useState('all')
   const [statusFilter, setStatusFilter] = useState<'all' | 'active' | 'inactive'>('all')
   const [view, setView] = useState<'grid' | 'list'>('grid')
+  const [visibleCount, setVisibleCount] = useState(MENU_BATCH_SIZE)
+  // Al buscar o filtrar, la lista vuelve a empezar.
+  const restartList = () => setVisibleCount(MENU_BATCH_SIZE)
   const [isPhone, setIsPhone] = useState(() => window.matchMedia('(max-width: 600px)').matches)
 
   useEffect(() => {
@@ -202,6 +209,8 @@ export function Menu() {
       return true
     })
   }, [products, search, catFilter, statusFilter])
+
+  const visibleProducts = filtered.slice(0, visibleCount)
 
   const prepareEditorOpen = () => {
     if (editCloseTimer.current) clearTimeout(editCloseTimer.current)
@@ -475,12 +484,16 @@ export function Menu() {
   const thumb = (p: SellableProduct, cls: string) => p.imageUrl ? <img className={cls} src={p.imageUrl} alt={p.name} loading="lazy" /> : <span className={cls}><UtensilsCrossed size={16} /></span>
 
   return (
-    <div className="page mnu-page animate-fade-in">
+    <div className="page mnu-page menu-v2 animate-fade-in">
       <header className="page-header">
         <div>
           <h1 className="page-title"><UtensilsCrossed size={22} className="page-title-icon" /> Menú</h1>
           <p className="page-subtitle">Organiza todos tus platos.</p>
         </div>
+        <span className="menu-art" aria-hidden="true">
+          <img src="/optimized/pedir-v2/platos/b65fdd1e.webp" alt="" />
+          <img src="/optimized/pedir-v2/platos/a6d1d84a.webp" alt="" />
+        </span>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           <button className="mnu-select-btn" onClick={() => setCatManagerOpen(true)}><Tag size={15} /> Categorías</button>
           <button className="mnu-btn" onClick={openNew}><Plus size={16} /> Nuevo plato</button>
@@ -491,20 +504,20 @@ export function Menu() {
       {notice && <Toast type={undoRecipe ? 'info' : 'success'} message={notice} duration={undoRecipe ? 5000 : 3000} actionLabel={undoRecipe ? 'Deshacer' : undefined} onAction={undoRecipe ? () => { void undoRecipeDeletion() } : undefined} onClose={() => { setNotice(''); setUndoRecipe(null) }} />}
 
       <div className="mnu-summary">
-        <div className="mnu-sum mnu-sum-primary"><span className="mnu-sum-ic"><Package size={20} /></span><div><div className="mnu-sum-lbl">Total platos</div><div className="mnu-sum-val">{summary.total}</div></div></div>
-        <div className="mnu-sum mnu-sum-success"><span className="mnu-sum-ic"><Eye size={20} /></span><div><div className="mnu-sum-lbl">Activos (en venta)</div><div className="mnu-sum-val">{summary.active}</div></div></div>
-        <div className="mnu-sum mnu-sum-muted"><span className="mnu-sum-ic"><EyeOff size={20} /></span><div><div className="mnu-sum-lbl">Inactivos</div><div className="mnu-sum-val">{summary.inactive}</div></div></div>
-        <div className="mnu-sum mnu-sum-gold"><span className="mnu-sum-ic"><Tag size={20} /></span><div><div className="mnu-sum-lbl">Categorías</div><div className="mnu-sum-val">{summary.cats}</div></div></div>
+        <div className="mnu-sum mnu-sum-primary"><span className="mnu-sum-ic"><Package size={20} /></span><div><div className="mnu-sum-lbl">Total platos</div><div className="mnu-sum-val" key={summary.total}>{summary.total}</div></div></div>
+        <div className="mnu-sum mnu-sum-success"><span className="mnu-sum-ic"><Eye size={20} /></span><div><div className="mnu-sum-lbl">Activos (en venta)</div><div className="mnu-sum-val" key={summary.active}>{summary.active}</div></div></div>
+        <div className="mnu-sum mnu-sum-muted"><span className="mnu-sum-ic"><EyeOff size={20} /></span><div><div className="mnu-sum-lbl">Inactivos</div><div className="mnu-sum-val" key={summary.inactive}>{summary.inactive}</div></div></div>
+        <div className="mnu-sum mnu-sum-gold"><span className="mnu-sum-ic"><Tag size={20} /></span><div><div className="mnu-sum-lbl">Categorías</div><div className="mnu-sum-val" key={summary.cats}>{summary.cats}</div></div></div>
       </div>
 
       <div className="mnu-tools">
         <div className="mnu-search">
           <Search size={15} className="ic" />
-          <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Buscar plato..." />
-          {search && <button type="button" className="search-clear-btn search-clear-btn--floating" onClick={() => setSearch('')} aria-label="Borrar búsqueda"><X size={13} /></button>}
+          <input value={search} onChange={(e) => { setSearch(e.target.value); restartList() }} placeholder="Buscar plato..." />
+          {search && <button type="button" className="search-clear-btn search-clear-btn--floating" onClick={() => { setSearch(''); restartList() }} aria-label="Borrar búsqueda"><X size={13} /></button>}
         </div>
-        <StyledSelect value={catFilter} onChange={(e) => setCatFilter(e.target.value)}><option value="all">Categoría: Todas</option>{categories.map((c) => <option key={c} value={c}>{catLabel(c)}</option>)}</StyledSelect>
-        <StyledSelect value={statusFilter} onChange={(e) => setStatusFilter(e.target.value as 'all' | 'active' | 'inactive')}><option value="all">Estado: Todos</option><option value="active">Activos</option><option value="inactive">Inactivos</option></StyledSelect>
+        <StyledSelect value={catFilter} onChange={(e) => { setCatFilter(e.target.value); restartList() }}><option value="all">Categoría: Todas</option>{categories.map((c) => <option key={c} value={c}>{catLabel(c)}</option>)}</StyledSelect>
+        <StyledSelect value={statusFilter} onChange={(e) => { setStatusFilter(e.target.value as 'all' | 'active' | 'inactive'); restartList() }}><option value="all">Estado: Todos</option><option value="active">Activos</option><option value="inactive">Inactivos</option></StyledSelect>
         <div className="mnu-tools-actions">
           {selectMode
             ? <button className="mnu-select-btn active" onClick={exitSelectMode}><X size={15} /> Salir de selección</button>
@@ -533,10 +546,10 @@ export function Menu() {
         />
       ) : isPhone || view === 'grid' ? (
         <div className="mnu-grid">
-          {filtered.map((p, i) => {
+          {visibleProducts.map((p, i) => {
             const selected = selectedIds.has(p.id)
             return (
-            <div key={p.id} className={`mnu-card${p.isActive ? '' : ' off'}${selectMode ? ' selectable' : ''}${selected ? ' selected' : ''}`} style={{ animationDelay: `${i * 40}ms` }} onClick={selectMode ? () => toggleSelect(p.id) : () => openEdit(p)}>
+            <div key={p.id} className={`mnu-card${p.isActive ? '' : ' off'}${selectMode ? ' selectable' : ''}${selected ? ' selected' : ''}`} style={{ animationDelay: `${(i % MENU_BATCH_SIZE) * 40}ms` }} onClick={selectMode ? () => toggleSelect(p.id) : () => openEdit(p)}>
               {selectMode && <span className="mnu-check" aria-hidden>{selected ? <CheckSquare size={20} /> : <Square size={20} />}</span>}
               {thumb(p, 'mnu-thumb')}
               <div className="mnu-card-body">
@@ -562,7 +575,7 @@ export function Menu() {
           <table className="mnu-table">
             <thead><tr>{selectMode && <th style={{ width: 40 }}><button className="mnu-icon-btn" onClick={toggleSelectAll} title="Seleccionar todos">{allFilteredSelected ? <CheckSquare size={16} /> : <Square size={16} />}</button></th>}<th>Plato</th><th>Categoría</th><th>Precio</th><th>Estado</th><th>Acciones</th></tr></thead>
             <tbody>
-              {filtered.map((p) => (
+              {visibleProducts.map((p) => (
                 <tr key={p.id} className={selectMode ? 'selectable' : 'mnu-row-clickable'} onClick={selectMode ? () => toggleSelect(p.id) : () => openEdit(p)}>
                   {selectMode && <td><span className="mnu-check-cell">{selectedIds.has(p.id) ? <CheckSquare size={18} /> : <Square size={18} />}</span></td>}
                   <td><div className="mnu-row-name">{thumb(p, 'mnu-row-thumb')}<div><strong>{formatProductTitle(p.name)}</strong>{p.description && <><br /><small style={{ color: '#71717a', display: 'block', maxWidth: 280, lineHeight: 1.35 }}>{p.description}</small></>}</div></div></td>
@@ -578,9 +591,19 @@ export function Menu() {
         </div>
       )}
 
+      {filtered.length > MENU_BATCH_SIZE && (
+        <div className="mnu-more">
+          <span role="status">Mostrando {visibleProducts.length} de {filtered.length} platos</span>
+          <i aria-hidden="true"><b style={{ width: `${(visibleProducts.length / filtered.length) * 100}%` }} /></i>
+          {visibleProducts.length < filtered.length && (
+            <button type="button" onClick={() => setVisibleCount((count) => count + MENU_BATCH_SIZE)}><ChevronDown size={18} /> Ver más platos</button>
+          )}
+        </div>
+      )}
+
       {editing && createPortal(
         <div className={`mnu-modal-overlay ${editingClosing ? 'closing' : ''}`} onClick={closeEditor}>
-          <form className={`mnu-modal mnu-product-modal ${photoLibraryOpen ? 'mnu-product-modal-gallery-open' : ''}`} onClick={(e) => e.stopPropagation()} onSubmit={handleSubmit}>
+          <form className={`mnu-modal mnu-product-modal fc-skin ${photoLibraryOpen ? 'mnu-product-modal-gallery-open' : ''}`} onClick={(e) => e.stopPropagation()} onSubmit={handleSubmit}>
             <div className="mnu-modal-header">
               <h3><UtensilsCrossed size={20} style={{ color: '#e11d2a' }} />{editing === 'new' ? 'Nuevo plato' : 'Editar plato'}</h3>
             </div>
@@ -806,7 +829,7 @@ function CategoryManager({ cats, products, onClose, onAdd, onRename, onMove, onD
 
   return createPortal(
     <div className={`mnu-modal-overlay ${closing ? 'closing' : ''}`} onClick={requestClose}>
-      <div className="mnu-modal mnu-cat-modal" onClick={(e) => e.stopPropagation()}>
+      <div className="mnu-modal mnu-cat-modal fc-skin" onClick={(e) => e.stopPropagation()}>
         <div className="mnu-modal-header">
           <h3><Tag size={18} style={{ color: '#e11d2a' }} />Categorías del menú</h3>
         </div>

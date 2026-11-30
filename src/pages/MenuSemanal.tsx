@@ -349,7 +349,7 @@ export function MenuSemanal() {
       <div className="ws-catalog">
         <div className="ws-section-title" style={{ marginBottom: 12 }}>
           <Library size={18} style={{ color: '#a78bfa' }} />
-          <div><h2>Catálogo de platos rotativos</h2><p>Actívalos cuando quieras.</p></div>
+          <div><h2>Platos rotativos</h2><p>Actívalos cuando quieras.</p></div>
         </div>
 
         <div className="ws-cat-tools">

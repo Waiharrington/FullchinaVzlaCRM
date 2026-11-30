@@ -21,7 +21,7 @@ export interface VariantSelectorModalProps {
 export function VariantSelectorModal({ closingModifier, closeModifierPicker, modifierProduct, modifierLoading, modifierGroups, modifierSelections, toggleModifierOption, changeQuantityModifier, modifierError, modifierExtraPrice, confirmModifierSelection }: VariantSelectorModalProps) {
   return (
     <div className={`modal-overlay-dark variant-selector-overlay ${closingModifier ? 'closing' : ''}`} onClick={() => closeModifierPicker()}>
-            <section className="variant-selector-modal animate-pop" role="dialog" aria-modal="true" aria-labelledby="modifier-selector-title" onClick={(event) => event.stopPropagation()}>
+            <section className="variant-selector-modal fc-skin animate-pop" role="dialog" aria-modal="true" aria-labelledby="modifier-selector-title" onClick={(event) => event.stopPropagation()}>
               <div className="variant-selector-header">
                 <div>
                   <span className="variant-selector-eyebrow">Personaliza el producto</span>
@@ -75,7 +75,7 @@ export function VariantSelectorModal({ closingModifier, closeModifierPicker, mod
                                 ? <MoneyWithBcv usd={opt.price} className="variant-option-price" compact align="start" />
                                 : <span className="variant-option-price is-included">Incluido</span>}
                             </span>
-                            {isQuantityModifierGroup(group) ? <span className="quantity-modifier-controls"><button type="button" onClick={(event) => { event.stopPropagation(); changeQuantityModifier(group, opt.id, -1) }} disabled={!selected} aria-label={`Quitar ${opt.name}`}>−</button><strong>{qty}</strong><button type="button" onClick={(event) => { event.stopPropagation(); changeQuantityModifier(group, opt.id, 1) }} aria-label={`Agregar ${opt.name}`}>+</button></span> : <span className="variant-option-add">{selected ? 'Quitar' : 'Elegir'}</span>}
+                            {isQuantityModifierGroup(group) ? <span className="quantity-modifier-controls"><button type="button" onClick={(event) => { event.stopPropagation(); changeQuantityModifier(group, opt.id, -1) }} disabled={!selected} aria-label={`Quitar ${opt.name}`}>−</button><strong key={qty}>{qty}</strong><button type="button" onClick={(event) => { event.stopPropagation(); changeQuantityModifier(group, opt.id, 1) }} aria-label={`Agregar ${opt.name}`}>+</button></span> : <span className="variant-option-add">{selected ? 'Quitar' : 'Elegir'}</span>}
                           </div>
                         )
                       })}

@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo:wght@500;700;800;900&display=swap');
+/* Menú del teléfono: barra oscura; solo el icono elegido se enciende, el texto queda libre. */
+
+@media (max-width: 767px) {
+  .bottom-nav.bottom-nav { padding: 0 0 env(safe-area-inset-bottom, 0px) !important; border: 0 !important; border-top: 1px solid rgba(255,194,26,.22) !important; border-radius: 22px 22px 0 0; background: #140E0C !important; box-shadow: 0 -12px 28px rgba(0,0,0,.5) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  .bottom-nav .bottom-nav-inner { align-items: stretch; gap: 0 !important; padding: 0 4px 6px !important; }
+  .bottom-nav .bottom-nav-item { flex: 1 1 auto !important; max-width: none !important; justify-content: flex-start; gap: 4px !important; min-height: 58px; padding: 8px 0 0 !important; border-radius: 0 !important; color: #A8958C !important; background: transparent !important; transform: none; -webkit-tap-highlight-color: transparent; }
+  .bottom-nav .bottom-nav-icon-wrap { display: grid; place-items: center; width: 48px; height: 32px; border-radius: 99px; transition: background-color .25s ease, translate .15s ease; }
+  .bottom-nav .bottom-nav-item:active .bottom-nav-icon-wrap { translate: 0 2px; background: rgba(255,255,255,.08); }
+  .bottom-nav .bottom-nav-icon-wrap svg { width: 21px; height: 21px; stroke-width: 2; transition: scale .2s ease, rotate .3s cubic-bezier(.3,1.7,.5,1); }
+  .bottom-nav .bottom-nav-item:active svg { scale: .82; rotate: -14deg; }
+  .bottom-nav .bottom-nav-label { font-family: Archivo, system-ui, sans-serif; font-weight: 700 !important; letter-spacing: 0; white-space: nowrap; }
+  /* Elegido: farolito rojo tras el icono y una luz amarilla arriba. */
+  .bottom-nav .bottom-nav-item.active { color: #FFC21A !important; }
+  .bottom-nav .bottom-nav-item.active::before { content: ''; position: absolute; top: -1px; left: 50%; width: 28px; height: 3px; translate: -50% 0; border-radius: 0 0 4px 4px; background: #FFC21A; box-shadow: 0 2px 10px rgba(255,194,26,.85); animation: bnv-light .35s ease both; }
+  .bottom-nav .bottom-nav-item.active .bottom-nav-icon-wrap { color: #FFC21A !important; background: linear-gradient(160deg, #E4202A, #A50A13); box-shadow: 0 4px 14px rgba(217,20,30,.55); animation: bnv-stamp .4s cubic-bezier(.3,1.7,.5,1) both; }
+  .bottom-nav .bottom-nav-item.active svg { stroke-width: 2.4; animation: bnv-wiggle .6s .15s ease both; }
+  .bottom-nav .bottom-nav-item.active .bottom-nav-label { color: #FFC21A !important; font-weight: 900 !important; }
+  /* El botón flotante del pedido queda por encima de la barra. */
+  html body .mobile-cart-trigger { bottom: calc(74px + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* ── La carta ("Más") ───────────────────────────────── */
+.bottom-nav-overlay.bottom-nav-overlay { align-items: center; justify-content: center; padding: 12px 12px calc(12px + env(safe-area-inset-bottom, 0px)); }
+.bottom-nav-overlay .bottom-nav-drawer { width: 100%; max-width: 440px; max-height: calc(100dvh - 24px - env(safe-area-inset-bottom, 0px)); padding: 0; border: 1px solid rgba(255,194,26,.22); border-radius: 28px; background: #140E0C; box-shadow: 0 24px 60px rgba(0,0,0,.7); font-family: Archivo, system-ui, sans-serif; animation: bnv-in .42s cubic-bezier(.25,1.35,.5,1) both; }
+.bottom-nav-overlay .bottom-nav-drawer.closing { animation: bnv-out .25s ease-in both; }
+
+.bottom-nav-overlay .bottom-nav-drawer-header { position: relative; flex-shrink: 0; justify-content: flex-start; gap: 10px; margin: 0; padding: 14px; border-bottom: 4px solid #FFC21A; background: linear-gradient(150deg, #E4202A, #9E0B13); }
+.bottom-nav-drawer-header img { flex: 0 0 auto; width: 66px; height: 66px; object-fit: contain; margin: -4px 0; animation: bnv-box .8s .1s cubic-bezier(.3,1.7,.5,1) both; }
+.bottom-nav-drawer-header > div { flex: 1; min-width: 0; }
+.bottom-nav-overlay .bottom-nav-drawer-header h2 { color: #fff; font: 400 21px/1.15 'Alfa Slab One', Rockwell, serif; letter-spacing: 0; text-shadow: 0 3px 0 rgba(60,0,4,.45); }
+.bottom-nav-drawer-header p { margin: 3px 0 0; color: #FFD66B; font-size: 12.5px; font-weight: 700; }
+html body .bottom-nav-overlay .bottom-nav-drawer-header .bottom-nav-close { align-self: flex-start; border: 0 !important; border-radius: 50% !important; color: #17100E !important; background: #FFC21A !important; box-shadow: 0 4px 0 #8A6200 !important; transition: rotate .3s cubic-bezier(.3,1.7,.5,1), scale .15s ease; }
+html body .bottom-nav-overlay .bottom-nav-drawer-header .bottom-nav-close:active { scale: .9; rotate: 90deg; }
+
+.bottom-nav-overlay .bottom-nav-drawer-content { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: max-content; align-content: start; gap: 8px; padding: 6px 12px 14px; scrollbar-gutter: auto; }
+.bottom-nav-drawer-content > div { display: contents; }
+.bottom-nav-overlay .bottom-nav-group { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; margin: 8px 0 0; padding: 0; color: #FFC21A; font: 400 12.5px/1 'Alfa Slab One', Rockwell, serif; letter-spacing: .06em; }
+.bottom-nav-group::before { content: ''; flex: 0 0 auto; width: 40px; height: 30px; background: center / contain no-repeat url('/optimized/pedir-v2/platos/41db2c04.webp'); }
+.bottom-nav-group[data-group='Gestión']::before { background-image: url('/optimized/pedir-v2/platos/a79e9da6.webp'); }
+.bottom-nav-group[data-group='Finanzas']::before { background-image: url('/optimized/pedir-v2/platos/a6d1d84a.webp'); }
+.bottom-nav-group[data-group='Configuración']::before { background-image: url('/optimized/pedir-v2/platos/b8e60734.webp'); }
+.bottom-nav-group::after { content: ''; flex: 1; border-top: 2px dashed rgba(255,214,107,.22); }
+
+.admin-app .bottom-nav-overlay .bottom-nav-drawer-item,
+.bottom-nav-overlay .bottom-nav-drawer-item { flex-direction: column; justify-content: flex-start; gap: 5px; min-width: 0; min-height: 76px; height: auto; align-self: stretch; box-sizing: border-box; padding: 8px 4px 7px; border: 1px solid rgba(255,255,255,.07); border-radius: 18px; color: #F4E7E0; background: #231916; box-shadow: 0 4px 0 #080504; font-size: 12px; font-weight: 800; line-height: 1.2; text-align: center; overflow-wrap: anywhere; transition: translate .15s ease, box-shadow .15s ease; }
+.bottom-nav-overlay .bottom-nav-drawer-item:active { translate: 0 4px; box-shadow: 0 0 0 #080504; }
+.bottom-nav-overlay .bottom-nav-drawer-icon { flex: 0 0 auto; width: 38px; height: 38px; box-sizing: border-box; padding: 9px; border-radius: 50%; color: #FFC21A; background: #D9141E; box-shadow: inset 0 -3px 0 rgba(60,0,4,.35); }
+.bottom-nav-overlay .bottom-nav-drawer-item:active .bottom-nav-drawer-icon { rotate: -12deg; }
+.bottom-nav-overlay .bottom-nav-drawer-item.active { border-color: #C98F00; color: #17100E; background: #FFC21A; box-shadow: 0 4px 0 #C98F00; font-weight: 900; }
+.bottom-nav-overlay .bottom-nav-drawer-item.active .bottom-nav-drawer-icon { color: #fff; }
+
+.bottom-nav-overlay .bottom-nav-drawer-footer { margin: 0; padding: 10px 12px 14px; border-top: 2px dashed rgba(255,214,107,.22); }
+.admin-app .bottom-nav-overlay .bottom-nav-logout,
+.bottom-nav-overlay .bottom-nav-logout { min-height: 46px; padding: 0 16px; border: 1px solid rgba(255,100,84,.45); border-radius: 99px; color: #FF8A7C; background: rgba(217,20,30,.16); font: 800 14px Archivo, system-ui, sans-serif; }
+
+@media (max-width: 339px) {
+  .bottom-nav-drawer-header img { width: 48px; height: 48px; }
+  .bottom-nav-overlay .bottom-nav-drawer-header h2 { font-size: 17px; }
+  .bottom-nav .bottom-nav-inner { padding-left: 2px !important; padding-right: 2px !important; }
+  .bottom-nav .bottom-nav-icon-wrap { width: 42px; }
+  .bottom-nav .bottom-nav-label { font-size: 10.5px !important; }
+  .bottom-nav-overlay .bottom-nav-drawer-content { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@keyframes bnv-stamp { from { scale: .7; rotate: -6deg; } }
+@keyframes bnv-wiggle { 30% { rotate: -14deg; } 65% { rotate: 10deg; } }
+@keyframes bnv-light { from { width: 0; opacity: 0; } }
+@keyframes bnv-in { from { opacity: 0; transform: translateY(40px) scale(.9); } }
+@keyframes bnv-out { to { opacity: 0; transform: translateY(30px) scale(.92); } }
+@keyframes bnv-box { from { opacity: 0; rotate: -25deg; scale: .5; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .bottom-nav *, .bottom-nav *::before, .bottom-nav *::after { animation: none !important; transition: none !important; }
+  .bottom-nav-overlay .bottom-nav-drawer:not(.closing), .bottom-nav-drawer-header img { animation: none; }
+}

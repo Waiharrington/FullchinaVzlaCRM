@@ -1,0 +1,62 @@
+/* Ventanas de Ventas con el modelo Full China (se apoya en ComandasModals.css). */
+.fc-skin.fc-skin :is(.variant-selector-header, .category-sheet > header, .caja-modal-header-glow) { position: relative; flex: 0 0 auto; border: 0; color: #fff; background: repeating-linear-gradient(105deg, rgba(255,255,255,.055) 0 22px, transparent 22px 44px), radial-gradient(120% 140% at 0% 0%, #F0242E, #C8111B 55%, #8E0710); }
+.fc-skin.fc-skin :is(.variant-selector-header, .category-sheet > header, .caja-modal-header-glow)::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 10px; background: radial-gradient(circle at 10px 10px, #FFF8EE 9px, transparent 10px) 0 0 / 20px 10px repeat-x; }
+.fc-skin.fc-skin :is(.variant-selector-header h2, .category-sheet h2, .caja-modal-header-glow .modal-title) { color: #fff; font: 400 clamp(19px, 5vw, 25px)/1.2 var(--fc-display); letter-spacing: 0; }
+.fc-skin.fc-skin :is(.variant-selector-eyebrow, .client-modal-eyebrow) { display: inline-block; padding: 3px 10px; border-radius: 99px; color: #17100E; background: #FFC21A; font-weight: 900; }
+
+/* ---------- Presentaciones y opciones del producto ---------- */
+.fc-skin.fc-skin.variant-selector-modal { overflow: hidden; }
+.fc-skin.fc-skin .variant-selector-header { align-items: center; padding: 18px 18px 26px; }
+.fc-skin.fc-skin .variant-selector-list { padding: 14px; }
+.fc-skin.fc-skin .variant-selector-list > .page { color: var(--fc-soft); }
+.fc-skin.fc-skin .variant-option-grouphead strong { color: var(--fc-ink); font: 400 16px/1.25 var(--fc-display); }
+.fc-skin.fc-skin .variant-option-grouphead small { padding: 3px 10px; border-radius: 99px; color: var(--fc-ink); background: #FFE9A8; font-weight: 800; }
+.fc-skin.fc-skin .variant-option-card { border: 1.5px solid #F0E3D4; border-radius: 16px; color: var(--fc-ink); background: #fff; box-shadow: 0 14px 24px -20px rgba(90,30,10,.6); }
+.fc-skin.fc-skin .variant-option-card:hover { border-color: #D9141E; background: #fff; }
+.fc-skin.fc-skin .variant-option-card.is-selected { border: 2px solid #D9141E; background: #FFF1DC; }
+.fc-skin.fc-skin .variant-option-img { border-radius: 13px; }
+.fc-skin.fc-skin .variant-option-emoji { color: #D9141E; background: transparent; }
+.fc-skin.fc-skin .variant-option-copy strong { color: var(--fc-ink); }
+.fc-skin.fc-skin .variant-option-copy small, .fc-skin.fc-skin .variant-option-card .money-ves, .fc-skin.fc-skin .variant-option-price.is-included { color: var(--fc-soft); }
+.fc-skin.fc-skin .variant-option-card .money-usd { color: #C10F19; font-weight: 900; }
+.fc-skin.fc-skin .variant-option-add { border: 0; border-radius: 99px; color: var(--fc-ink); background: #FFC21A; font-weight: 900; }
+.fc-skin.fc-skin .quantity-modifier-controls { color: var(--fc-ink); }
+.fc-skin.fc-skin .quantity-modifier-controls button { border: 0; border-radius: 50%; color: var(--fc-ink); background: #FFC21A; }
+.fc-skin.fc-skin .quantity-modifier-controls button:disabled { color: #9A8A83; background: #F0E7DD; }
+.fc-skin.fc-skin .quantity-modifier-controls strong { color: var(--fc-ink); }
+.fc-skin.fc-skin .variant-selector-footer { border-top: 2px dashed var(--fc-line); background: var(--fc-paper); }
+.fc-skin.fc-skin .variant-selector-total { border: 2px dashed var(--fc-line); background: #FFF1DC; }
+.fc-skin.fc-skin .variant-selector-total-label { color: var(--fc-soft); }
+.fc-skin.fc-skin .variant-selector-total-money .money-usd { color: #C10F19; font-family: var(--fc-display); font-weight: 400; text-shadow: none; }
+.fc-skin.fc-skin .variant-selector-total-money .money-ves { color: var(--fc-soft); }
+.fc-skin.fc-skin .variant-selector-cta { border: 0; border-radius: 16px; color: var(--fc-ink); background: #FFC21A; box-shadow: 0 5px 0 #C98F00; font-weight: 900; }
+
+/* ---------- Categorías (teléfono) ---------- */
+.fc-skin.fc-skin.category-sheet { gap: 6px; padding: 0 0 16px; overflow: hidden; }
+.fc-skin.fc-skin.category-sheet > header { padding: 18px 16px 26px; }
+.fc-skin.fc-skin .category-sheet-grid { padding: 8px 14px 0; overflow-y: auto; }
+.fc-skin.fc-skin .category-sheet-grid button { border: 1.5px solid var(--fc-line); border-radius: 15px; color: var(--fc-ink); background: #fff; font-weight: 800; }
+.fc-skin.fc-skin .category-sheet-grid button[aria-pressed='true'] { border-color: #FFC21A; color: var(--fc-ink); background: #FFC21A; box-shadow: 0 4px 0 #C98F00; font-weight: 900; }
+
+/* ---------- Nuevo cliente ---------- */
+.fc-skin.fc-skin.client-modal-box { padding: 0 18px 18px; overflow-y: auto; }
+.fc-skin.fc-skin .caja-modal-header-glow { margin: 0 -18px; padding: 18px 18px 26px; }
+.fc-skin.fc-skin .caja-modal-header-glow .modal-sub-desc { color: #FFE5DA; }
+.fc-skin.fc-skin :is(.field-label-white, .select-sub-label) { color: var(--fc-ink); font-weight: 800; }
+.fc-skin.fc-skin :is(.field-optional, .birthday-hint, .input-left-icon) { color: var(--fc-soft); }
+.fc-skin.fc-skin :is(.modal-input-dark, .modal-select-dark, .modal-textarea-dark) { border: 1.5px solid var(--fc-line); border-radius: 13px; color: var(--fc-ink); background-color: #fff; }
+.fc-skin.fc-skin :is(.modal-input-dark, .modal-textarea-dark)::placeholder { color: #9A877E; }
+.fc-skin.fc-skin .client-modal-error { border: 0; border-radius: 12px; color: #8E0710; background: #FFE1DD; }
+.fc-skin.fc-skin .btn-modal-submit-red { border: 0; border-radius: 16px; color: var(--fc-ink); background: #FFC21A; box-shadow: 0 5px 0 #C98F00; font-weight: 900; }
+.fc-skin.fc-skin .btn-modal-cancel { border: 2px solid var(--fc-line); border-radius: 16px; color: var(--fc-ink); background: #fff; font-weight: 800; }
+.fc-skin.fc-skin .btn-add-method-link { color: #A50A13; }
+
+.modal-overlay-dark.modal-overlay-dark:has(> .fc-skin) { align-items: center; justify-content: center; }
+/* En teléfono el pedido ocupa una capa muy alta: estas ventanas van por encima. */
+.modal-overlay-dark.modal-overlay-dark:has(> :is(.client-modal-box, .payment-modal-box).fc-skin) { z-index: 100020; }
+.fc-skin.fc-skin.fc-skin .birthday-selects-row :is(button, select) { border: 1.5px solid #E4D0BC !important; color: #17100E !important; background-color: #fff !important; background-image: none !important; }
+.fc-skin.fc-skin.fc-skin .birthday-selects-row button * { color: #17100E !important; }
+.fc-skin.fc-skin.fc-skin :is(.quantity-modifier-controls button, .variant-selector-header .payment-modal-close, .category-sheet .payment-modal-close) { flex: 0 0 auto; width: 40px; height: 40px; min-width: 40px; min-height: 40px; max-height: 40px; padding: 0; aspect-ratio: 1; border-radius: 50%; }
+.fc-skin.fc-skin.fc-skin :is(.summary-total-val, .summary-total-val *) { text-shadow: none !important; }
+.fc-skin.fc-skin.fc-skin .summary-total-val .money-ves { color: #6B5B55; font: 700 14px Archivo, system-ui, sans-serif; }
+.fc-skin.fc-skin .input-with-icon-wrap:not(.input-with-icon-textarea) .input-left-icon { top: 50%; transform: translateY(-50%); }

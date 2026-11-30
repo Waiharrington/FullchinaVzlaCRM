@@ -34,7 +34,7 @@ export function NewClientModal({
 }: NewClientModalProps) {
         return createPortal(
       <div className={`modal-overlay-dark ${closing ? 'closing' : ''}`} onClick={() => !creating && onClose()}>
-        <div className="client-modal-box animate-pop caja-modal-glow" role="dialog" aria-modal="true" aria-labelledby="new-client-title" onClick={(e) => e.stopPropagation()}>
+        <div className="client-modal-box fc-skin animate-pop caja-modal-glow" role="dialog" aria-modal="true" aria-labelledby="new-client-title" onClick={(e) => e.stopPropagation()}>
           <div className="modal-header-line caja-modal-header-glow">
             <div>
               <span className="client-modal-eyebrow">Directorio de clientes</span>

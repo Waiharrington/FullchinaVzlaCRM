@@ -206,6 +206,14 @@ export interface KanbanColumnProps {
   updatingOrderIds: Set<string>
 }
 
+// Foto decorativa de cada estación de la cocina.
+const STATION_ART: Record<ComandaStatus, string> = {
+  new: '/optimized/pedir-v2/platos/a6d1d84a.webp',
+  preparing: '/optimized/pedir-v2/wok-mark.webp',
+  ready: '/optimized/pedir-v2/caja.webp',
+  delivered: '/optimized/pedir-v2/platos/a79e9da6.webp',
+}
+
 // Columna del tablero, receptora de la tarjeta; la máquina de estados valida
 // que el destino sea exactamente la siguiente etapa antes de persistirlo.
 export function KanbanColumn({ col, loading = false, failed = false, colOrders, visibleOrders, hiddenCount, isExpanded, onToggleExpand, onOpen, onAdvance, onConfirmWeb, onPrint, confirmingWebId, updatingOrderIds }: KanbanColumnProps) {
@@ -216,6 +224,7 @@ export function KanbanColumn({ col, loading = false, failed = false, colOrders, 
       {/* Column Header */}
       <div className="kanban-col-header" style={{ borderBottomColor: col.color }}>
         <div className="col-header-left">
+          <img className="col-station-art" src={STATION_ART[col.key]} alt="" />
           <span className="col-icon" style={{ color: col.color }}>{col.icon}</span>
           <h2 className="col-title">{col.label}</h2>
         </div>

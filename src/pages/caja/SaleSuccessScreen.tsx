@@ -36,7 +36,7 @@ export interface SaleSuccessScreenProps {
 
 export function SaleSuccessScreen({ embedded, printPrompt, resolvePrintPrompt, currentOrder, orderNo, bcvRate, paymentLabel, setShowConfirmation, setCart, setCurrentOrder, setCustomerName, setSelectedCustomer, setDeliveryFee, onClose, navigate, handlePrintReceipt, formattedTime, formattedDate, orderType, products }: SaleSuccessScreenProps) {
   return (
-    <div className={`page animate-fade-in ${embedded ? 'caja-embedded' : ''}`}>
+    <div className={`page caja-v2 animate-fade-in ${embedded ? 'caja-embedded' : ''}`}>
 
         {printPrompt && <PrintChoiceDialog documentName="el recibo de venta" onPrint={() => resolvePrintPrompt(true)} onSkip={() => resolvePrintPrompt(false)} />}
 

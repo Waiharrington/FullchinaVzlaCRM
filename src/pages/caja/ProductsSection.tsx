@@ -3,7 +3,7 @@ import { StyledSelect } from '../../components/StyledSelect'
 import { type MenuProductGroup } from '../../lib/menuGrouping'
 import { categoryLabel } from '../../lib/menuCategories'
 import { type Product } from '../../lib/dataService'
-import { X, ShoppingCart, Search, LayoutGrid, ChevronDown } from 'lucide-react'
+import { X, Search, LayoutGrid, ChevronDown } from 'lucide-react'
 import { formatProductTitle } from '../../lib/textFormat'
 import { getProductImage } from '../caja/model'
 import { useState, type Dispatch, type SetStateAction } from 'react'
@@ -34,16 +34,6 @@ export function ProductsSection({ activeCategory, setActiveCategory, categories,
 
   return (
     <div className="products-section">
-          {/* Hero Wok Flame Banner */}
-          <div className="caja-hero-banner">
-            <div className="hero-banner-left">
-              <div>
-                <h1 className="page-title"><ShoppingCart size={22} className="page-title-icon" /> Nueva venta</h1>
-                <p className="hero-subtitle">Crea pedidos, cobra y envía a cocina.</p>
-              </div>
-            </div>
-          </div>
-
           {/* Category Tabs */}
           <div className="category-tabs">
             <button
@@ -98,7 +88,7 @@ export function ProductsSection({ activeCategory, setActiveCategory, categories,
 
           {pickerOpen && createPortal(
             <div className="modal-overlay-dark category-sheet-overlay" onClick={() => setPickerOpen(false)}>
-              <section className="category-sheet" role="dialog" aria-modal="true" aria-labelledby="category-sheet-title" onClick={event => event.stopPropagation()} onKeyDown={event => { if (event.key === 'Escape') setPickerOpen(false) }}>
+              <section className="category-sheet fc-skin" role="dialog" aria-modal="true" aria-labelledby="category-sheet-title" onClick={event => event.stopPropagation()} onKeyDown={event => { if (event.key === 'Escape') setPickerOpen(false) }}>
                 <header>
                   <h2 id="category-sheet-title">¿Qué quieres ver?</h2>
                   <button type="button" className="payment-modal-close" autoFocus onClick={() => setPickerOpen(false)} aria-label="Cerrar categorías"><X size={18} /></button>

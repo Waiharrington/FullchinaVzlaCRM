@@ -34,12 +34,19 @@ export function SplashScreen({ onDone, minDuration = 2800, ready = true }: Splas
       role="status"
       aria-label="Cargando Full China"
     >
-      <img src="/optimized/root/splash-logo.webp" alt="Full China" className="splash-logo" />
-      <p className="splash-tagline splash-tagline-desktop">El mejor chino-venezolano de Aragua</p>
-      <p className="splash-tagline splash-tagline-mobile">Chino-venezolano auténtico</p>
-      <div className="splash-bar-wrap">
-        <div className="splash-bar-fill" />
+      <div className="splash-window">
+        <span className="splash-awning" aria-hidden="true" />
+        <div className="splash-opening">
+          <span className="splash-steam" aria-hidden="true"><i /><i /><i /></span>
+          <img src="/optimized/root/splash-logo.webp" alt="Full China" className="splash-logo" />
+          <span className="splash-shutter" aria-hidden="true"><i /></span>
+        </div>
+        <span className="splash-counter" aria-hidden="true" />
       </div>
+      <p className="splash-note" aria-hidden="true">
+        <span className="splash-note-wait">Abriendo la ventanilla…</span>
+        <span className="splash-note-open">¡Buen provecho!</span>
+      </p>
     </div>
   )
 }

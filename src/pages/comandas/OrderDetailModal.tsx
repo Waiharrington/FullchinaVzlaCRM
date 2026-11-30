@@ -47,7 +47,7 @@ export interface OrderDetailModalProps {
 export function OrderDetailModal({ closingSelectedOrder, closeSelectedOrder, order, orderTypeIcon, isWebPending, setDeletePin, setDeleteError, setShowDeleteModal, statusSteps, currentStepIndex, openAssociateCustomerModal, isDemoMode, associatingCustomer, deliveryFeeInput, setDeliveryFeeInput, savingDelivery, handleSaveDeliveryFee, orderItemsSectionRef, setShowAddItems, productImageByName, removingItemId, handleRemoveItem, removeError, visibleNotes, hasAdjustments, subtotal, paidMethodLabels, preferredPayment, confirmingWebId, handleConfirmWebOrder, advanceButton, chargeButton }: OrderDetailModalProps) {
   return (
     <div className={`cmd-modal-overlay ${closingSelectedOrder ? 'closing' : ''}`} onClick={() => closeSelectedOrder()}>
-            <div className="cmd-modal-container cmdx-detail animate-pop" role="dialog" aria-modal="true" aria-labelledby="cmdx-detail-title" onClick={e => e.stopPropagation()}>
+            <div className="cmd-modal-container cmdx-detail animate-pop fc-skin" role="dialog" aria-modal="true" aria-labelledby="cmdx-detail-title" onClick={e => e.stopPropagation()}>
               <header className="cmdx-head">
                 <div className="cmdx-head-row">
                   <div className="cmdx-title">

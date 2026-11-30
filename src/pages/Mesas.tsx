@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useNavigate } from 'react-router-dom'
-import { LayoutGrid, Plus, Pencil, Trash2, X, Users, Clock } from 'lucide-react'
+import { LayoutGrid, Plus, Pencil, Trash2, X, Users, Clock, Grid3x3 } from 'lucide-react'
 import Toast from '../components/Toast'
 import NumberStepper from '../components/NumberStepper'
 import { confirmDialog } from '../components/ConfirmDialog'
@@ -18,8 +18,7 @@ import { PageSkeleton } from '../components/PageSkeleton'
 import './Mesas.css'
 import { useLiveDataRefresh } from '../lib/liveDataRefresh'
 
-const CANVAS_WIDTH = 100
-const CANVAS_HEIGHT = 100
+const ART = '/optimized/pedir-v2/'
 function elapsedLabel(createdAt: string): string {
   const mins = Math.max(0, Math.floor((Date.now() - new Date(createdAt).getTime()) / 60000))
   if (mins < 60) return `${mins} min`
@@ -65,7 +64,9 @@ export function Mesas() {
   }
 
   const canvasRef = useRef<HTMLDivElement>(null)
-  const dragging = useRef<{ id: string; pointerId: number } | null>(null)
+  // dx/dy: punto de la mesa que se agarró, para que no salte bajo el dedo.
+  const dragging = useRef<{ id: string; dx: number; dy: number; startX: number; startY: number; moved: boolean; width: number; height: number } | null>(null)
+  const justDragged = useRef(false)
 
   const refresh = useCallback(async () => {
     try {
@@ -91,49 +92,89 @@ export function Mesas() {
     () => tables.filter(t => activeZone === 'all' || t.zone === activeZone),
     [tables, activeZone],
   )
-  const phoneSortedTables = useMemo(
-    () => [...visibleTables].sort((a, b) => a.posY - b.posY || a.posX - b.posX),
-    [visibleTables],
-  )
-  const phoneRows = Math.ceil(phoneSortedTables.length / 5)
-
   const occupiedCount = tables.filter(t => t.openOrderId).length
 
   // --- Drag para reposicionar (solo en modo edición) --------------------------
-  const handlePointerDown = (table: FloorTable, e: React.PointerEvent) => {
+  const handlePointerDown = (table: FloorTable, e: React.PointerEvent<HTMLElement>) => {
+    justDragged.current = false
     if (!editMode) return
     e.preventDefault()
-    dragging.current = { id: table.id, pointerId: e.pointerId }
-    ;(e.target as HTMLElement).setPointerCapture(e.pointerId)
+    const tile = e.currentTarget
+    const box = tile.getBoundingClientRect()
+    dragging.current = {
+      id: table.id,
+      dx: e.clientX - box.left,
+      dy: e.clientY - box.top,
+      startX: e.clientX,
+      startY: e.clientY,
+      moved: false,
+      width: tile.offsetWidth,
+      height: tile.offsetHeight,
+    }
+    tile.setPointerCapture(e.pointerId)
   }
 
   const handlePointerMove = (e: React.PointerEvent) => {
-    if (!dragging.current || !canvasRef.current) return
-    const rect = canvasRef.current.getBoundingClientRect()
-    const isPhone = window.matchMedia('(max-width: 600px)').matches
-    const maxX = isPhone ? Math.max(0, CANVAS_WIDTH - (66 / rect.width) * CANVAS_WIDTH) : 94
-    const maxY = isPhone ? Math.max(0, CANVAS_HEIGHT - (88 / rect.height) * CANVAS_HEIGHT) : 88
-    const x = Math.min(maxX, Math.max(0, ((e.clientX - rect.left) / rect.width) * CANVAS_WIDTH))
-    const y = Math.min(maxY, Math.max(0, ((e.clientY - rect.top) / rect.height) * CANVAS_HEIGHT))
-    setTables(prev => prev.map(t => (t.id === dragging.current?.id ? { ...t, posX: x, posY: y } : t)))
+    const drag = dragging.current
+    const canvas = canvasRef.current
+    if (!drag || !canvas || !canvas.clientWidth || !canvas.clientHeight) return
+    if (!drag.moved && Math.hypot(e.clientX - drag.startX, e.clientY - drag.startY) < 5) return
+    drag.moved = true
+    const rect = canvas.getBoundingClientRect()
+    const toPercent = (px: number, size: number, tile: number) =>
+      (Math.min(Math.max(0, size - tile), Math.max(0, px)) / size) * 100
+    const x = toPercent(e.clientX - rect.left - canvas.clientLeft - drag.dx, canvas.clientWidth, drag.width)
+    const y = toPercent(e.clientY - rect.top - canvas.clientTop - drag.dy, canvas.clientHeight, drag.height)
+    setTables(prev => prev.map(t => (t.id === drag.id ? { ...t, posX: x, posY: y } : t)))
   }
 
   const handlePointerUp = async () => {
-    if (!dragging.current) return
-    const id = dragging.current.id
+    const drag = dragging.current
+    if (!drag) return
     dragging.current = null
-    const table = tables.find(t => t.id === id)
+    // Un toque sin movimiento abre la ficha; no hay posición nueva que guardar.
+    if (!drag.moved) return
+    justDragged.current = true
+    const table = tables.find(t => t.id === drag.id)
     if (table) {
       try {
-        await updateFloorTable(id, { posX: table.posX, posY: table.posY })
+        await updateFloorTable(drag.id, { posX: table.posX, posY: table.posY })
       } catch (e) {
         setError(e instanceof Error ? e.message : 'No se pudo guardar la posición')
       }
     }
   }
 
+  // --- Acomodar en filas, por número de mesa ----------------------------------
+  const handleArrange = async () => {
+    const ok = await confirmDialog({ title: 'Ordenar mesas', message: 'Se acomodan en filas por número.', confirmText: 'Ordenar' })
+    if (!ok) return
+    const sorted = [...visibleTables].sort((a, b) => a.number - b.number)
+    const columns = sorted.length <= 4 ? 2 : sorted.length <= 9 ? 3 : sorted.length <= 16 ? 4 : 5
+    const rows = Math.ceil(sorted.length / columns)
+    const round = (value: number) => Math.round(value * 100) / 100
+    const places = new Map(sorted.map((table, index) => [table.id, {
+      posX: round(((index % columns) + 0.5) * (100 / columns) - 8),
+      posY: round((Math.floor(index / columns) + 0.5) * (84 / rows)),
+    }]))
+    setTables(prev => prev.map(t => ({ ...t, ...places.get(t.id) })))
+    setSaving(true)
+    try {
+      await Promise.all([...places].map(([id, place]) => updateFloorTable(id, place)))
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'No se pudieron ordenar las mesas')
+      await refresh()
+    } finally {
+      setSaving(false)
+    }
+  }
+
   // --- Click en una mesa --------------------------------------------------
   const handleTableClick = (table: FloorTable) => {
+    if (justDragged.current) {
+      justDragged.current = false
+      return
+    }
     if (editMode) {
       setFormState({
         id: table.id,
@@ -232,14 +273,20 @@ export function Mesas() {
         <div className="mesas-page-title-wrap">
           <div>
             <h1 className="page-title"><LayoutGrid size={22} className="page-title-icon" /> Mapa de mesas</h1>
-            <p>{occupiedCount} de {tables.length} mesas ocupadas ahora mismo.</p>
+            <p>{occupiedCount} de {tables.length} mesas ocupadas.</p>
           </div>
         </div>
+        <span className="mesas-art" aria-hidden="true"><img src={`${ART}platos/a79e9da6.webp`} alt="" /><img src={`${ART}caja.webp`} alt="" /></span>
         {canManage && (
           <div className="mesas-header-actions">
             {editMode && (
               <button className="mesas-btn mesas-btn-ghost" onClick={openNewTableForm}>
                 <Plus size={16} /> Agregar mesa
+              </button>
+            )}
+            {editMode && visibleTables.length > 1 && (
+              <button type="button" className="mesas-btn mesas-btn-ghost" onClick={() => void handleArrange()} disabled={saving}>
+                <Grid3x3 size={16} /> Ordenar
               </button>
             )}
             <button
@@ -270,6 +317,7 @@ export function Mesas() {
 
       {visibleTables.length === 0 ? (
         <div className="mesas-empty">
+          <img src={`${ART}caja.webp`} alt="" aria-hidden="true" />
           Aún no hay mesas configuradas.
           {canManage && (
             <button className="mesas-btn mesas-btn-ghost" onClick={() => { setEditMode(true); openNewTableForm() }}>
@@ -283,12 +331,11 @@ export function Mesas() {
           className={`mesas-canvas ${editMode ? 'edit-mode' : ''}`}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
+          onPointerCancel={handlePointerUp}
         >
-          {(editMode ? visibleTables : phoneSortedTables).map((table, index) => {
+          {visibleTables.map(table => {
             const isOccupied = Boolean(table.openOrderId)
             const isActive = Boolean(table.isActive)
-            const phoneColumn = index % 5
-            const phoneRow = Math.floor(index / 5)
             return (
               <button
                 key={table.id}
@@ -297,14 +344,13 @@ export function Mesas() {
                 style={{
                   '--mesa-pos-x': `${table.posX}%`,
                   '--mesa-pos-y': `${table.posY}%`,
-                  '--mesa-phone-x': `calc(${((phoneColumn + 0.5) / 5) * 100}% - 27px)`,
-                  '--mesa-phone-y': `calc(${((phoneRow + 0.5) / phoneRows) * 100}% - 29px)`,
                 } as React.CSSProperties}
                 onPointerDown={(e) => handlePointerDown(table, e)}
                 onClick={() => handleTableClick(table)}
                 disabled={!isActive && !editMode}
                 aria-disabled={!isActive && !editMode}
               >
+                {isOccupied && <img className="mesas-tile-dish" src={`${ART}platos/41db2c04.webp`} alt="" aria-hidden="true" draggable={false} />}
                 <span className="mesas-tile-number">{table.number}</span>
                 <span className="mesas-tile-seats"><Users size={11} /> {table.seats}</span>
                 {isOccupied && table.openOrderCreatedAt && (
@@ -331,8 +377,9 @@ export function Mesas() {
       {formState && createPortal(
         <div className={`mesas-modal-overlay ${closingFormState ? 'closing' : ''}`} onClick={() => closeFormState()}>
           <form className="mesas-modal" onClick={e => e.stopPropagation()} onSubmit={handleSaveForm}>
-            <button type="button" className="mesas-modal-close" onClick={() => closeFormState()}><X size={18} /></button>
+            <button type="button" className="mesas-modal-close" aria-label="Cerrar" onClick={() => closeFormState()}><X size={18} /></button>
             <div className="mesas-modal-header">
+              <img src={`${ART}caja.webp`} alt="" aria-hidden="true" />
               <h3>{formState.id ? `Editar mesa ${formState.number}` : 'Nueva mesa'}</h3>
             </div>
 

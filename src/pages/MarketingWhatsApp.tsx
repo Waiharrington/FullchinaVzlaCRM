@@ -457,7 +457,7 @@ export function MarketingWhatsApp() {
             ) : (
               <button type="submit" className="wa-send-button"><Send size={16} /><span>Enviar ahora</span></button>
             )}
-            <p className="wa-compose-hint">Los mensajes salen uno a uno desde el WhatsApp de Full China con ~10 s de separación, solo a clientes con teléfono registrado.</p>
+            <p className="wa-compose-hint">Salen cada ~10 s, solo a quien tiene teléfono.</p>
           </form>
         </aside>
       </main>
