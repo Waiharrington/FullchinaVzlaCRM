@@ -5,36 +5,52 @@ import { usePauseOffscreen } from './hooks'
 const BULBS = [[72.9, 4.9], [67.7, 13.3], [79.9, 12.9], [62.5, 14.5], [73.9, 19.3], [56.1, 22.1], [91.2, 16.6], [82.6, 25]]
 
 /** El local real de noche; el food truck llega rodando y saltea en vivo. Si lo tocas, pita.
- *  Con `drivable`, tocar la calle lo hace manejar derecho y estacionarse allí. */
+ *  Con `drivable`, tocar la calle o el camión lo hace manejar,
+ *  salir de la pantalla y volver a estacionarse donde se tocó. */
 export function TruckScene({ drivable = false }: { drivable?: boolean }) {
   const ref = useRef<HTMLDivElement>(null)
   const [honk, setHonk] = useState(0)
-  const [spot, setSpot] = useState<{ left: number; ms: number; turn: number } | null>(null)
+  const [spot, setSpot] = useState<{ left: number; turn: number } | null>(null)
   usePauseOffscreen(ref)
+  const driving = useRef(false)
 
+  /* Sale de la pantalla rumbo al toque, vuelve por el otro lado y se estaciona allí. */
   const driveTo = (clientX: number) => {
     const scene = ref.current
     const truck = scene?.querySelector<HTMLElement>('.pd-truck')
-    if (!scene || !truck) return
+    if (!scene || !truck || driving.current) return
     const area = scene.getBoundingClientRect()
     const box = truck.getBoundingClientRect()
     if (!area.width || !box.width) return
     const half = box.width / 2
+    const start = box.left + half - area.left
     const target = Math.min(area.width - half, Math.max(half, clientX - area.left))
-    const distance = target - (box.left + half - area.left)
-    if (Math.abs(distance) < 4) return
-    const ms = Math.round(Math.min(2800, Math.max(1000, Math.abs(distance) * 9)))
+    const forward = target >= start - 4
+    // Margen extra para que también salgan del cuadro las luces delanteras.
+    const hidden = box.width
+    const exit = forward ? area.width + hidden : -hidden
+    const entry = forward ? -hidden : area.width + hidden
+    const percent = (x: number) => `${(x / area.width) * 100}%`
+    const out = Math.abs(exit - start)
+    const back = Math.abs(target - entry)
+    const ms = Math.round(Math.min(3200, Math.max(1800, (out + back) * 4)))
+    const jump = out / (out + back)
     // Las ruedas giran lo mismo que avanza el camión (radio 33 en un dibujo de 540 de ancho).
-    const degrees = (distance * (540 / box.width)) / (2 * Math.PI * 33) * 360
-    setSpot(previous => ({ left: (target / area.width) * 100, ms, turn: (previous?.turn ?? 0) + degrees }))
-    const lean = distance > 0 ? -1 : 1
-    truck.querySelector('svg')?.animate?.([
-      { rotate: '0deg', translate: '0 0' },
-      { rotate: `${lean * 2.2}deg`, translate: '0 -1px', offset: 0.18 },
-      { rotate: '0deg', translate: '0 -3px', offset: 0.5 },
-      { rotate: `${-lean * 2.6}deg`, translate: '0 0', offset: 0.86 },
-      { rotate: '0deg', translate: '0 0' },
-    ], { duration: ms + 260, easing: 'ease-in-out' })
+    const degrees = ((forward ? 1 : -1) * (out + back) * (540 / box.width)) / (2 * Math.PI * 33) * 360
+    const turn = (spot?.turn ?? 0) + degrees
+    setSpot({ left: (target / area.width) * 100, turn })
+    if (!truck.animate) return
+    driving.current = true
+    const trip = truck.animate([
+      { left: percent(start), offset: 0, easing: 'ease-in' },
+      { left: percent(exit), offset: jump },
+      { left: percent(entry), offset: jump, easing: 'ease-out' },
+      { left: percent(target), offset: 1 },
+    ], { duration: ms })
+    trip.onfinish = trip.oncancel = () => { driving.current = false }
+    truck.querySelectorAll<SVGGElement>('.pd-truck-wheel').forEach(wheel => {
+      wheel.animate?.([{ rotate: `${spot?.turn ?? 0}deg` }, { rotate: `${turn}deg` }], { duration: ms, easing: 'ease-in-out' })
+    })
   }
   return (
     <div
@@ -57,9 +73,13 @@ export function TruckScene({ drivable = false }: { drivable?: boolean }) {
         </span>
       </span>
       <span className="pd-street-fade" aria-hidden="true" />
-      <button type="button" className={`pd-truck ${honk ? 'is-honking' : ''}`} key={honk} aria-label="Tocar el food truck"
-        style={spot ? { left: `${spot.left}%`, transition: `left ${spot.ms}ms cubic-bezier(.45, .05, .3, 1)` } : undefined}
-        onClick={event => { event.stopPropagation(); setHonk(count => count + 1) }}>
+      <button type="button" className={`pd-truck ${honk ? 'is-honking' : ''}`} key={drivable ? 'drivable' : honk} aria-label="Tocar el food truck"
+        style={spot ? { left: `${spot.left}%` } : undefined}
+        onClick={event => {
+          if (drivable) return // el toque llega a la calle y arranca el viaje
+          event.stopPropagation()
+          setHonk(count => count + 1)
+        }}>
         {honk > 0 && <span className="pd-honk" aria-hidden="true">¡A comer!</span>}
         <span className="pd-dust" aria-hidden="true"><i /><i /><i /></span>
         <svg viewBox="0 0 540 300" aria-hidden="true">
@@ -101,7 +121,7 @@ export function TruckScene({ drivable = false }: { drivable?: boolean }) {
             <image href="/optimized/root/logo.webp" x="284" y="112" width="96" height="62" preserveAspectRatio="xMidYMid meet" />
           </g>
           {[112, 420].map(x => (
-            <g key={x} className="pd-truck-wheel" style={{ transformOrigin: `${x}px 244px`, ...(spot ? { rotate: `${spot.turn}deg`, transition: `rotate ${spot.ms}ms cubic-bezier(.45, .05, .3, 1)` } : null) }}>
+            <g key={x} className="pd-truck-wheel" style={{ transformOrigin: `${x}px 244px`, ...(spot ? { rotate: `${spot.turn}deg` } : null) }}>
               <circle cx={x} cy="244" r="33" fill="#17100E" stroke="#4A3831" strokeWidth="4" />
               <circle cx={x} cy="244" r="15" fill="#FFC21A" />
               <path d={`M${x} 229v30M${x - 15} 244h30`} stroke="#17100E" strokeWidth="4" />

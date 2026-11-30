@@ -3,6 +3,7 @@ import { useAuth } from '../context/auth-context'
 import { ShieldCheck, User, Lock, Eye, EyeOff, ArrowRight, Grid3X3 } from 'lucide-react'
 import Toast from '../components/Toast'
 import './Login.css'
+import './LoginV2.css'
 
 const CAROUSEL_IMAGES = [
   '/optimized/login-carousel/slide1.webp',

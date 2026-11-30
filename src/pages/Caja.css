@@ -2931,7 +2931,9 @@
   .admin-app .products-section .category-tabs { display: none; }
   /* Sin esto la barra no se queda fija: la página es la que se desplaza. */
   .admin-app .app-main:has(.products-section) { overflow: visible; }
-  .admin-app .products-section .products-toolbar { position: sticky; top: 0; z-index: 20; flex-wrap: wrap; gap: 8px; margin: 0 -6px 14px; padding: calc(env(safe-area-inset-top, 0px) + 6px) 6px 8px; background: var(--bg-primary, #0b0c0f); }
+  .admin-app .products-section .products-toolbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; flex-wrap: wrap; gap: 8px; margin: 0 -6px 14px; padding: 6px 6px 8px; background: var(--bg-primary, #0b0c0f); }
+  /* Tapa la franja de la isla para que los productos no pasen por detrás. */
+  .admin-app .app-main:has(.products-section)::before { content: ''; position: fixed; inset: 0 0 auto; z-index: 19; height: env(safe-area-inset-top, 0px); background: var(--bg-primary, #0b0c0f); pointer-events: none; }
   .admin-app .products-section .products-toolbar .search-box { flex: 1 1 100%; }
   .category-picker-btn { display: flex; flex: 1 1 0; align-items: center; gap: 9px; min-width: 0; min-height: 46px; padding: 4px 12px; border: 1px solid rgba(227, 27, 43, .55); border-radius: 12px; background: rgba(227, 27, 43, .12); color: #fff; font: inherit; text-align: left; cursor: pointer; }
   .category-picker-btn > span { display: grid; flex: 1 1 auto; min-width: 0; line-height: 1.2; }

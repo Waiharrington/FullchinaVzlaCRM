@@ -34,19 +34,12 @@ export function SplashScreen({ onDone, minDuration = 2800, ready = true }: Splas
       role="status"
       aria-label="Cargando Full China"
     >
-      <div className="splash-window">
-        <span className="splash-awning" aria-hidden="true" />
-        <div className="splash-opening">
-          <span className="splash-steam" aria-hidden="true"><i /><i /><i /></span>
-          <img src="/optimized/root/splash-logo.webp" alt="Full China" className="splash-logo" />
-          <span className="splash-shutter" aria-hidden="true"><i /></span>
-        </div>
-        <span className="splash-counter" aria-hidden="true" />
+      <div className="splash-shutter">
+        <span className="splash-glow" aria-hidden="true" />
+        <img src="/optimized/root/splash-logo.webp" alt="Full China" className="splash-logo" />
+        <p className="splash-note" aria-hidden="true">{phase === 'exit' ? '¡Buen provecho!' : 'Abriendo la ventanilla…'}</p>
+        <span className="splash-dots" aria-hidden="true"><i /><i /><i /></span>
       </div>
-      <p className="splash-note" aria-hidden="true">
-        <span className="splash-note-wait">Abriendo la ventanilla…</span>
-        <span className="splash-note-open">¡Buen provecho!</span>
-      </p>
     </div>
   )
 }

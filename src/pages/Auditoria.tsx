@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useMemo } from 'react'
+import { useState, useEffect, useCallback, useMemo, useRef } from 'react'
 import { Activity, AlertTriangle, Pencil, Plus, RefreshCw, Search, Trash2 } from 'lucide-react'
 import { getSystemActivityLogs, type SystemActivityLog } from '../lib/dataService'
 import { useLiveDataRefresh } from '../lib/liveDataRefresh'
@@ -9,6 +9,7 @@ import Toast from '../components/Toast'
 import './Auditoria.css'
 
 const PAGE_SIZE = 100
+const ROWS_PER_PAGE = 10
 
 const ACTION_FILTERS = [
   { value: '', label: 'Todo' },
@@ -27,6 +28,8 @@ export function Auditoria() {
   const [search, setSearch] = useState('')
   const [moduleFilter, setModuleFilter] = useState('')
   const [actionFilter, setActionFilter] = useState('')
+  const [page, setPage] = useState(0)
+  const listRef = useRef<HTMLDivElement>(null)
 
   const load = useCallback(async (silent = false) => {
     try {
@@ -58,6 +61,7 @@ export function Auditoria() {
       const nextPage = await getSystemActivityLogs(logs.length, PAGE_SIZE)
       setLogs(previous => [...previous, ...nextPage.filter(item => !previous.some(old => old.id === item.id))])
       setHasMore(nextPage.length === PAGE_SIZE)
+      return true
     } catch (e) {
       setError(e instanceof Error ? e.message : 'No se pudo cargar el historial anterior')
     } finally {
@@ -81,16 +85,32 @@ export function Auditoria() {
     })
   }, [logs, moduleFilter, actionFilter, search])
 
+  const pageCount = Math.max(1, Math.ceil(filteredLogs.length / ROWS_PER_PAGE))
+  const currentPage = Math.min(page, pageCount - 1)
+  const pageLogs = useMemo(() => filteredLogs.slice(currentPage * ROWS_PER_PAGE, (currentPage + 1) * ROWS_PER_PAGE), [filteredLogs, currentPage])
+  const onLastPage = currentPage >= pageCount - 1
+
+  const showPage = (next: number) => {
+    setPage(next)
+    listRef.current?.scrollIntoView?.({ block: 'start' })
+  }
+  /* En la última página cargada, "Siguiente" primero trae los cambios más antiguos. */
+  const goForward = async () => {
+    if (!onLastPage) return showPage(currentPage + 1)
+    const pageIsFull = pageLogs.length === ROWS_PER_PAGE
+    if (await loadMore()) showPage(pageIsFull ? currentPage + 1 : currentPage)
+  }
+
   const days = useMemo(() => {
     const groups: { label: string; logs: SystemActivityLog[] }[] = []
-    for (const log of filteredLogs) {
+    for (const log of pageLogs) {
       const label = dayLabel(log.occurredAt)
       const last = groups[groups.length - 1]
       if (last?.label === label) last.logs.push(log)
       else groups.push({ label, logs: [log] })
     }
     return groups
-  }, [filteredLogs])
+  }, [pageLogs])
 
   if (loading) return <PageSkeleton screen="auditoria" />
 
@@ -126,15 +146,15 @@ export function Auditoria() {
 
       <section className="card activity-history-card">
         <div className="activity-history-toolbar">
-          <label className="activity-history-search"><Search size={16} /><input value={search} onChange={event => setSearch(event.target.value)} placeholder="Buscar persona, acción o registro" /></label>
-          <div className="activity-history-module"><span>Módulo</span><StyledSelect className="activity-history-module-select" value={moduleFilter} onChange={event => setModuleFilter(event.target.value)} aria-label="Filtrar historial por módulo"><option value="">Todos</option>{modules.map(module => <option key={module} value={module}>{module}</option>)}</StyledSelect></div>
+          <label className="activity-history-search"><Search size={16} /><input value={search} onChange={event => { setSearch(event.target.value); setPage(0) }} placeholder="Buscar persona, acción o registro" /></label>
+          <div className="activity-history-module"><span>Módulo</span><StyledSelect className="activity-history-module-select" value={moduleFilter} onChange={event => { setModuleFilter(event.target.value); setPage(0) }} aria-label="Filtrar historial por módulo"><option value="">Todos</option>{modules.map(module => <option key={module} value={module}>{module}</option>)}</StyledSelect></div>
           <div className="activity-history-actions" role="group" aria-label="Filtrar por tipo de cambio">
-            {ACTION_FILTERS.map(option => <button type="button" key={option.label} aria-pressed={actionFilter === option.value} onClick={() => setActionFilter(option.value)}>{option.label}</button>)}
+            {ACTION_FILTERS.map(option => <button type="button" key={option.label} aria-pressed={actionFilter === option.value} onClick={() => { setActionFilter(option.value); setPage(0) }}>{option.label}</button>)}
           </div>
           <span className="activity-history-count">Mostrando {filteredLogs.length} de {logs.length} cambios</span>
         </div>
 
-        <div className="activity-history-list">
+        <div className="activity-history-list" ref={listRef}>
           {days.map(day => (
             <section className="activity-history-day" key={day.label}>
               <h2>{day.label}</h2>
@@ -161,7 +181,13 @@ export function Auditoria() {
           {filteredLogs.length === 0 && <div className="activity-history-empty">No hay movimientos que coincidan con la búsqueda.</div>}
         </div>
 
-        {hasMore && <button className="activity-history-more" onClick={() => void loadMore()} disabled={loadingMore} aria-label={loadingMore ? 'Cargando movimientos anteriores' : undefined}>{loadingMore ? <LoadingSkeleton label="Cargando movimientos anteriores" variant="inline" /> : 'Cargar movimientos anteriores'}</button>}
+        {(pageCount > 1 || hasMore) && (
+          <nav className="activity-history-pager" aria-label="Páginas del historial">
+            <button type="button" onClick={() => showPage(currentPage - 1)} disabled={currentPage === 0 || loadingMore}>Anterior</button>
+            <span aria-live="polite">{loadingMore ? <LoadingSkeleton label="Cargando movimientos anteriores" variant="inline" /> : `Página ${currentPage + 1} de ${pageCount}${hasMore ? '+' : ''}`}</span>
+            <button type="button" onClick={() => void goForward()} disabled={loadingMore || (onLastPage && !hasMore)}>Siguiente</button>
+          </nav>
+        )}
         <p className="activity-history-footnote">Solo cambios desde que se activó el historial.</p>
       </section>
     </div>
