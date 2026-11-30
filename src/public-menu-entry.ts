@@ -5,6 +5,7 @@ const DISMISSED_KEY = 'fullchina_public_welcome_dismissed_v1'
 const PENDING_DISMISS_KEY = 'fullchina_public_welcome_pending_dismiss'
 const PENDING_OPEN_KEY = 'fullchina_public_menu_pending_open_v1'
 const VERSION_RETRY_KEY = 'fullchina_public_menu_version_retry_v1'
+const MENU_ENTERED_KEY = 'fullchina_public_menu_entered_v1'
 
 const root = document.getElementById('root')
 const staticWelcome = document.getElementById('public-welcome-static')
@@ -36,6 +37,7 @@ window.addEventListener('fullchina:public-menu-ready', () => {
   try {
     sessionStorage.removeItem(PENDING_OPEN_KEY)
     sessionStorage.removeItem(VERSION_RETRY_KEY)
+    sessionStorage.setItem(MENU_ENTERED_KEY, 'true')
   } catch { /* el menú no depende del almacenamiento */ }
 }, { once: true })
 
@@ -205,6 +207,7 @@ let skipWelcome = false
 let pendingOpen = false
 try {
   skipWelcome = localStorage.getItem(DISMISSED_KEY) === 'true'
+    || sessionStorage.getItem(MENU_ENTERED_KEY) === 'true'
     || sessionStorage.getItem(PENDING_DISMISS_KEY) === 'true'
   pendingOpen = sessionStorage.getItem(PENDING_OPEN_KEY) === 'true'
   if (pendingOpen) sessionStorage.removeItem(PENDING_OPEN_KEY)

@@ -24,6 +24,22 @@ interface UseStoreStatusArgs {
   welcomeNoticeButtonRef: RefObject<HTMLButtonElement | null>
 }
 
+const CLOSED_NOTICE_SEEN_KEY = 'fullchina_closed_notice_seen_v1'
+
+// Una recarga en la misma pestaña (por ejemplo, al actualizar) no vuelve a bajar
+// la santamaría de "Cerrado". Al intentar agregar un plato sí se muestra.
+function wasClosedNoticeSeenBeforeReload() {
+  if (!document.documentElement.hasAttribute('data-quiet-reload')) return false
+  try { return sessionStorage.getItem(CLOSED_NOTICE_SEEN_KEY) === 'true' } catch { return false }
+}
+
+function rememberClosedNotice(closed: boolean) {
+  try {
+    if (closed) sessionStorage.setItem(CLOSED_NOTICE_SEEN_KEY, 'true')
+    else sessionStorage.removeItem(CLOSED_NOTICE_SEEN_KEY)
+  } catch { /* sin almacenamiento el aviso se muestra como siempre */ }
+}
+
 export function useStoreStatus({ closingWelcomeNotice, dontShowWelcomeAgain, pageSettings, pageSettingsLoaded, pickupTime, setClosingWelcomeNotice, setPageSettings, setPageSettingsLoaded, setPickupTime, setShowStoreClosedNotice, setShowWelcomeNotice, showStoreClosedNotice, showWelcomeNotice, storeClosedNoticeButtonRef, welcomeNoticeButtonRef }: UseStoreStatusArgs) {
   const welcomeCloseTimeoutRef = useRef<number | null>(null)
   const dismissWelcomeNotice = useCallback(() => {
@@ -88,7 +104,9 @@ export function useStoreStatus({ closingWelcomeNotice, dontShowWelcomeAgain, pag
   const isAcceptingOrders = LOCAL_ORDER_TEST_MODE || pageSettings.storeStatusMode === 'open' || (pageSettings.storeStatusMode !== 'closed' && storeClock.acceptingOrders)
   useEffect(() => {
     if (!pageSettingsLoaded) return
-    setShowStoreClosedNotice(ORDER_HOURS_BLOCK_ENABLED && !LOCAL_ORDER_TEST_MODE && !isAcceptingOrders)
+    const closed = ORDER_HOURS_BLOCK_ENABLED && !LOCAL_ORDER_TEST_MODE && !isAcceptingOrders
+    setShowStoreClosedNotice(closed && !wasClosedNoticeSeenBeforeReload())
+    rememberClosedNotice(closed)
   }, [isAcceptingOrders, pageSettingsLoaded, setShowStoreClosedNotice])
   const pickupSlots = useMemo(
     () => getPublicPickupSlots(storeClock.nowMinutes, pageSettings.contactOpenTime, pageSettings.contactCloseTime),

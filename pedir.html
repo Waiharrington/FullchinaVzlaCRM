@@ -30,7 +30,12 @@
     </script>
     <script>
       try {
-        if (localStorage.getItem('fullchina_public_welcome_dismissed_v1') === 'true'
+        // Ya entró a la carta en esta pestaña: una recarga (por ejemplo, al
+        // actualizar) no repite la bienvenida ni la santamaría.
+        var entered = sessionStorage.getItem('fullchina_public_menu_entered_v1') === 'true';
+        if (entered) document.documentElement.setAttribute('data-quiet-reload', 'true');
+        if (entered
+          || localStorage.getItem('fullchina_public_welcome_dismissed_v1') === 'true'
           || sessionStorage.getItem('fullchina_public_welcome_pending_dismiss') === 'true') {
           document.documentElement.setAttribute('data-skip-public-welcome', 'true');
         }
@@ -137,6 +142,8 @@
         }
 
         function setRetryState(message) {
+          // Si la bienvenida estaba oculta, vuelve para mostrar el reintento.
+          document.documentElement.removeAttribute('data-skip-public-welcome');
           queued = false;
           window.__fullChinaPublicMenuOpenQueued = false;
           try {

@@ -87,3 +87,8 @@ html body:has(.admin-app) #toast-root .toast-brand-line { height: 2px; backgroun
 html body:has(.admin-app) #toast-root .toast-close { flex: 0 0 32px; width: 32px !important; height: 32px !important; min-width: 0 !important; min-height: 0 !important; padding: 0 !important; border: 0; border-radius: 50%; color: #fff; background: #17100E; }
 html body:has(.admin-app) #toast-root :is(.toast-message, .toast-title) { color: #17100E; font-weight: 800; overflow-wrap: anywhere; }
 html body:has(.admin-app) #toast-root .toast-action { border: 0; border-radius: 99px; color: #17100E; background: #FFC21A; font-weight: 900; }
+
+/* El aviso de lista vacía nació para fondo oscuro; en las ventanas crema va en tinta. */
+html body:has(.admin-app) .fc-skin .empty-state h3 { color: #17100E; }
+html body:has(.admin-app) .fc-skin .empty-state p { color: #6B5B55; }
+html body:has(.admin-app) .fc-skin .empty-state-icon { border-color: #E4D0BC; background: #fff; box-shadow: none; }
