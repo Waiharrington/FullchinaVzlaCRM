@@ -233,8 +233,32 @@ export function Inventario() {
     }
   }
 
+  const fullHistoryRef = useRef(false)
+  const [historyState, setHistoryState] = useState<'recent' | 'loading' | 'full' | 'error'>('recent')
+  useEffect(() => {
+    fullHistoryRef.current = showAllMovementsModal
+    if (!showAllMovementsModal) {
+      setHistoryState('recent')
+      return
+    }
+    let active = true
+    setHistoryState('loading')
+    getStockMovements()
+      .then(movements => {
+        if (!active) return
+        setStockMovements(movements)
+        setHistoryState('full')
+      })
+      .catch(error => {
+        console.error('No se pudo cargar el historial de movimientos:', error)
+        if (active) setHistoryState('error')
+      })
+    return () => { active = false }
+  }, [showAllMovementsModal])
+
   const fetchAll = useCallback(async (silent = false) => {
-    const supportDataPromise = Promise.allSettled([getStockMovements(), getUnits()])
+    // Al abrir bastan los movimientos recientes; el historial completo se pide con "Ver todos".
+    const supportDataPromise = Promise.allSettled([getStockMovements(undefined, { recentOnly: !fullHistoryRef.current }), getUnits()])
     let refreshedIngredients = inventarioCache?.ingredients ?? []
     let refreshedMovements = inventarioCache?.stockMovements ?? []
     try {
@@ -1102,7 +1126,9 @@ export function Inventario() {
               <span><RefreshCw size={18} /></span>
               <div>
                 <small>Auditoría de almacén</small>
-                <h3>Movimientos ({stockMovements.length})</h3>
+                <h3>Movimientos{historyState === 'full' ? ` (${stockMovements.length})` : ''}</h3>
+                {historyState === 'loading' && <p role="status">Cargando el historial completo…</p>}
+                {historyState === 'error' && <p role="alert">Solo se muestran los más recientes. Cierra y vuelve a intentar.</p>}
               </div>
             </div>
 

@@ -89,8 +89,11 @@ export async function applyInventorySnapshot(items: InventorySnapshotUpdate[], s
   return Number(data ?? 0)
 }
 
-export async function getStockMovements(ingredientId?: string): Promise<StockMovement[]> {
-  // Se leen todas las páginas: los filtros por fecha necesitan el historial completo.
+export const RECENT_MOVEMENTS = 100
+
+export async function getStockMovements(ingredientId?: string, options: { recentOnly?: boolean } = {}): Promise<StockMovement[]> {
+  // recentOnly: solo la primera página (para abrir rápido). Sin él se lee todo el
+  // historial, que los filtros por fecha y la búsqueda necesitan.
   const rows = await fetchRows(() => {
     let query = client()
       .from('stock_movements')
@@ -98,8 +101,8 @@ export async function getStockMovements(ingredientId?: string): Promise<StockMov
       .order('created_at', { ascending: false })
       .order('id', { ascending: false })
     if (ingredientId) query = query.eq('ingredient_id', ingredientId)
-    return query
-  }, true)
+    return options.recentOnly ? query.limit(RECENT_MOVEMENTS) : query
+  }, !options.recentOnly)
 
   return rows.map((m) => ({
     id: m.id as string,

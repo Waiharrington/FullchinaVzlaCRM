@@ -1,4 +1,5 @@
 import { dateKeyInTimeZone } from '../money'
+import { getProductImages } from './productImages'
 import { client, fetchRows } from './client'
 import type { TodayStats, DailySales, ProductRanking, CategorySales, PaymentMethodSales, LegacySaleReportRow, LegacyDeletedOrderReportRow, LegacyPurchaseOrderReportRow, ReportEventRow, ReportAdjustmentRow, ReportAttendanceRow, ReportRequisitionRow, ReportGiftCardRow, DashboardAlertInput, DashboardAlertEvent } from './types'
 
@@ -115,15 +116,14 @@ export async function getProductRanking(includeImages = true): Promise<ProductRa
   try {
     const { data: products, error: imagesError } = await client()
       .from('sellable_products')
-      .select('name,image_url')
+      .select('id,name,updated_at')
       .in('name', ranking.map(item => item.name))
 
     if (imagesError) throw imagesError
 
-    const imageByName = new Map((products ?? []).map(product => [
-      product.name as string,
-      (product.image_url as string | null) ?? null,
-    ]))
+    const rows = (products ?? []) as Array<{ id: string; name: string; updated_at: string | null }>
+    const images = await getProductImages(rows)
+    const imageByName = new Map(rows.map(product => [product.name, images.get(product.id) ?? null]))
 
     return ranking.map(item => ({ ...item, imageUrl: imageByName.get(item.name) ?? null }))
   } catch (imageError) {

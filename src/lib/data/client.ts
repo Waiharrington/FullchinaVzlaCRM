@@ -27,8 +27,9 @@ interface RangeQuery {
 }
 
 /**
- * Lee todas las filas de una consulta paginada. Pide varias páginas a la vez
- * (en vez de una por una) y se detiene cuando alguna llega incompleta.
+ * Lee todas las filas de una consulta paginada. Pide primero una sola página
+ * (casi siempre basta); si viene llena, sigue pidiendo varias a la vez y se
+ * detiene cuando alguna llega incompleta.
  * Si `allPages` es false, devuelve la consulta tal cual (una sola petición).
  */
 export async function fetchRows(buildQuery: () => RangeQuery & PromiseLike<{ data: unknown; error: unknown }>, allPages: boolean): Promise<Record<string, unknown>[]> {
@@ -37,14 +38,15 @@ export async function fetchRows(buildQuery: () => RangeQuery & PromiseLike<{ dat
     if (error) throw error
     return (data ?? []) as Record<string, unknown>[]
   }
-  const rows: Record<string, unknown>[] = []
-  for (let offset = 0; ; offset += PAGE_SIZE * PAGE_CONCURRENCY) {
-    const pages = await Promise.all(Array.from({ length: PAGE_CONCURRENCY }, async (_, i) => {
-      const from = offset + i * PAGE_SIZE
-      const { data, error } = await buildQuery().range(from, from + PAGE_SIZE - 1)
-      if (error) throw error
-      return (data ?? []) as Record<string, unknown>[]
-    }))
+  const readPage = async (from: number) => {
+    const { data, error } = await buildQuery().range(from, from + PAGE_SIZE - 1)
+    if (error) throw error
+    return (data ?? []) as Record<string, unknown>[]
+  }
+  const rows = await readPage(0)
+  if (rows.length < PAGE_SIZE) return rows
+  for (let offset = PAGE_SIZE; ; offset += PAGE_SIZE * PAGE_CONCURRENCY) {
+    const pages = await Promise.all(Array.from({ length: PAGE_CONCURRENCY }, (_, i) => readPage(offset + i * PAGE_SIZE)))
     for (const page of pages) rows.push(...page)
     if (pages.some(page => page.length < PAGE_SIZE)) return rows
   }

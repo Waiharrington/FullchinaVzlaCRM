@@ -1,10 +1,11 @@
 import { supabase, subscribeToDataChanges } from '../supabase'
 import { client } from './client'
+import { getProductImages } from './productImages'
 import type { Product, ModifierOption, ProductModifierGroup, SellableProduct, MenuCategoryRow } from './types'
 
 type SellableProductRow = {
   id: string; name: string; description: string | null; price: number; cost: number | null
-  category: string; emoji: string; is_active: boolean; image_url: string | null
+  category: string; emoji: string; is_active: boolean; updated_at?: string | null
   is_delivery?: boolean; menu_label: Product['menuLabel']; allow_protein_extras?: boolean | null
   public_visible?: boolean; public_carousel?: boolean; public_carousel_order?: number | null
 }
@@ -46,8 +47,8 @@ export async function getProducts(): Promise<Product[]> {
     const queryProducts = async (withProteinExtras: boolean): Promise<SellableProductsResult> => await (supabase!
         .from('sellable_products')
         .select(withProteinExtras
-          ? 'id,name,description,price,cost,category,emoji,is_active,image_url,menu_label,allow_protein_extras'
-          : 'id,name,description,price,cost,category,emoji,is_active,image_url,menu_label')
+          ? 'id,name,description,price,cost,category,emoji,is_active,updated_at,menu_label,allow_protein_extras'
+          : 'id,name,description,price,cost,category,emoji,is_active,updated_at,menu_label')
         .eq('is_active', true)
         .order('category', { ascending: true })
         .order('name', { ascending: true }) as unknown as Promise<SellableProductsResult>)
@@ -59,6 +60,7 @@ export async function getProducts(): Promise<Product[]> {
     let { data, error } = initialProducts
     if (isMissingProteinExtrasColumn(error)) ({ data, error } = await queryProducts(false))
     if (error) throw error
+    const images = await getProductImages(data ?? [])
     return (data ?? []).map((r) => ({
       id: r.id as string,
       name: r.name as string,
@@ -69,7 +71,7 @@ export async function getProducts(): Promise<Product[]> {
       categories: mergeCategories(r.category as string, extraMap.get(r.id as string)),
       emoji: r.emoji as string,
       active: Boolean(r.is_active),
-      imageUrl: (r.image_url as string) ?? null,
+      imageUrl: images.get(r.id) ?? null,
       allowProteinExtras: r.allow_protein_extras == null ? (r.category as string) !== 'bebidas' : Boolean(r.allow_protein_extras),
       menuLabel: (r.menu_label as Product['menuLabel']) ?? null,
     }))
@@ -83,7 +85,7 @@ export async function getProducts(): Promise<Product[]> {
 export async function getAllSellableProducts(): Promise<SellableProduct[]> {
     const queryProducts = async (): Promise<SellableProductsResult> => await (client()
       .from('sellable_products')
-      .select('id,name,description,price,cost,category,emoji,is_active,image_url,is_delivery,menu_label,allow_protein_extras,public_visible,public_carousel,public_carousel_order')
+      .select('id,name,description,price,cost,category,emoji,is_active,updated_at,is_delivery,menu_label,allow_protein_extras,public_visible,public_carousel,public_carousel_order')
       .order('name', { ascending: true }) as unknown as Promise<SellableProductsResult>)
   const [productResult, extraMap] = await Promise.all([
     queryProducts(),
@@ -91,12 +93,13 @@ export async function getAllSellableProducts(): Promise<SellableProduct[]> {
   ])
   const { data, error } = productResult
   if (error) throw error
+  const images = await getProductImages(data ?? [])
   return (data ?? []).map((r) => ({
     id: r.id as string, name: r.name as string, description: (r.description as string) ?? null,
     salePrice: Number(r.price), cost: r.cost === null ? null : Number(r.cost),
     category: r.category as string, categories: mergeCategories(r.category as string, extraMap.get(r.id as string)),
     emoji: r.emoji as string, isActive: r.is_active as boolean,
-    imageUrl: (r.image_url as string) ?? null, isDelivery: (r.is_delivery as boolean) ?? false,
+    imageUrl: images.get(r.id) ?? null, isDelivery: (r.is_delivery as boolean) ?? false,
     allowProteinExtras: r.allow_protein_extras == null ? (r.category as string) !== 'bebidas' : Boolean(r.allow_protein_extras),
     menuLabel: (r.menu_label as SellableProduct['menuLabel']) ?? null,
     publicVisible: r.public_visible == null ? true : Boolean(r.public_visible),
@@ -312,14 +315,15 @@ export async function getSellableProducts(): Promise<SellableProduct[]> {
   const queryProducts = async (withProteinExtras: boolean): Promise<SellableProductsResult> => await (client()
     .from('sellable_products')
     .select(withProteinExtras
-      ? 'id,name,description,price,cost,category,emoji,is_active,image_url,is_delivery,menu_label,allow_protein_extras'
-      : 'id,name,description,price,cost,category,emoji,is_active,image_url,is_delivery,menu_label')
+      ? 'id,name,description,price,cost,category,emoji,is_active,updated_at,is_delivery,menu_label,allow_protein_extras'
+      : 'id,name,description,price,cost,category,emoji,is_active,updated_at,is_delivery,menu_label')
     .eq('is_active', true)
     .order('name', { ascending: true }) as unknown as Promise<SellableProductsResult>)
   let { data, error } = await queryProducts(true)
   if (isMissingProteinExtrasColumn(error)) ({ data, error } = await queryProducts(false))
 
   if (error) throw error
+  const images = await getProductImages(data ?? [])
   return (data ?? []).map((r) => ({
     id: r.id as string,
     name: r.name as string,
@@ -330,7 +334,7 @@ export async function getSellableProducts(): Promise<SellableProduct[]> {
     categories: [r.category as string],
     emoji: r.emoji as string,
     isActive: r.is_active as boolean,
-    imageUrl: (r.image_url as string) ?? null,
+    imageUrl: images.get(r.id) ?? null,
     isDelivery: (r.is_delivery as boolean) ?? false,
     allowProteinExtras: r.allow_protein_extras == null ? (r.category as string) !== 'bebidas' : Boolean(r.allow_protein_extras),
     menuLabel: (r.menu_label as SellableProduct['menuLabel']) ?? null,

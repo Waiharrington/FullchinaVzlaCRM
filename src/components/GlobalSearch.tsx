@@ -234,7 +234,7 @@ export function GlobalSearch({ inline = false }: { inline?: boolean }) {
           canAccessPath('/menu', ['owner', 'manager']) ? getProducts().catch(() => [] as Product[]) : Promise.resolve([] as Product[]),
           canAccessPath('/clientes', ['owner', 'manager']) ? getCustomers().catch(() => [] as Customer[]) : Promise.resolve([] as Customer[]),
           canAccessPath('/comandas', ['owner', 'manager', 'cashier']) || canAccessPath('/caja', ['owner', 'manager', 'cashier'])
-            ? getOrdersWithItems(undefined, undefined, true).catch(() => [] as FullOrder[])
+            ? getOrdersWithItems().catch(() => [] as FullOrder[])
             : Promise.resolve([] as FullOrder[]),
           canAccessPath('/proveedores', ['owner', 'manager']) ? getSuppliers().catch(() => [] as Supplier[]) : Promise.resolve([] as Supplier[]),
         ])
@@ -275,7 +275,8 @@ export function GlobalSearch({ inline = false }: { inline?: boolean }) {
           groups.push({ title: 'Clientes', items: customerMatches })
         }
 
-        const recentOrders = orders.slice(0, 100)
+        // Una sola consulta con los pedidos más recientes: pedir todo el historial hacía lenta la búsqueda.
+        const recentOrders = orders
         const orderMatches = recentOrders
           .filter(o => {
             const destination = o.orderType === 'delivery' ? '/comandas' : '/caja'

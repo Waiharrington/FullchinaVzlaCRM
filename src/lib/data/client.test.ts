@@ -25,13 +25,20 @@ describe('fetchRows', () => {
     const ranges: Array<[number, number]> = []
     const rows = await fetchRows(() => makeQuery(1203, ranges), true)
     expect(rows.map(r => r.n)).toEqual(Array.from({ length: 1203 }, (_, i) => i))
-    expect(ranges).toHaveLength(4)
+    expect(ranges).toHaveLength(5)
   })
 
   it('pide otra tanda si todas las páginas vienen llenas', async () => {
     const ranges: Array<[number, number]> = []
-    const rows = await fetchRows(() => makeQuery(2000, ranges), true)
-    expect(rows).toHaveLength(2000)
-    expect(ranges).toHaveLength(8)
+    const rows = await fetchRows(() => makeQuery(2600, ranges), true)
+    expect(rows).toHaveLength(2600)
+    expect(ranges).toHaveLength(9)
+  })
+
+  it("una lista pequeña hace una sola petición", async () => {
+    const ranges: Array<[number, number]> = []
+    const rows = await fetchRows(() => makeQuery(40, ranges), true)
+    expect(rows).toHaveLength(40)
+    expect(ranges).toEqual([[0, 499]])
   })
 })
