@@ -275,7 +275,7 @@ export function Fidelizacion() {
   const safeAccountPage = Math.min(accountPage, accountTotalPages)
   const pagedAccounts = filteredAccounts.slice((safeAccountPage - 1) * ACCOUNT_PAGE_SIZE, safeAccountPage * ACCOUNT_PAGE_SIZE)
 
-  if (loading) return <PageSkeleton cards={4} rows={5} hasTable={false} />
+  if (loading) return <PageSkeleton screen="fidelizacion" />
 
   const loyaltyCycle = visitsPerReward
   const selectedHasPendingReward = customerRewards.available.length > 0 || pendingRewards.some(reward => reward.customer_id === selectedCustomer.id)

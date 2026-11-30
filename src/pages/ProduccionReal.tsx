@@ -398,7 +398,7 @@ export function ProduccionReal() {
   }, [batches, periodFilter, searchTerm])
 
   if (loading) {
-    return <PageSkeleton cards={4} rows={6} />
+    return <PageSkeleton screen="produccion" />
   }
 
   return (

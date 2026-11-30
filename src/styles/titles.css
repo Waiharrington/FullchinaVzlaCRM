@@ -25,3 +25,30 @@
 
 /* Descripción del plato recomendado: dos líneas; completa al abrir el plato. */
 .public-recommended-copy.public-recommended-copy > p { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
+
+/* Subtítulos: enteros y en una sola línea; se ajusta la letra, nunca se parten ni se recortan. */
+@media (max-width: 600px) {
+  .admin-app .page .page-subtitle { max-width: 100%; font-size: clamp(11px, 3.5vw, 13.5px) !important; white-space: nowrap !important; }
+  .admin-app .page .cash-session-info small { font-size: clamp(9.5px, 3vw, 12px) !important; font-stretch: 78%; white-space: nowrap; }
+  .admin-app .page.pv2 .pedir-task-card small { font-size: clamp(10.5px, 3.3vw, 12px) !important; font-stretch: 80%; white-space: nowrap; }
+  .admin-app .page .pedir-welcome-footnote, .admin-app .page .visits-since { font-size: clamp(10.5px, 3.4vw, 12.5px) !important; white-space: nowrap; }
+  .admin-app .visits-page .visits-kpis small { font-size: clamp(9px, 2.9vw, 11.5px) !important; font-stretch: 70%; white-space: nowrap; }
+}
+@media (max-width: 400px) {
+  .admin-app .page.prv-page .prv-search input::placeholder { font-size: 13px; font-stretch: 75%; }
+}
+@media (max-width: 600px) {
+  .admin-app .page.caja-v2 .cash-awning-brand p { font-size: clamp(10.5px, 3.4vw, 13px) !important; font-stretch: 85%; white-space: nowrap; }
+}
+@media (max-width: 1100px) {
+  .admin-app .db-page .kpi-card .kpi-label { font-stretch: 78%; white-space: nowrap; }
+}
+@media (max-width: 360px) {
+  .admin-app .db-page .kpi-card .kpi-label { font-size: 10px; letter-spacing: 0; }
+}
+@media (max-width: 600px) {
+  /* Subtítulos de las ventanas: una sola línea. */
+  .prv-overlay .prv-modal :is(.prv-form-head, .prv-history-topbar) p { font-size: clamp(10.5px, 3.4vw, 12.5px) !important; font-stretch: 82%; white-space: nowrap; }
+  .prv-overlay .prv-modal .prv-history-summary > span { font-size: clamp(11.5px, 3.7vw, 14px); font-stretch: 82%; white-space: nowrap; }
+  .client-modal-box.client-modal-box .modal-header-line .modal-sub-desc { font-size: clamp(10.5px, 3.3vw, 12.5px) !important; font-stretch: 78%; white-space: nowrap; }
+}

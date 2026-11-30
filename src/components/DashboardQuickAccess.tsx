@@ -1,53 +1,57 @@
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
+import { Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { X } from 'lucide-react'
+import {
+  MemoryRouter,
+  Route,
+  Routes,
+  UNSAFE_LocationContext as LocationContext,
+  UNSAFE_RouteContext as RouteContext,
+  useLocation,
+  useNavigate,
+} from 'react-router-dom'
+import { ArrowLeft, X } from 'lucide-react'
+import { useAuth } from '../context/auth-context'
+import { canAccessModule } from './navItems'
+import { QUICK_MODULES } from './quickAccessModules'
 import './DashboardQuickAccess.css'
 
-const QuickComandas = lazy(() => import('../pages/Comandas').then(module => ({ default: module.Comandas })))
-const QuickCaja = lazy(() => import('../pages/Caja').then(module => ({ default: module.Caja })))
-const QuickMenu = lazy(() => import('../pages/Menu').then(module => ({ default: module.Menu })))
-const QuickMesas = lazy(() => import('../pages/Mesas').then(module => ({ default: module.Mesas })))
-const QuickInventario = lazy(() => import('../pages/Inventario').then(module => ({ default: module.Inventario })))
-const QuickClientes = lazy(() => import('../pages/Clientes').then(module => ({ default: module.Clientes })))
-
-export type DashboardShortcut = 'comandas' | 'ventas' | 'menu' | 'mesas' | 'inventario' | 'clientes'
-
-const SHORTCUT_TITLES: Record<DashboardShortcut, string> = {
-  comandas: 'Comandas',
-  ventas: 'Ventas',
-  menu: 'Menú',
-  mesas: 'Mesas',
-  inventario: 'Inventario',
-  clientes: 'Clientes',
-}
-
-const SHORTCUT_LOADING_COPY: Record<DashboardShortcut, string> = {
-  comandas: 'Tus pedidos y sus estados están por aparecer.',
-  ventas: 'Tu resumen de caja estará listo enseguida.',
-  menu: 'Platos y precios, listos para revisar.',
-  mesas: 'Estamos organizando tus mesas.',
-  inventario: 'Existencias y alertas en un instante.',
-  clientes: 'Tus clientes estarán aquí enseguida.',
+export interface QuickAccessTarget {
+  path: string
+  state?: unknown
 }
 
 interface DashboardQuickAccessProps {
-  shortcut: DashboardShortcut
+  target: QuickAccessTarget
   onClose: () => void
 }
 
-export function DashboardQuickAccess({ shortcut, onClose }: DashboardQuickAccessProps) {
+// Capas que las pantallas abren encima: mientras haya una, Escape es para ella.
+const INNER_LAYERS = '[aria-modal="true"], [class*="modal-overlay"], [class*="modal-backdrop"], .prv-overlay, .confirm-overlay'
+
+function QuickAccessDialog({ homePath, onClose }: { homePath: string; onClose: () => void }) {
+  const location = useLocation()
+  const navigate = useNavigate()
+  const { user } = useAuth()
   const [closing, setClosing] = useState(false)
   const closeTimer = useRef<number | null>(null)
+  const dialog = useRef<HTMLElement>(null)
+  const body = useRef<HTMLDivElement>(null)
+  const current = QUICK_MODULES[location.pathname]
+  const title = current?.title ?? 'Acceso directo'
+
   const requestClose = useCallback(() => {
-    if (closing) return
+    if (closeTimer.current !== null) return
     setClosing(true)
     closeTimer.current = window.setTimeout(onClose, 190)
-  }, [closing, onClose])
+  }, [onClose])
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') requestClose()
+      if (event.key !== 'Escape') return
+      const coveredByInner = Array.from(document.querySelectorAll(INNER_LAYERS))
+        .some(layer => layer !== dialog.current && !layer.contains(dialog.current))
+      if (!coveredByInner) requestClose()
     }
 
     document.body.style.overflow = 'hidden'
@@ -56,55 +60,81 @@ export function DashboardQuickAccess({ shortcut, onClose }: DashboardQuickAccess
       document.body.style.overflow = previousOverflow
       window.removeEventListener('keydown', handleKeyDown)
     }
-  }, [onClose, requestClose])
+  }, [requestClose])
 
   useEffect(() => () => {
     if (closeTimer.current !== null) window.clearTimeout(closeTimer.current)
   }, [])
 
-  const moduleView = (() => {
-    switch (shortcut) {
-      case 'comandas': return <QuickComandas />
-      case 'ventas': return <QuickCaja embedded onClose={onClose} />
-      case 'menu': return <QuickMenu />
-      case 'mesas': return <QuickMesas />
-      case 'inventario': return <QuickInventario />
-      case 'clientes': return <QuickClientes />
-    }
-  })()
+  // Volver al Inicio desde una pantalla interna solo cierra la ventana.
+  useEffect(() => {
+    if (location.pathname === '/inicio' || location.pathname === '/') requestClose()
+    else if (body.current) body.current.scrollTop = 0
+  }, [location.pathname, requestClose])
 
-  return createPortal(
+  const allowed = Boolean(current && (!user || canAccessModule(location.pathname, user.role, user.allowedModules, current.fallbackRoles)))
+
+  return (
     <div className={`db-quick-access-overlay${closing ? ' closing' : ''}`} onClick={event => { if (event.target === event.currentTarget) requestClose() }}>
-      <section className={`db-quick-access-dialog${closing ? ' closing' : ''}`} role="dialog" aria-modal="true" aria-labelledby="db-quick-access-title" tabIndex={-1}>
+      <section ref={dialog} className={`db-quick-access-dialog${closing ? ' closing' : ''}`} role="dialog" aria-modal="true" aria-labelledby="db-quick-access-title" tabIndex={-1}>
         <header className="db-quick-access-header">
+          {location.pathname !== homePath ? (
+            <button type="button" className="db-quick-access-back" onClick={() => navigate(homePath, { replace: true })} aria-label={`Volver a ${QUICK_MODULES[homePath]?.title ?? 'la pantalla anterior'}`}>
+              <ArrowLeft size={20} />
+            </button>
+          ) : (
+            <img className="db-quick-access-art" src="/optimized/pedir-v2/caja.webp" alt="" aria-hidden="true" />
+          )}
           <div>
             <span>Acceso directo</span>
-            <h2 id="db-quick-access-title">{SHORTCUT_TITLES[shortcut]}</h2>
+            <h2 id="db-quick-access-title">{title}</h2>
           </div>
-          <button type="button" className="db-quick-access-close" autoFocus onClick={requestClose} aria-label={`Cerrar ${SHORTCUT_TITLES[shortcut]}`}>
-            <X size={19} />
+          <button type="button" className="db-quick-access-close" autoFocus onClick={requestClose} aria-label={`Cerrar ${title}`}>
+            <X size={20} />
           </button>
         </header>
-        <div className={`db-quick-access-body db-quick-access-body--${shortcut}`}>
-          <Suspense fallback={<div className="db-quick-access-loading" role="status" aria-label={`Preparando ${SHORTCUT_TITLES[shortcut]}`}>
-            <div className="db-quick-access-loading-art" aria-hidden="true">
-              <span className="db-quick-access-loading-orbit" />
-              <span className="db-quick-access-loading-orbit db-quick-access-loading-orbit--inner" />
-              <span className="db-quick-access-loading-logo"><img src="/optimized/root/splash-logo.webp" alt="" /></span>
-              <i className="db-quick-access-loading-spark db-quick-access-loading-spark--one" />
-              <i className="db-quick-access-loading-spark db-quick-access-loading-spark--two" />
-              <i className="db-quick-access-loading-spark db-quick-access-loading-spark--three" />
+        <div ref={body} className="db-quick-access-body">
+          {allowed && current ? (
+            <Suspense key={location.pathname} fallback={<div className="db-quick-access-loading" role="status" aria-label={`Preparando ${title}`}>
+              <img src="/optimized/pedir-v2/caja.webp" alt="" />
+              <strong>Alistando {title}</strong>
+              <p>{current.loading}</p>
+              <span className="db-quick-access-loading-track" aria-hidden="true"><i /></span>
+            </div>}>
+              <Routes>
+                <Route path={location.pathname} element={current.render(requestClose)} />
+              </Routes>
+            </Suspense>
+          ) : (
+            <div className="db-quick-access-loading" role="status">
+              <img src="/optimized/pedir-v2/caja.webp" alt="" />
+              <strong>No disponible aquí</strong>
+              <p>Tu usuario no tiene acceso a esta pantalla.</p>
             </div>
-            <span className="db-quick-access-loading-kicker">Full China · Acceso directo</span>
-            <strong>Alistando {SHORTCUT_TITLES[shortcut]}</strong>
-            <p>{SHORTCUT_LOADING_COPY[shortcut]}</p>
-            <span className="db-quick-access-loading-track" aria-hidden="true"><i /></span>
-          </div>}>
-            {moduleView}
-          </Suspense>
+          )}
         </div>
       </section>
-    </div>,
-    document.body,
+    </div>
+  )
+}
+
+/**
+ * Abre una pantalla completa de la app como ventana sobre el Inicio.
+ * Tiene su propio historial en memoria, así que lo que la pantalla "navegue"
+ * ocurre dentro de la ventana y la dirección del navegador no cambia.
+ */
+export function DashboardQuickAccess({ target, onClose }: DashboardQuickAccessProps) {
+  // Dentro de .admin-app para que reciba los mismos estilos que la pantalla normal.
+  const host = document.querySelector('.admin-app') ?? document.body
+
+  return createPortal(
+    <LocationContext.Provider value={null as never}>
+      <RouteContext.Provider value={{ outlet: null, matches: [], isDataRoute: false }}>
+        <MemoryRouter initialEntries={[{ pathname: target.path, state: target.state }]}>
+          <QuickAccessDialog homePath={target.path} onClose={onClose} />
+        </MemoryRouter>
+      </RouteContext.Provider>
+    </LocationContext.Provider>,
+    host,
   )
 }

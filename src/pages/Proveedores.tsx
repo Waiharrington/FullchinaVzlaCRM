@@ -37,6 +37,7 @@ import {
 import { formatUsd } from '../lib/money'
 import { normalizeForSearch } from '../lib/textFormat'
 import './Proveedores.css'
+import './ProveedoresV2.css'
 import { useLiveDataRefresh } from '../lib/liveDataRefresh'
 
 type SupplierDraft = { name: string; contact: string; phone: string; email: string; notes: string }
@@ -486,7 +487,7 @@ export function Proveedores() {
     }
   }
 
-  if (loading) return <PageSkeleton cards={3} rows={8} hasTable />
+  if (loading) return <PageSkeleton screen="proveedores" />
 
   return (
     <div className="page prv-page animate-fade-in management-workspace management-workspace--suppliers" key="prv-full">
@@ -497,6 +498,7 @@ export function Proveedores() {
             Contactos y compras de proveedores.
           </p>
         </div>
+        <span className="prv-art" aria-hidden="true"><img src="/optimized/pedir-v2/platos/a79e9da6.webp" alt="" /><img src="/optimized/pedir-v2/caja.webp" alt="" /></span>
         <button className="prv-primary" onClick={() => setShowForm(true)} aria-label="Nuevo proveedor">
           <Plus size={17} />
           <span className="prv-button-label-desktop">Nuevo proveedor</span>
@@ -859,7 +861,7 @@ export function Proveedores() {
             <div className="prv-history-split">
               <div className="prv-history-list-pane">
                 <div className="prv-modal-summary prv-history-summary">
-                  <span>{historyGroups.reduce((sum, g) => sum + g.items.length, 0)} compras esta semana</span>
+                  <span>{historyGroups.reduce((sum, g) => sum + g.items.length, 0)} {historyRows.length === 1 ? 'compra' : 'compras'} esta semana</span>
                   <strong>{formatUsd(historyGroups.reduce((sum, g) => sum + g.total, 0))}</strong>
                 </div>
 

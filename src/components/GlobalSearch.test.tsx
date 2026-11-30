@@ -59,11 +59,11 @@ describe('GlobalSearch', () => {
 
     expect(await screen.findByText('Menú semanal')).toBeInTheDocument()
     expect(screen.getByText('Menú')).toBeInTheDocument()
-    expect(screen.queryByPlaceholderText(/buscar módulos, productos/i)).not.toBeInTheDocument()
+    expect(screen.queryByPlaceholderText(/platos, clientes, órdenes/i)).not.toBeInTheDocument()
 
     fireEvent.mouseDown(document.body)
     await waitFor(() => expect(screen.queryByText('Menú semanal')).not.toBeInTheDocument())
-    expect(screen.queryByPlaceholderText(/buscar módulos, productos/i)).not.toBeInTheDocument()
+    expect(screen.queryByPlaceholderText(/platos, clientes, órdenes/i)).not.toBeInTheDocument()
   })
 
   it('encuentra clientes por teléfono y abre el módulo correspondiente', async () => {
@@ -98,7 +98,7 @@ describe('GlobalSearch', () => {
 
     fireEvent.keyDown(window, { key: 'k', ctrlKey: true })
 
-    expect(await screen.findByPlaceholderText(/buscar módulos, productos/i)).toBeInTheDocument()
+    expect(await screen.findByPlaceholderText(/platos, clientes, órdenes/i)).toBeInTheDocument()
     expect(screen.getAllByRole('combobox')).toHaveLength(1)
   })
 

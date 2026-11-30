@@ -447,7 +447,7 @@ export function Finanzas() {
     return groups
   }, [])
 
-  if (loading || !pls) return <PageSkeleton cards={4} rows={6} />
+  if (loading || !pls) return <PageSkeleton screen="finanzas" />
 
   const cur = pls[period]
   const prev = pls.ayer // referencia de comparación para las tarjetas

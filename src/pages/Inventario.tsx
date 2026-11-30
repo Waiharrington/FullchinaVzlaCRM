@@ -515,7 +515,7 @@ export function Inventario() {
     return `${diffDays}d atrás`
   }
 
-  if (loading) return <PageSkeleton cards={4} rows={6} hasTable />
+  if (loading) return <PageSkeleton screen="inventario" />
 
   return (
     <div className="inv-page management-workspace management-workspace--inventory">

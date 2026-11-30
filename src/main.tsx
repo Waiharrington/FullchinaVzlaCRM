@@ -8,6 +8,10 @@ import App from './App'
 import { AppErrorBoundary } from './components/AppErrorBoundary'
 import { registerSW } from 'virtual:pwa-register'
 import { clearLegacyPwaRuntimeCaches } from './lib/pwaRuntimeCache'
+import { installTextareaAutoGrow } from './lib/autoGrowTextareas'
+
+// Los campos de varias líneas crecen para que el texto se lea completo.
+installTextareaAutoGrow()
 
 // Auto-recuperación de chunks vencidos: tras un nuevo deploy, los archivos
 // JS/CSS de los módulos cambian de hash. Una pestaña abierta con el service

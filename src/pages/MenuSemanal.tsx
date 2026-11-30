@@ -247,7 +247,7 @@ export function MenuSemanal() {
     try { setWeekSummary(await getWeeklyActivationSummary()) } catch { setWeekSummary([]) }
   }
 
-  if (loading) return <PageSkeleton cards={4} rows={4} hasTable={false} />
+  if (loading) return <PageSkeleton screen="menu-semanal" />
 
   const margin = (d: WeeklyDish) => d.price - d.cost
   const thumb = (d: WeeklyDish, cls: string) => d.imageUrl

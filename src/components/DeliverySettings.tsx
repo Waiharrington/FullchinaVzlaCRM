@@ -130,7 +130,7 @@ export function DeliverySettings() {
     return { lat: originLat, lng: originLng }
   })()
 
-  if (loading) return <div className="card"><PageSkeleton cards={2} rows={3} /></div>
+  if (loading) return <div className="card"><PageSkeleton screen="delivery" bodyOnly /></div>
 
   return (
     <div className="card">

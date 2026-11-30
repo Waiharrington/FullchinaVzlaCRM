@@ -1,6 +1,5 @@
 import { useMemo, useEffect, useState, useCallback, useRef } from 'react'
 import { createPortal } from 'react-dom'
-import { useNavigate } from 'react-router-dom'
 import { useRates } from '../context/rates-context'
 import { useAuth } from '../context/auth-context'
 import { MoneyWithBcv } from '../components/MoneyWithBcv'
@@ -8,7 +7,7 @@ import { CalendarPicker } from '../components/CalendarPicker'
 import { DashboardPushSettings } from '../components/DashboardPushSettings'
 import { useSearch } from '../context/search-context'
 import { StyledSelect } from '../components/StyledSelect'
-import { DashboardQuickAccess, type DashboardShortcut } from '../components/DashboardQuickAccess'
+import { DashboardQuickAccess, type QuickAccessTarget } from '../components/DashboardQuickAccess'
 import { LoadingSkeleton } from '../components/LoadingSkeleton'
 import { canAccessModule } from '../components/navItems'
 import { dateKeyInTimeZone, formatRateDate, formatVes } from '../lib/money'
@@ -207,7 +206,6 @@ function optimizedDashboardProductImage(imageUrl: string | null) {
 
 export function Inicio() {
   const { user } = useAuth()
-  const navigate = useNavigate()
   const initialCache = readDashboardCache(user?.id)
   const { open: openSearch } = useSearch()
   const { bcvRate, nextBcvRate, nextBcvUpdatedAt, updatedAt: bcvUpdatedAt, stale: bcvStale, loading: bcvLoading, refresh: refreshBcv } = useRates()
@@ -257,7 +255,7 @@ export function Inicio() {
   const selectedWeekEndDate = new Date(`${selectedWeekEnd}T12:00:00`)
   const selectedWeekLabel = `Esta semana · ${selectedWeekStartDate.toLocaleDateString('es-VE', { day: 'numeric' })}–${selectedWeekEndDate.toLocaleDateString('es-VE', { day: 'numeric', month: 'short' }).replace('.', '')}`
   const isSelectedToday = selectedDate === selectedDateToday
-  const [activeQuickAccess, setActiveQuickAccess] = useState<DashboardShortcut | null>(null)
+  const [activeQuickAccess, setActiveQuickAccess] = useState<QuickAccessTarget | null>(null)
   const [dashboardError, setDashboardError] = useState('')
   const [notificationsOpen, setNotificationsOpen] = useState(false)
   const [notificationsClosing, setNotificationsClosing] = useState(false)
@@ -639,6 +637,7 @@ export function Inicio() {
     : selectedPaymentMethods
   const paymentTotal = useMemo(() => dashboardPaymentMethods.reduce((s, m) => s + m.total, 0), [dashboardPaymentMethods])
   const hasAccess = useCallback((path: string) => canAccessModule(path, user?.role, user?.allowedModules), [user?.role, user?.allowedModules])
+  const openQuickAccess = (path: string, state?: unknown) => setActiveQuickAccess({ path, state })
   const closeQuickAccess = useCallback(() => setActiveQuickAccess(null), [])
   const currentNotifications = useMemo(() => {
     const items: Array<{ id: string; title: string; detail: string; path: string; tone: 'critical' | 'warning' }> = []
@@ -828,7 +827,7 @@ export function Inicio() {
         const isRead = Boolean(notification.resolvedAt) || readNotificationIds.has(notification.id)
         return (
           <div key={notification.id} className="db-notification-row">
-            <button type="button" className={`db-notification-item ${notification.tone}${isRead ? ' is-read' : ''}`} aria-label={`Abrir alerta: ${notification.title}`} onClick={() => { if (!notification.resolvedAt) markNotificationAsRead(notification.id); setNotificationsOpen(false); navigate(notification.path) }}>
+            <button type="button" className={`db-notification-item ${notification.tone}${isRead ? ' is-read' : ''}`} aria-label={`Abrir alerta: ${notification.title}`} onClick={() => { if (!notification.resolvedAt) markNotificationAsRead(notification.id); setNotificationsOpen(false); openQuickAccess(notification.path) }}>
               <span className="db-notification-dot" />
               <span className="db-notification-copy">
                 <span className="db-notification-heading">
@@ -849,7 +848,7 @@ export function Inicio() {
     </div>
   ) : null
 
-  if (loading && !initialCache) return <PageSkeleton cards={4} rows={4} hasTable={false} />
+  if (loading && !initialCache) return <PageSkeleton screen="inicio" />
 
   return (
     <div className={`db-page animate-fade-in${notificationsOpen ? ' notifications-open' : ''}`}>
@@ -858,7 +857,7 @@ export function Inicio() {
           <span className="dv-roof" />
           <span className="dv-bulbs">{Array.from({ length: 14 }, (_, i) => <i key={i} />)}</span>
         </div>
-        <div className="dv-street"><TruckScene /></div>
+        <div className="dv-street"><TruckScene drivable /></div>
         <div className="db-header-copy">
           <h1 className="page-title"><Flame size={22} className="page-title-icon" /> ¡Buen día, Chef!</h1>
           <p className="db-greeting-sub">Así marcha Full China hoy.</p>
@@ -918,7 +917,7 @@ export function Inicio() {
 
       {selectedDayError && <div className="db-date-error" role="alert">{selectedDayError}</div>}
 
-      {activeQuickAccess ? <DashboardQuickAccess shortcut={activeQuickAccess} onClose={closeQuickAccess} /> : null}
+      {activeQuickAccess ? <DashboardQuickAccess target={activeQuickAccess} onClose={closeQuickAccess} /> : null}
 
       <div className="kpi-banner">
         <div className="kpi-banner-content">
@@ -948,7 +947,7 @@ export function Inicio() {
                 <MoneyWithBcv usd={averageTicket} className="kpi-value" align="start" />
               </div>
             </div>
-            <button className="kpi-card red kpi-card-button" type="button" onClick={() => hasAccess('/clientes') && navigate('/clientes')} aria-label={`Abrir cuentas por cobrar por ${totalPendingCredits.toLocaleString('es-VE', { style: 'currency', currency: 'USD' })}; saldo pendiente de créditos registrados`} title="Saldo pendiente de créditos autorizados y créditos manuales. Una comanda sin cobrar solo cuenta como deuda al autorizarla con el método Crédito." disabled={!hasAccess('/clientes')}>
+            <button className="kpi-card red kpi-card-button" type="button" onClick={() => hasAccess('/clientes') && openQuickAccess('/clientes')} aria-label={`Abrir cuentas por cobrar por ${totalPendingCredits.toLocaleString('es-VE', { style: 'currency', currency: 'USD' })}; saldo pendiente de créditos registrados`} title="Saldo pendiente de créditos autorizados y créditos manuales. Una comanda sin cobrar solo cuenta como deuda al autorizarla con el método Crédito." disabled={!hasAccess('/clientes')}>
               <div className="kpi-icon-circle red"><CreditCard size={20} /></div>
               <div className="kpi-data">
                 <span className="kpi-label"><span className="kpi-lbl-full">CUENTAS POR COBRAR</span><span className="kpi-lbl-short">POR COBRAR</span></span>
@@ -1039,7 +1038,7 @@ export function Inicio() {
               )}
               <div className="db-payment-special-group" aria-label={`Comandas con crédito pendiente del ${selectedDayLabel}`}>
                 <span className="db-payment-special-title">Crédito · comandas autorizadas del día</span>
-                <button type="button" className="db-payment-special-row db-payment-receivables" onClick={() => hasAccess('/comandas') && navigate('/comandas')} disabled={!hasAccess('/comandas')} title="Saldo restante de comandas autorizadas hoy con el método Crédito">
+                <button type="button" className="db-payment-special-row db-payment-receivables" onClick={() => hasAccess('/comandas') && openQuickAccess('/comandas')} disabled={!hasAccess('/comandas')} title="Saldo restante de comandas autorizadas hoy con el método Crédito">
                   <span className="pago-method"><span className="pago-dot" style={{ background: '#ef4444' }} /><span className="pago-name">Saldo a crédito</span></span>
                   <span className="db-payment-special-note">{todayReceivableOrderCount} comanda{todayReceivableOrderCount === 1 ? '' : 's'}</span>
                   <MoneyWithBcv usd={todayReceivables} className="pago-amount" compact />
@@ -1052,7 +1051,7 @@ export function Inicio() {
         <div className="db-card db-orders-card">
           <div className="db-card-head">
             <div><h3>Últimas comandas</h3><span className="db-card-support">Del {selectedDayLabel}</span></div>
-            {hasAccess('/comandas') ? <button className="db-link-btn" onClick={() => navigate('/comandas')}>Ver todas</button> : null}
+            {hasAccess('/comandas') ? <button className="db-link-btn" onClick={() => openQuickAccess('/comandas')}>Ver todas</button> : null}
           </div>
           <div className="db-orders-list">
             {selectedDayLoading ? <div className="db-section-skeleton db-list-skeleton" role="status" aria-label="Cargando comandas"><i /><i /><i /></div> : recentOrders.length === 0 ? (
@@ -1112,12 +1111,12 @@ export function Inicio() {
         <div className="db-card db-quick-card">
           <div className="db-card-head"><h3>Acciones rápidas</h3></div>
           <div className="db-quick-grid">
-            {hasAccess('/comandas') && <button className="db-qa-btn" type="button" onClick={() => setActiveQuickAccess('comandas')}><img src={`${DISHES}/b65fdd1e.webp`} alt="" loading="lazy" /><ClipboardList size={20} /><span>Comandas</span></button>}
-            {hasAccess('/caja') && <button className="db-qa-btn" type="button" onClick={() => setActiveQuickAccess('ventas')}><img src={`${DISHES}/a6d1d84a.webp`} alt="" loading="lazy" /><TrendingUp size={20} /><span>Ventas</span></button>}
-            {hasAccess('/menu') && <button className="db-qa-btn" type="button" onClick={() => setActiveQuickAccess('menu')}><img src={`${DISHES}/41db2c04.webp`} alt="" loading="lazy" /><UtensilsCrossed size={20} /><span>Menú</span></button>}
-            {hasAccess('/mesas') && <button className="db-qa-btn" type="button" onClick={() => setActiveQuickAccess('mesas')}><img src={`${DISHES}/b8e60734.webp`} alt="" loading="lazy" /><CreditCard size={20} /><span>Mesas</span></button>}
-            {hasAccess('/inventario') && <button className="db-qa-btn" type="button" onClick={() => setActiveQuickAccess('inventario')}><img src={`${DISHES}/a79e9da6.webp`} alt="" loading="lazy" /><AlertTriangle size={20} /><span>Inventario</span></button>}
-            {hasAccess('/clientes') && <button className="db-qa-btn" type="button" onClick={() => setActiveQuickAccess('clientes')}><img src={`${DISHES}/d82a1cdc.webp`} alt="" loading="lazy" /><DollarSign size={20} /><span>Clientes</span></button>}
+            {hasAccess('/comandas') && <button className="db-qa-btn" type="button" onClick={() => openQuickAccess('/comandas')}><img src={`${DISHES}/b65fdd1e.webp`} alt="" loading="lazy" /><ClipboardList size={20} /><span>Comandas</span></button>}
+            {hasAccess('/caja') && <button className="db-qa-btn" type="button" onClick={() => openQuickAccess('/caja')}><img src={`${DISHES}/a6d1d84a.webp`} alt="" loading="lazy" /><TrendingUp size={20} /><span>Ventas</span></button>}
+            {hasAccess('/menu') && <button className="db-qa-btn" type="button" onClick={() => openQuickAccess('/menu')}><img src={`${DISHES}/41db2c04.webp`} alt="" loading="lazy" /><UtensilsCrossed size={20} /><span>Menú</span></button>}
+            {hasAccess('/mesas') && <button className="db-qa-btn" type="button" onClick={() => openQuickAccess('/mesas')}><img src={`${DISHES}/b8e60734.webp`} alt="" loading="lazy" /><CreditCard size={20} /><span>Mesas</span></button>}
+            {hasAccess('/inventario') && <button className="db-qa-btn" type="button" onClick={() => openQuickAccess('/inventario')}><img src={`${DISHES}/a79e9da6.webp`} alt="" loading="lazy" /><AlertTriangle size={20} /><span>Inventario</span></button>}
+            {hasAccess('/clientes') && <button className="db-qa-btn" type="button" onClick={() => openQuickAccess('/clientes')}><img src={`${DISHES}/d82a1cdc.webp`} alt="" loading="lazy" /><DollarSign size={20} /><span>Clientes</span></button>}
           </div>
         </div>
 
@@ -1150,13 +1149,13 @@ export function Inicio() {
               )
             })}
           </div>
-          {hasAccess('/inventario') ? <button className="db-link-btn full-w mt" onClick={() => navigate('/inventario')}>Ir a inventario</button> : null}
+          {hasAccess('/inventario') ? <button className="db-link-btn full-w mt" onClick={() => openQuickAccess('/inventario')}>Ir a inventario</button> : null}
         </div>
 
         <section className="db-card db-production-history" aria-label="Últimas producciones">
           <div className="db-card-head db-production-history-head">
             <h3>Últimas producciones</h3>
-            {hasAccess('/produccion') && <button className="db-link-btn" type="button" onClick={() => navigate('/produccion')}>Ver historial</button>}
+            {hasAccess('/produccion') && <button className="db-link-btn" type="button" onClick={() => openQuickAccess('/produccion')}>Ver historial</button>}
           </div>
           <div className="db-prod-recent">
             {recentProductionLoadState === 'loading' ? (
@@ -1206,7 +1205,7 @@ export function Inicio() {
               )
             })}
           </div>
-          {hasAccess('/clientes') ? <button className="db-link-btn full-w mt" onClick={() => navigate('/clientes')}>Ver todas las cuentas</button> : null}
+          {hasAccess('/clientes') ? <button className="db-link-btn full-w mt" onClick={() => openQuickAccess('/clientes')}>Ver todas las cuentas</button> : null}
         </div>
       </div>
 
@@ -1259,7 +1258,7 @@ export function Inicio() {
                   aria-label={`Abrir comanda #${String(order.orderNumber).padStart(4, '0')}`}
                   onClick={() => {
                     setTodayOrdersOpen(false)
-                    navigate('/comandas', { state: { openOrderId: order.id } })
+                    openQuickAccess('/comandas', { openOrderId: order.id })
                   }}
                 >
                   <div><strong>#{String(order.orderNumber).padStart(4, '0')}</strong><span className={`ord-badge ${order.status === 'paid' ? 'paid' : 'pending'}`}>{order.status === 'paid' ? 'Pagada' : isCreditAuthorizedOrder(order) ? 'Crédito autorizado' : 'Pendiente'}</span><small>{new Date(order.createdAt).toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit', hour12: true })} · {order.customerName}</small></div>
@@ -1267,7 +1266,7 @@ export function Inicio() {
                 </button>
               ))}
             </div>
-            <footer className="fc-modal-foot"><button type="button" className="fc-modal-action" onClick={() => { setTodayOrdersOpen(false); navigate('/comandas') }}><ExternalLink size={14} /> Ver módulo de comandas</button></footer>
+            <footer className="fc-modal-foot"><button type="button" className="fc-modal-action" onClick={() => { setTodayOrdersOpen(false); openQuickAccess('/comandas') }}><ExternalLink size={14} /> Ver todas las comandas</button></footer>
           </section>
         </div>, document.body
       )}

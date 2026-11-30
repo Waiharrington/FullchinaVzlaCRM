@@ -3,7 +3,7 @@
    la ventana nunca puede ser más alta que el espacio que queda; lo que sobra se
    desplaza dentro de ella.
    Toda ventana nueva debe sumar aquí la clase de su fondo.
-   `html body` da prioridad sobre los estilos propios de cada pantalla. */
+   `html body` y `:not(#_)` dan prioridad sobre los estilos propios de cada pantalla. */
 @media (max-width: 767px) {
   html body {
     --safe-modal-top: max(16px, calc(env(safe-area-inset-top, 0px) + 8px));
@@ -18,8 +18,11 @@
     .ws-modal-overlay, .wa-modal-backdrop, .mesas-modal-overlay, .mnu-modal-overlay,
     .mas-credit-overlay, .db-modal-backdrop, .cash-modal-backdrop,
     .report-detail-overlay, .print-choice-overlay, .gst-ai-overlay,
-    .fidel-customer-card-modal-overlay
-  ) {
+    .fidel-customer-card-modal-overlay, .bottom-nav-overlay, .gs-overlay, .fc-modal-backdrop,
+    .cmd-associate-customer-overlay, .cmp-purchase-overlay, .db-push-entry-backdrop,
+    .customer-celebration-backdrop, .category-sheet-overlay, .mobile-cart-modal-overlay,
+    .pedir-replace-backdrop, .receivables-modal-overlay, .variant-selector-overlay
+  ):not(#_) {
     box-sizing: border-box !important;
     height: 100dvh;
     padding-top: var(--safe-modal-top) !important;
@@ -34,8 +37,11 @@
     .ws-modal-overlay, .wa-modal-backdrop, .mesas-modal-overlay, .mnu-modal-overlay,
     .mas-credit-overlay, .db-modal-backdrop, .cash-modal-backdrop,
     .report-detail-overlay, .print-choice-overlay, .gst-ai-overlay,
-    .fidel-customer-card-modal-overlay
-  ) > * {
+    .fidel-customer-card-modal-overlay, .bottom-nav-overlay, .gs-overlay, .fc-modal-backdrop,
+    .cmd-associate-customer-overlay, .cmp-purchase-overlay, .db-push-entry-backdrop,
+    .customer-celebration-backdrop, .category-sheet-overlay, .mobile-cart-modal-overlay,
+    .pedir-replace-backdrop, .receivables-modal-overlay, .variant-selector-overlay
+  ):not(#_) > * {
     box-sizing: border-box;
     min-height: 0;
     max-height: calc(100dvh - var(--safe-modal-top) - var(--safe-modal-bottom)) !important;

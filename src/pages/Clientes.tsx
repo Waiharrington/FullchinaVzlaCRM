@@ -845,7 +845,7 @@ export function Clientes() {
     </button>,
   ]
 
-  if (loading) return <PageSkeleton cards={4} rows={8} hasTable />
+  if (loading) return <PageSkeleton screen="clientes" />
 
   return (
     <div className="page animate-fade-in management-workspace management-workspace--customers" key="client-list-view">

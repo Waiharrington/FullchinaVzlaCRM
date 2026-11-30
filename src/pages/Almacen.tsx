@@ -203,7 +203,7 @@ export function Almacen() {
     }
   }
 
-  if (loading) return <PageSkeleton cards={3} rows={5} hasTable />
+  if (loading) return <PageSkeleton screen="almacen" />
 
   return (
     <div className="almacen-page management-workspace management-workspace--warehouse">

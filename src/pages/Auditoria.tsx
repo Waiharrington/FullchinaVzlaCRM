@@ -92,7 +92,7 @@ export function Auditoria() {
     return groups
   }, [filteredLogs])
 
-  if (loading) return <PageSkeleton cards={2} rows={5} />
+  if (loading) return <PageSkeleton screen="auditoria" />
 
   if (migrationNeeded) {
     return (

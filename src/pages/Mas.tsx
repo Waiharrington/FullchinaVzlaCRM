@@ -374,7 +374,7 @@ export function Mas() {
     </div>
   ) : null
 
-  if (loading && isCreditsModule) return <PageSkeleton cards={3} rows={5} hasTable />
+  if (loading && isCreditsModule) return <PageSkeleton screen="creditos" />
 
   return (
     <div className={`page mas-page animate-fade-in management-workspace ${isCreditsModule ? 'management-workspace--credits' : 'management-workspace--settings'}`}>

@@ -265,7 +265,7 @@ export function Mesas() {
     }
   }
 
-  if (loading) return <PageSkeleton cards={0} rows={6} hasTable={false} />
+  if (loading) return <PageSkeleton screen="mesas" />
 
   return (
     <div className="mesas-page">

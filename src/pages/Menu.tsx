@@ -479,7 +479,7 @@ export function Menu() {
     finally { setSaving(false) }
   }
 
-  if (loading) return <PageSkeleton cards={4} rows={6} hasTable={false} />
+  if (loading) return <PageSkeleton screen="menu" />
 
   const thumb = (p: SellableProduct, cls: string) => p.imageUrl ? <img className={cls} src={p.imageUrl} alt={p.name} loading="lazy" /> : <span className={cls}><UtensilsCrossed size={16} /></span>
 

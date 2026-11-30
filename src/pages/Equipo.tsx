@@ -436,7 +436,7 @@ export function Equipo() {
   }
 
   if (loading) {
-    return <PageSkeleton cards={3} rows={5} />
+    return <PageSkeleton screen="equipo" />
   }
 
   return (

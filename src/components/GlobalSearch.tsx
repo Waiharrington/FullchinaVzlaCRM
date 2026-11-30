@@ -46,6 +46,7 @@ import { useAuth } from '../context/auth-context'
 import { useLiveDataRefresh } from '../lib/liveDataRefresh'
 import { EmptyState } from './EmptyState'
 import './GlobalSearch.css'
+import './GlobalSearchV2.css'
 
 interface ResultGroup {
   title: string
@@ -431,13 +432,25 @@ export function GlobalSearch({ inline = false }: { inline?: boolean }) {
     <>
       {isOpen && (
         <div className={`gs-overlay ${closingSearch ? 'closing' : ''}`} onClick={close}>
-          <div className="gs-dropdown" ref={wrapperRef} onClick={e => e.stopPropagation()}>
+          <div className="gs-dropdown" role="dialog" aria-modal="true" aria-labelledby="gs-title" ref={wrapperRef} onClick={e => e.stopPropagation()}>
+            <header className="gs-head">
+              <img src="/optimized/pedir-v2/caja.webp" alt="" aria-hidden="true" />
+              <div>
+                <h2 id="gs-title">Buscar</h2>
+                <p>Todo Full China a la mano.</p>
+              </div>
+              <button type="button" className="gs-close" onClick={close} aria-label="Cerrar buscador">
+                <X size={20} />
+              </button>
+            </header>
             <div className="gs-input-row">
               <Search size={18} className="gs-input-icon" />
               <input
                 ref={inputRef}
                 className="gs-input"
-                placeholder="Buscar módulos, productos, clientes, órdenes..."
+                placeholder="Platos, clientes, órdenes…"
+                aria-label="Buscar en todo el sistema"
+                enterKeyHint="search"
                 value={query}
                 onChange={e => setQuery(e.target.value)}
                 onKeyDown={handleKeyDown}
@@ -452,7 +465,11 @@ export function GlobalSearch({ inline = false }: { inline?: boolean }) {
 
             <div className="gs-results">
               {query.trim().length === 0 && (
-                <div className="gs-empty"><span>Escribe para buscar en todo el sistema</span></div>
+                <div className="gs-empty">
+                  <img src="/optimized/pedir-v2/platos/41db2c04.webp" alt="" aria-hidden="true" />
+                  <strong>¿Qué buscamos?</strong>
+                  <span>Módulos, productos y más.</span>
+                </div>
               )}
               {query.trim().length > 0 && totalResults === 0 && !isLoading && (
                 <div className="gs-empty">

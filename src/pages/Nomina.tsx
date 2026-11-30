@@ -236,7 +236,7 @@ export function Nomina() {
     finally { setSaving(false) }
   }
 
-  if (loading) return <PageSkeleton cards={3} rows={5} />
+  if (loading) return <PageSkeleton screen="nomina" />
 
   return (
     <div className="page nom-page animate-fade-in management-workspace management-workspace--payroll">

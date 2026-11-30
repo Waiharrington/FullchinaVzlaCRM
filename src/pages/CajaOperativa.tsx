@@ -186,7 +186,7 @@ export function CajaOperativa() {
     } finally { setSaving(false) }
   }
 
-  if (initialLoading) return <PageSkeleton cards={3} rows={4} hasTable={false} />
+  if (initialLoading) return <PageSkeleton screen="caja-operativa" />
 
   return (
     <div className="page cash-ops-page animate-fade-in management-workspace management-workspace--cash-ops">

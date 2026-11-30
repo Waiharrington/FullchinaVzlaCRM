@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo:wdth,wght@75..100,400..900&display=swap');
+/* Buscador general: ventana Full China (toldo rojo, papel de comanda).
+   Alto fijo para que no salte mientras se escribe; los resultados se desplazan. */
+.gs-overlay.gs-overlay { z-index: 1400; align-items: center; justify-content: center; padding: 20px; background: rgba(8, 3, 2, .82); backdrop-filter: blur(6px); }
+.gs-overlay.gs-overlay > .gs-dropdown { width: min(600px, 100%) !important; max-width: none; height: min(640px, calc(100dvh - 40px)); max-height: none; overflow: hidden !important; border: 0; border-radius: 28px !important; color: #17100E; background: #FFF8EE; box-shadow: 0 40px 90px -30px #000, 0 0 0 1px rgba(255,194,26,.28); font-family: Archivo, system-ui, sans-serif; animation: gsv-rise .42s cubic-bezier(.3,1.35,.5,1) backwards; }
+.gs-overlay.gs-overlay.closing > .gs-dropdown { animation: fc-dialog-exit var(--motion-fast, 180ms) var(--motion-exit, ease) both; }
+
+.gs-head { flex: 0 0 auto; display: flex; align-items: center; gap: 12px; padding: 14px 14px 40px 16px; color: #fff; background: repeating-linear-gradient(105deg, rgba(255,255,255,.055) 0 22px, transparent 22px 44px), radial-gradient(120% 140% at 0% 0%, #F0242E, #C8111B 55%, #8E0710); }
+.gs-head img { flex: 0 0 auto; width: 58px; height: 58px; object-fit: contain; filter: drop-shadow(0 6px 8px rgba(0,0,0,.35)); animation: gsv-bob 3.6s ease-in-out infinite; }
+.gs-head > div { flex: 1; min-width: 0; }
+.gs-dropdown .gs-head h2 { margin: 0; color: #fff; font: 400 24px/1.15 'Alfa Slab One', Rockwell, serif; letter-spacing: 0; white-space: nowrap; }
+.gs-head p { margin: 3px 0 0; color: #FFE5DA; font-size: clamp(11.5px, 3.4vw, 13px); font-weight: 600; line-height: 1.35; white-space: nowrap; }
+.gs-dropdown .gs-head .gs-close { flex: 0 0 44px; align-self: flex-start; display: grid; place-items: center; width: 44px !important; height: 44px !important; min-width: 0 !important; min-height: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 50% !important; color: #17100E !important; background: #fff !important; box-shadow: 0 4px 0 rgba(0,0,0,.25) !important; cursor: pointer; }
+
+/* La caja de búsqueda monta sobre el toldo. */
+.gs-dropdown .gs-input-row { position: relative; z-index: 1; flex: 0 0 auto; gap: 10px; margin: -26px 14px 0; padding: 0 6px 0 16px; min-height: 54px; border: 2px solid #FFC21A; border-radius: 99px; background: #fff; box-shadow: 0 5px 0 #C98F00, 0 14px 24px -14px rgba(60,0,4,.6); }
+.gs-dropdown .gs-input-icon { color: #D9141E; }
+.gs-dropdown .gs-input { min-width: 0; width: 100%; height: 48px; padding: 0 !important; border: 0 !important; color: #17100E !important; background: transparent !important; font: 800 16px Archivo, system-ui, sans-serif; }
+.gs-dropdown .gs-input::placeholder { color: #8A776F; font-weight: 600; opacity: 1; }
+.gs-dropdown .gs-clear { flex: 0 0 40px; width: 40px !important; height: 40px !important; min-width: 0 !important; min-height: 0 !important; padding: 0 !important; border-radius: 50% !important; color: #17100E; background: #F6E9DA; }
+
+.gs-dropdown .gs-results { min-height: 0; margin-top: 12px; padding: 0 14px 16px; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #E4D0BC transparent; }
+.gs-dropdown .gs-empty { min-height: 100%; box-sizing: border-box; justify-content: center; gap: 6px; padding: 18px 8px; color: #6B5B55; font-size: 13.5px; }
+.gs-dropdown .gs-empty > img { width: min(150px, 42vw); height: auto; margin-bottom: 4px; filter: drop-shadow(0 12px 14px rgba(90,30,10,.28)); animation: gsv-bob 3.6s ease-in-out infinite; }
+.gs-dropdown .gs-empty > strong { color: #17100E; font: 400 20px/1.2 'Alfa Slab One', Rockwell, serif; }
+.gs-dropdown .gs-empty :is(h2, h3, h4, strong) { color: #17100E; }
+.gs-dropdown .gs-empty p { color: #6B5B55; }
+
+.gs-dropdown .gs-group { margin: 0 0 6px; }
+.gs-dropdown .gs-group-title { display: flex; align-items: center; gap: 8px; padding: 10px 2px 8px; color: #C10F19; font: 400 13px/1.2 'Alfa Slab One', Rockwell, serif; letter-spacing: .05em; }
+.gs-dropdown .gs-group-title::after { content: ''; flex: 1; border-top: 2px dashed #E4D0BC; }
+.gs-dropdown .gs-item { gap: 12px; min-height: 58px; margin-bottom: 8px; padding: 9px 12px 9px 10px; border: 2px solid #F0E3D4; border-radius: 18px; color: #17100E; background: #fff; box-shadow: 0 10px 18px -16px rgba(90,30,10,.7); transition: border-color .15s, transform .2s cubic-bezier(.3,1.6,.5,1); }
+.gs-dropdown .gs-item:hover, .gs-dropdown .gs-item.active { border-color: #D9141E; background: #fff; }
+.gs-dropdown .gs-item:active { transform: scale(.97); }
+.gs-dropdown .gs-item-icon { width: 40px; height: 40px; border-radius: 50%; color: #FFC21A !important; background: #D9141E; box-shadow: inset 0 -3px 0 rgba(60,0,4,.35); }
+.gs-dropdown .gs-item-title { color: #17100E; font-size: 14.5px; font-weight: 900; white-space: normal; overflow-wrap: anywhere; }
+.gs-dropdown .gs-item-sub { color: #6B5B55; font-size: 12px; font-weight: 600; white-space: normal; overflow-wrap: anywhere; }
+.gs-dropdown .gs-item-arrow { color: #D9141E; opacity: 1; }
+
+@media (max-width: 767px) {
+  .gs-overlay.gs-overlay { padding-inline: 12px; }
+  .gs-overlay.gs-overlay > .gs-dropdown { width: 100% !important; height: min(640px, 100%); }
+}
+/* Teléfono horizontal: cabecera compacta para dejar sitio a los resultados. */
+@media (max-height: 520px) {
+  .gs-overlay.gs-overlay > .gs-dropdown { height: calc(100dvh - 16px); }
+  .gs-head { padding-block: 8px 32px; }
+  .gs-head img { width: 40px; height: 40px; }
+  .gs-head p { display: none; }
+  .gs-dropdown .gs-empty > img { display: none; }
+}
+@keyframes gsv-rise { from { opacity: 0; transform: translateY(40px) scale(.94); } }
+@keyframes gsv-bob { 50% { transform: translateY(-5px) rotate(-3deg); } }
+@media (prefers-reduced-motion: reduce) { .gs-overlay *, .gs-overlay.gs-overlay > .gs-dropdown { animation: none !important; transition: none !important; } }
+/* Teléfono: más sitio para que cada nombre quepa en una sola línea. */
+@media (max-width: 440px) {
+  .gs-dropdown .gs-results { padding-inline: 10px; }
+  .gs-dropdown .gs-item { gap: 9px; padding-inline: 8px; }
+  .gs-dropdown .gs-item-icon { width: 32px; height: 32px; }
+  .gs-dropdown .gs-item-arrow { display: none; }
+  .gs-dropdown .gs-item-title { font-size: clamp(12px, 3.5vw, 14.5px); font-stretch: 75%; line-height: 1.3; }
+}

@@ -540,7 +540,7 @@ export function ComprasReal() {
     const a = document.createElement('a'); a.href = url; a.download = `compras_${dateKeyInTimeZone()}.csv`; a.click(); URL.revokeObjectURL(url)
   }
 
-  if (loading) return <PageSkeleton cards={3} rows={5} />
+  if (loading) return <PageSkeleton screen="compras" />
 
   return (
     <div className="page cmp-page animate-fade-in management-workspace management-workspace--purchases">

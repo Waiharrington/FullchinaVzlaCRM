@@ -41,8 +41,8 @@ vi.mock('../components/GlobalSearch', () => ({
 }))
 
 vi.mock('../components/DashboardQuickAccess', () => ({
-  DashboardQuickAccess: ({ shortcut, onClose }: { shortcut: string; onClose: () => void }) => (
-    <section role="dialog" aria-label={`Acceso directo: ${shortcut}`}>
+  DashboardQuickAccess: ({ target, onClose }: { target: { path: string; state?: unknown }; onClose: () => void }) => (
+    <section role="dialog" aria-label={`Acceso directo: ${target.path}`} data-state={JSON.stringify(target.state ?? null)}>
       <button type="button" onClick={onClose}>Cerrar panel</button>
     </section>
   ),
@@ -131,12 +131,12 @@ describe('Dashboard Inicio', () => {
     expect(quickActions).not.toBeNull()
     const actions = within(quickActions as HTMLElement)
     const shortcuts = [
-      ['Comandas', 'comandas'],
-      ['Ventas', 'ventas'],
-      ['Menú', 'menu'],
-      ['Mesas', 'mesas'],
-      ['Inventario', 'inventario'],
-      ['Clientes', 'clientes'],
+      ['Comandas', '/comandas'],
+      ['Ventas', '/caja'],
+      ['Menú', '/menu'],
+      ['Mesas', '/mesas'],
+      ['Inventario', '/inventario'],
+      ['Clientes', '/clientes'],
     ]
 
     for (const [label, shortcut] of shortcuts) {
@@ -162,7 +162,8 @@ describe('Dashboard Inicio', () => {
     expect(screen.getByText('Pendiente')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Abrir comanda #0466' }))
 
-    expect(mocks.navigate).toHaveBeenCalledWith('/comandas', { state: { openOrderId: 'credit-order' } })
+    expect(screen.getByRole('dialog', { name: 'Acceso directo: /comandas' })).toHaveAttribute('data-state', JSON.stringify({ openOrderId: 'credit-order' }))
+    expect(mocks.navigate).not.toHaveBeenCalled()
   })
   it('muestra la foto del plato y aclara cuántas unidades se vendieron', async () => {
     mocks.getProductRanking.mockResolvedValue([{
@@ -241,7 +242,8 @@ describe('Dashboard Inicio', () => {
     expect(screen.queryByText('Producción de hoy')).not.toBeInTheDocument()
     expect(screen.getByRole('region', { name: 'Últimas producciones' }).closest('.db-grid-3')).not.toBeNull()
     fireEvent.click(screen.getByRole('button', { name: 'Ver historial' }))
-    expect(mocks.navigate).toHaveBeenCalledWith('/produccion')
+    expect(screen.getByRole('dialog', { name: 'Acceso directo: /produccion' })).toBeInTheDocument()
+    expect(mocks.navigate).not.toHaveBeenCalled()
   })
 
   it('permite cambiar el período de la gráfica de ventas', async () => {
@@ -256,7 +258,7 @@ describe('Dashboard Inicio', () => {
     await waitFor(() => expect(mocks.getDailySales).toHaveBeenLastCalledWith(30))
   })
 
-  it('muestra alertas operativas y navega a su módulo', async () => {
+  it('muestra alertas operativas y abre su módulo en una ventana', async () => {
     render(<Inicio />)
 
     await waitFor(() => expect(mocks.syncDashboardAlertEvents).toHaveBeenCalled())
@@ -268,7 +270,8 @@ describe('Dashboard Inicio', () => {
     expect(screen.getByText('Inventario requiere atención')).toBeInTheDocument()
     expect(screen.getByText('Créditos vencidos')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Abrir alerta: Inventario requiere atención' }))
-    expect(mocks.navigate).toHaveBeenCalledWith('/inventario')
+    expect(screen.getByRole('dialog', { name: 'Acceso directo: /inventario' })).toBeInTheDocument()
+    expect(mocks.navigate).not.toHaveBeenCalled()
   })
 
   it('mantiene la página de alertas durante la animación de salida', async () => {

@@ -1,5 +1,7 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, Suspense } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
+import { PageSkeleton } from './PageSkeleton'
+import { skeletonForPath } from './pageSkeletonScreens'
 import { Sidebar } from './Sidebar'
 import { BottomNav } from './BottomNav'
 import { GlobalSearch } from './GlobalSearch'
@@ -128,7 +130,9 @@ export function Layout() {
 
         <div className={`main-content-wrapper ${sidebarCollapsed ? 'sidebar-collapsed' : ''}`}>
           <main className="app-main" ref={mainRef}>
-            <Outlet />
+            <Suspense key={location.pathname} fallback={<PageSkeleton screen={skeletonForPath(location.pathname)} />}>
+              <Outlet />
+            </Suspense>
           </main>
         </div>
         <BottomNav />

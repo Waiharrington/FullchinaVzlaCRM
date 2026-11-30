@@ -509,7 +509,7 @@ export function RecetasReal() {
   }
 
   if (loading) {
-    return <PageSkeleton cards={3} rows={5} />
+    return <PageSkeleton screen="recetas" />
   }
 
   const bs = (usd: number) => (bcvRate && bcvRate > 0 ? formatVes(usd * bcvRate) : 'Bs. —')

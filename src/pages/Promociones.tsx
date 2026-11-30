@@ -205,7 +205,7 @@ export function Promociones() {
 
   const visibles = promos.filter(p => p.isActive).length
 
-  if (loading) return <PageSkeleton cards={2} rows={3} hasTable={false} />
+  if (loading) return <PageSkeleton screen="promociones" />
 
   return (
     <div className="page promo-page animate-fade-in management-workspace management-workspace--promotions">

@@ -1,3 +1,4 @@
+import { PageSkeleton } from '../components/PageSkeleton'
 import { useCallback, useEffect, useState, type CSSProperties } from 'react'
 import { ChartLine, Clock, DoorOpen, LogOut, RefreshCw, ShoppingBag, Users, UtensilsCrossed } from 'lucide-react'
 import { buildFunnel, getWebAnalyticsReport, STAGE_LABELS, type CountRow, type WebAnalyticsReport } from '../lib/webAnalyticsReport'
@@ -83,13 +84,13 @@ export function VisitasWeb() {
       </div>
     </header>
 
-    {loading && <p className="visits-loading" role="status"><img src={`${ART}wok-mark.webp`} alt="" />Cargando visitas…</p>}
+    {loading && <PageSkeleton screen="visitas" bodyOnly />}
     {error && <p className="visits-error" role="alert">{error}</p>}
 
     {!loading && report && totals && <>
       <p className="visits-since">{report.trackingSince
         ? `Las visitas se registran desde el ${new Date(report.trackingSince).toLocaleDateString('es-VE', { timeZone: 'America/Caracas' })}.`
-        : 'Todavía no hay visitas registradas. Los pedidos web sí incluyen el historial anterior.'}</p>
+        : 'Todavía no hay visitas registradas.'}</p>
 
       <section className="visits-kpis" aria-label="Resumen">
         {[
