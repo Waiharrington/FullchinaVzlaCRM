@@ -27,6 +27,7 @@ import {
   Settings,
   Utensils,
   ShoppingBag,
+  ChartLine,
   X,
   ArrowRight,
 } from 'lucide-react'
@@ -74,6 +75,7 @@ const MODULE_ICONS: Record<string, typeof Home> = {
   '/produccion': Beef,
   '/menu': UtensilsCrossed,
   '/pagina-pedir': ShoppingBag,
+  '/visitas': ChartLine,
   '/recetas': BookOpen,
   '/menu-semanal': Utensils,
   '/compras': ShoppingCart,

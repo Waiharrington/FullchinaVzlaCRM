@@ -27,6 +27,7 @@ import { useMenuBrowse } from '../hooks/public-menu/useMenuBrowse'
 import { useRecommended } from '../hooks/public-menu/useRecommended'
 import { useInstagramReels } from '../hooks/public-menu/useInstagramReels'
 import { usePublicImages } from '../hooks/public-menu/usePublicImages'
+import { useWebAnalytics } from '../hooks/public-menu/useWebAnalytics'
 import { handleInstagramProfileClick, warmProfileBackgroundImages } from '../lib/publicMenuRuntime'
 import { ProductCard } from '../components/public-menu/ProductCard'
 import { DesktopProductCard } from '../components/public-menu/DesktopProductCard'
@@ -401,6 +402,19 @@ export function PublicMenu() {
   const { allCatalogGroups, cartProductIds, accentRgb, handleRecommendedWheel, isLoyaltyRecommended, moveRecommended, pauseRecommendedAutoplay, recommendedGroup, recommendedSlideCount, recommendedSlides, recommendedVariant, resumeRecommendedAutoplay, getCartIncludedCopy, cartCarouselGroups } = useRecommended({ activeCategory, address, cart, categories, currentTab, extrasProducts, groups, orderType, pageSettings, products, recommendedIndex, requestedRecommendedIndex, scrollCategory, setRecommendedImageSrc, setRecommendedIndex, setRequestedRecommendedIndex, setSidebarHasOverflow, sidebarCardRef, total })
 
   const { openProductFromCard, openProductFromCardKeyboard, stopProductCardInteraction, changeCardQty, getCardQty, handleCardAdd, categorySections, visibleGroups, homeSearchSuggestions, homeSearchTerm, popularGroups, promoGroups } = useMenuBrowse({ activeCategory, cardQtys, categories, currentTab, desktopHeroPaused, favoriteIds, groups, openGroup, popularScrollRef, products, requestQuickAdd, search, setCanScrollPopular, setCardQtys, setDesktopHeroSlide, setScrollCategory, showFavorites })
+
+  useWebAnalytics({
+    currentTab, cartOpen, step, cart, orderType, search, loading,
+    viewedProduct: selectedGroup?.name ?? quickVariantGroup?.name ?? null,
+    errors: [
+      error, locationError, modifierValidationError,
+      fieldError && `Revisar campo: ${fieldError}`,
+      addressFieldError && `Revisar dirección: ${addressFieldError}`,
+      deliveryCoverageUnavailable ? 'Dirección fuera de cobertura de delivery' : '',
+    ],
+    resultCount: visibleGroups.length,
+    storeClosedNotice: showStoreClosedNotice,
+  })
 
   const orderTotal = total + deliveryFee
   // Solo visual: el plato vuela al wok y las tarjetas reaccionan al puntero.
