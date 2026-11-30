@@ -4,12 +4,11 @@ import type { Supplier, Purchase, CustomerPurchaseMetric, LegacyPurchaseOrder } 
 // Totales reales por nombre de cliente para la tabla principal. Las órdenes
 // todavía no tienen customer_id, por eso la agrupación conserva la clave textual.
 export async function getCustomerPurchaseMetrics(): Promise<CustomerPurchaseMetric[]> {
-  const { data, error } = await client()
+  const data = await fetchRows(() => client()
     .from('v_orders_with_items')
     .select('customer_id,customer_name,total_amount,created_at')
     .order('created_at', { ascending: false })
-    .limit(5000)
-  if (error) throw error
+    .order('id', { ascending: false }), true)
 
   const grouped = new Map<string, CustomerPurchaseMetric>()
   for (const row of data ?? []) {

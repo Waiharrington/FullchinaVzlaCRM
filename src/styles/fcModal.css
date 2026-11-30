@@ -6,7 +6,7 @@
 .fc-modal { --fc-paper: #FFF8EE; --fc-ink: #17100E; --fc-red: #D9141E; position: relative; display: flex; flex-direction: column; width: min(560px, 100%); max-height: min(760px, calc(100dvh - 40px)); overflow: hidden; border-radius: 28px; color: var(--fc-ink); background: var(--fc-paper); box-shadow: 0 40px 90px -30px #000, 0 0 0 1px rgba(255, 194, 26, .28); font-family: Archivo, system-ui, sans-serif; animation: fc-rise .45s cubic-bezier(.3, 1.35, .5, 1) both; }
 .fc-modal-head { position: relative; flex: 0 0 auto; display: flex; align-items: center; gap: 14px; padding: 22px 66px 30px 20px; color: #fff; background: repeating-linear-gradient(105deg, rgba(255,255,255,.055) 0 22px, transparent 22px 44px), radial-gradient(120% 140% at 0% 0%, #F0242E, #C8111B 55%, #8E0710); }
 /* Borde festoneado, como un toldo. */
-.fc-modal-head::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 12px; background: radial-gradient(circle at 12px 12px, var(--fc-paper) 11px, transparent 12px) 0 0 / 24px 12px repeat-x; }
+.fc-modal-head::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 12px; background: radial-gradient(circle at 12px 12px, var(--fc-paper) 11px, transparent 12px) 0 0 / 24px 12px round no-repeat; }
 .fc-modal-art { flex: 0 0 auto; width: 84px; height: auto; filter: drop-shadow(0 8px 10px rgba(0,0,0,.35)); animation: fc-bob 3.6s ease-in-out infinite; }
 .fc-modal-title { min-width: 0; }
 .fc-modal-eyebrow { display: inline-block; margin-bottom: 6px; padding: 3px 10px; border-radius: 99px; color: #17100E; background: #FFC21A; font: 800 11px/1.5 Archivo, system-ui, sans-serif; text-transform: uppercase; letter-spacing: .05em; }

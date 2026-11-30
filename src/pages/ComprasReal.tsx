@@ -132,7 +132,7 @@ export function ComprasReal() {
     try {
       if (!silent) setLoading(true)
       setError('')
-      const purch = await getPurchases()
+      const purch = await getPurchases(true)
       setPurchases(purch)
     } catch (e) { setError(e instanceof Error ? e.message : 'Error cargando datos') }
     finally { if (!silent) setLoading(false) }
@@ -208,7 +208,8 @@ export function ComprasReal() {
     const now = new Date()
     const inMonth = (d: string, offset = 0) => {
       const dt = new Date(`${d}T12:00:00`)
-      return dt.getFullYear() === now.getFullYear() && dt.getMonth() === now.getMonth() - offset
+      const month = new Date(now.getFullYear(), now.getMonth() - offset, 1) // cruza el año en enero
+      return dt.getFullYear() === month.getFullYear() && dt.getMonth() === month.getMonth()
     }
     const activePurchases = purchases.filter((p) => !p.isVoided)
     const thisMonth = activePurchases.filter((p) => inMonth(p.purchaseDate))

@@ -7,7 +7,7 @@
 .db-quick-access-dialog.closing { animation: dbQuickAccessOut 170ms ease-in both; }
 
 .db-quick-access-header { position: relative; z-index: 2; flex: 0 0 auto; display: flex; align-items: center; gap: 12px; padding: 12px 14px 18px 16px; color: #fff; background: repeating-linear-gradient(105deg, rgba(255,255,255,.055) 0 22px, transparent 22px 44px), radial-gradient(120% 140% at 0% 0%, #F0242E, #C8111B 55%, #8E0710); }
-.db-quick-access-header::after { content: ''; position: absolute; left: 0; right: 0; bottom: -9px; height: 10px; background: radial-gradient(circle at 12px 0, #8E0710 9px, transparent 10px) 0 0 / 24px 10px repeat-x; pointer-events: none; }
+.db-quick-access-header::after { content: ''; position: absolute; left: 0; right: 0; bottom: -9px; height: 10px; background: radial-gradient(circle at 12px 0, #8E0710 9px, transparent 10px) 0 0 / 24px 10px round no-repeat; pointer-events: none; }
 .db-quick-access-header > div { flex: 1; min-width: 0; }
 .db-quick-access-art { flex: 0 0 auto; width: 52px; height: 52px; object-fit: contain; filter: drop-shadow(0 6px 8px rgba(0,0,0,.35)); }
 .db-quick-access-header span { display: block; color: #FFD66B; font: 800 11px/1.2 Archivo, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }

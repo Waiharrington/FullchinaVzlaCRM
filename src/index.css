@@ -594,3 +594,11 @@ input:-webkit-autofill:active {
 .public-drawer-backdrop .public-cart-drawer.public-step-cart .public-recommendation-row > article > img {
   background-color: var(--fc-skeleton-base) !important;
 }
+
+/* Toldos: el ancho se reparte en un número IMPAR de rayas iguales, así cada
+   toldo empieza y termina con una raya roja completa, sin cortes.
+   --awning-tile es el ancho de un par roja + blanca. */
+:root { --awning-tile: calc(200% / 11); }
+@media (min-width: 600px) { :root { --awning-tile: calc(200% / 17); } }
+@media (min-width: 900px) { :root { --awning-tile: calc(200% / 23); } }
+@media (min-width: 1280px) { :root { --awning-tile: calc(200% / 31); } }

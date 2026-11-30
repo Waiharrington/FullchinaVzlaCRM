@@ -1,5 +1,5 @@
 import { subscribeToDataChanges } from '../supabase'
-import { client } from './client'
+import { client, fetchRows } from './client'
 import type { Customer, CustomerOrderSummary } from './types'
 
 export async function updateOrderCustomer(orderId: string, customer: Customer): Promise<void> {
@@ -36,11 +36,11 @@ export async function getCustomers(forceRefresh = false): Promise<Customer[]> {
   if (customersCache && !forceRefresh) {
     return customersCache
   }
-  const { data, error } = await client().from('customers')
+  const data = await fetchRows(() => client().from('customers')
     .select('id,full_name,identification,phone,address,email,total_visits,rewards_unlocked,last_visit,favorite_product,birth_date,created_at,is_active')
     .order('full_name')
-  if (error) throw error
-  const mapped = (data ?? []).map((row) => ({
+    .order('id'), true)
+  const mapped = data.map((row) => ({
     id: row.id as string,
     name: row.full_name as string,
     identification: (row.identification as string) ?? '',

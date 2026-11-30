@@ -114,7 +114,7 @@ export function Mas() {
   const fetchAll = useCallback(async (silent = false) => {
     try {
       const [creditsData, stats, ordersData, closesData] = await Promise.all([
-        getCredits(),
+        getCredits(true),
         getTodayStats(),
         getOrdersWithItems(),
         getDailyCloses(),

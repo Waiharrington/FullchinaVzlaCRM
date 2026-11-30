@@ -54,13 +54,13 @@ export function Auditoria() {
     }
   }, [])
 
-  const loadMore = async () => {
+  const loadMore = async (size = PAGE_SIZE) => {
     if (loadingMore || !hasMore) return
     setLoadingMore(true)
     try {
-      const nextPage = await getSystemActivityLogs(logs.length, PAGE_SIZE)
+      const nextPage = await getSystemActivityLogs(logs.length, size)
       setLogs(previous => [...previous, ...nextPage.filter(item => !previous.some(old => old.id === item.id))])
-      setHasMore(nextPage.length === PAGE_SIZE)
+      setHasMore(nextPage.length === size)
       return true
     } catch (e) {
       setError(e instanceof Error ? e.message : 'No se pudo cargar el historial anterior')
@@ -71,6 +71,14 @@ export function Auditoria() {
 
   useEffect(() => { void load() }, [load])
   useLiveDataRefresh('auditoria', () => load(true))
+
+  /* Al buscar o filtrar se traen los cambios antiguos hasta revisar todo el historial. */
+  const searchingOlder = Boolean(search.trim() || moduleFilter || actionFilter) && hasMore && !error
+  useEffect(() => {
+    if (searchingOlder && !loading && !loadingMore) void loadMore(500)
+    // loadMore cambia en cada render; bastan estas señales para encadenar las cargas.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchingOlder, loading, loadingMore, logs.length])
 
   const modules = useMemo(() => [...new Set(logs.map(log => log.module))].sort((a, b) => a.localeCompare(b, 'es')), [logs])
   const filteredLogs = useMemo(() => {
@@ -151,7 +159,7 @@ export function Auditoria() {
           <div className="activity-history-actions" role="group" aria-label="Filtrar por tipo de cambio">
             {ACTION_FILTERS.map(option => <button type="button" key={option.label} aria-pressed={actionFilter === option.value} onClick={() => { setActionFilter(option.value); setPage(0) }}>{option.label}</button>)}
           </div>
-          <span className="activity-history-count">Mostrando {filteredLogs.length} de {logs.length} cambios</span>
+          <span className="activity-history-count">{searchingOlder ? 'Revisando cambios antiguos…' : `Mostrando ${filteredLogs.length} de ${logs.length} cambios`}</span>
         </div>
 
         <div className="activity-history-list" ref={listRef}>

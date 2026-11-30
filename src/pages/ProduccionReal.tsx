@@ -14,7 +14,7 @@ import { PageSkeleton } from '../components/PageSkeleton'
 import { StyledSelect } from '../components/StyledSelect'
 import Toast from '../components/Toast'
 import { EmptyState } from '../components/EmptyState'
-import { formatUsd } from '../lib/money'
+import { dateKeyInTimeZone, formatUsd } from '../lib/money'
 import { normalizeForSearch } from '../lib/textFormat'
 import {
   Flame, Plus, CheckCircle2, AlertTriangle, Loader2, Package, DollarSign, X,
@@ -372,16 +372,14 @@ export function ProduccionReal() {
     let list = [...batches]
 
     // Period filter
-    const now = new Date()
+    // Fechas en hora de Venezuela; "7 días" y "30 días" incluyen el día de hoy.
+    const dayKey = (daysAgo: number) => dateKeyInTimeZone(new Date(Date.now() - daysAgo * 86400000))
     if (periodFilter === 'today') {
-      const todayKey = now.toISOString().slice(0, 10)
-      list = list.filter(b => b.productionDate.slice(0, 10) === todayKey)
+      list = list.filter(b => b.productionDate.slice(0, 10) === dayKey(0))
     } else if (periodFilter === '7d') {
-      const past = new Date(now.getTime() - 7 * 86400000).toISOString().slice(0, 10)
-      list = list.filter(b => b.productionDate >= past)
+      list = list.filter(b => b.productionDate.slice(0, 10) >= dayKey(6))
     } else if (periodFilter === '30d') {
-      const past = new Date(now.getTime() - 30 * 86400000).toISOString().slice(0, 10)
-      list = list.filter(b => b.productionDate >= past)
+      list = list.filter(b => b.productionDate.slice(0, 10) >= dayKey(29))
     }
 
     // Search query

@@ -6,7 +6,7 @@
 /* Cabecera con toldo. */
 .mnu-modal.fc-skin.fc-skin .mnu-modal-header { position: relative; justify-content: flex-start; margin: 0; padding: 16px 20px 24px; border: 0; border-radius: 0; background: repeating-linear-gradient(105deg, rgba(255,255,255,.055) 0 22px, transparent 22px 44px), radial-gradient(120% 140% at 0% 0%, #F0242E, #C8111B 55%, #8E0710); }
 .mnu-modal.fc-skin .mnu-modal-header::before { content: ''; flex: 0 0 auto; width: 60px; height: 52px; margin-right: 12px; background: center / contain no-repeat url('/optimized/pedir-v2/wok-mark.webp'); filter: drop-shadow(0 6px 6px rgba(0,0,0,.35)); animation: mm-bob 3.6s ease-in-out infinite; }
-.mnu-modal.fc-skin .mnu-modal-header::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 12px; background: radial-gradient(circle at 12px 12px, var(--paper) 11px, transparent 12px) 0 0 / 24px 12px repeat-x; }
+.mnu-modal.fc-skin .mnu-modal-header::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 12px; background: radial-gradient(circle at 12px 12px, var(--paper) 11px, transparent 12px) 0 0 / 24px 12px round no-repeat; }
 .mnu-modal.fc-skin .mnu-modal-header h3 { color: #fff; font: 400 clamp(20px, 5vw, 27px)/1.15 'Alfa Slab One', Rockwell, serif; letter-spacing: 0; text-shadow: 0 3px 0 rgba(60,0,4,.45); }
 .mnu-modal.fc-skin .mnu-modal-header h3 svg { display: none; }
 

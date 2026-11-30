@@ -4,7 +4,7 @@
 
 /* ---------- Cabecera de toldo ---------- */
 .fc-skin.fc-skin :is(.cmdx-head, .payment-modal-header, .cmd-history-header, .cmd-modal-header, .cmd-pin-header) { position: relative; border: 0; color: #fff; background: repeating-linear-gradient(105deg, rgba(255,255,255,.055) 0 22px, transparent 22px 44px), radial-gradient(120% 140% at 0% 0%, #F0242E, #C8111B 55%, #8E0710); }
-.fc-skin.fc-skin :is(.cmdx-head, .payment-modal-header, .cmd-history-header, .cmd-modal-header, .cmd-pin-header)::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 10px; background: radial-gradient(circle at 10px 10px, #FFF8EE 9px, transparent 10px) 0 0 / 20px 10px repeat-x; }
+.fc-skin.fc-skin :is(.cmdx-head, .payment-modal-header, .cmd-history-header, .cmd-modal-header, .cmd-pin-header)::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 10px; background: radial-gradient(circle at 10px 10px, #FFF8EE 9px, transparent 10px) 0 0 / 20px 10px round no-repeat; }
 .fc-skin.fc-skin :is(.cmdx-head, .payment-modal-header, .cmd-history-header, .cmd-modal-header, .cmd-pin-header) :is(h2, h3) { color: #fff; font: 400 clamp(19px, 5vw, 25px)/1.2 var(--fc-display); letter-spacing: 0; }
 .fc-skin.fc-skin :is(.payment-order-tag) { color: #FFC21A; font: inherit; }
 .fc-skin.fc-skin :is(.cmd-history-subtitle, .cmd-modal-header small, .cmdx-kicker) { color: #FFE5DA; }
@@ -163,7 +163,7 @@
 
 /* ---------- Agregar productos al pedido ---------- */
 .fc-skin.fc-skin.aito-modal .aito-header { position: relative; align-items: center; padding: 18px 18px 26px; border: 0; background: repeating-linear-gradient(105deg, rgba(255,255,255,.055) 0 22px, transparent 22px 44px), radial-gradient(120% 140% at 0% 0%, #F0242E, #C8111B 55%, #8E0710); }
-.fc-skin.fc-skin.aito-modal .aito-header::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 10px; background: radial-gradient(circle at 10px 10px, #FFF8EE 9px, transparent 10px) 0 0 / 20px 10px repeat-x; }
+.fc-skin.fc-skin.aito-modal .aito-header::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 10px; background: radial-gradient(circle at 10px 10px, #FFF8EE 9px, transparent 10px) 0 0 / 20px 10px round no-repeat; }
 .fc-skin.fc-skin.aito-modal .aito-eyebrow { display: inline-block; padding: 3px 10px; border-radius: 99px; color: #17100E; background: #FFC21A; }
 .fc-skin.fc-skin.aito-modal .aito-header h2 { margin-top: 6px; color: #fff; font: 400 22px/1.2 'Alfa Slab One', Rockwell, serif; }
 .fc-skin.fc-skin.aito-modal .aito-close { width: 42px; height: 42px; border: 0; border-radius: 50%; color: #17100E; background: #fff; box-shadow: 0 5px 0 rgba(0,0,0,.22); }

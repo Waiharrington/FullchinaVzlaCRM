@@ -204,7 +204,7 @@ export function Proveedores() {
     if (!silent) setLoading(true)
     setError('')
     try {
-      const [supplierRows, purchaseRows] = await Promise.all([getSuppliers(), getPurchases()])
+      const [supplierRows, purchaseRows] = await Promise.all([getSuppliers(), getPurchases(true)])
       setSuppliers(supplierRows)
       setPurchases(purchaseRows)
     } catch (caught) {

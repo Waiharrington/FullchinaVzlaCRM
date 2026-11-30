@@ -407,12 +407,12 @@ export function Inventario() {
         if (!isSameDay) return false
       } else if (itemViewDateFilter === 'week') {
         const weekAgo = new Date()
-        weekAgo.setDate(weekAgo.getDate() - 7)
+        weekAgo.setDate(weekAgo.getDate() - 6) // 7 días contando hoy
         weekAgo.setHours(0, 0, 0, 0)
         if (movDate < weekAgo) return false
       } else if (itemViewDateFilter === 'month') {
         const monthAgo = new Date()
-        monthAgo.setDate(monthAgo.getDate() - 30)
+        monthAgo.setDate(monthAgo.getDate() - 29) // 30 días contando hoy
         monthAgo.setHours(0, 0, 0, 0)
         if (movDate < monthAgo) return false
       } else if (itemViewDateFilter === 'custom') {

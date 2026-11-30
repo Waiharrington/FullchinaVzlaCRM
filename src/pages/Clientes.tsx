@@ -279,7 +279,9 @@ export function Clientes() {
 
     return rows.filter((r) => {
       const matchSearch = normalizeForSearch(r.name).includes(normalizeForSearch(searchTerm)) || r.phone.includes(searchTerm) || normalizeForSearch(r.identification).includes(normalizeForSearch(searchTerm))
-      const matchStatus = statusFilter === 'all' || r.status.toLowerCase() === statusFilter.toLowerCase()
+      // "Activo" incluye también a los frecuentes y a los que tienen crédito.
+      const matchStatus = statusFilter === 'all'
+        || (statusFilter.toLowerCase() === 'activo' ? r.status !== 'Inactivo' : r.status.toLowerCase() === statusFilter.toLowerCase())
       const matchIdentity = identityFilter === 'all' || r.identificationStatus === identityFilter
       return matchSearch && matchStatus && matchIdentity
     })

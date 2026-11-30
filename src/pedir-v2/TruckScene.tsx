@@ -115,7 +115,7 @@ export function TruckScene({ drivable = false }: { drivable?: boolean }) {
             </g>
             <rect x="36" y="186" width="236" height="11" rx="4" fill="#fff" />
             <g className="pd-truck-awning">
-              {Array.from({ length: 8 }, (_, i) => <path key={i} d={`M${34 + i * 30} 78h30v24a15 15 0 0 1-30 0z`} fill={i % 2 ? '#fff' : '#A50D16'} />)}
+              {Array.from({ length: 9 }, (_, i) => <path key={i} d={`M${32 + i * (244 / 9)} 78h${244 / 9}v24a${122 / 9} 15 0 0 1-${244 / 9} 0z`} fill={i % 2 ? '#fff' : '#A50D16'} />)}
               <rect x="32" y="72" width="244" height="10" rx="5" fill="#17100E" />
             </g>
             <image href="/optimized/root/logo.webp" x="284" y="112" width="96" height="62" preserveAspectRatio="xMidYMid meet" />

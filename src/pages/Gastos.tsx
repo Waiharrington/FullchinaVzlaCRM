@@ -63,7 +63,7 @@ export function Gastos() {
   const [closingExpense, setClosingExpense] = useState(false)
   const descriptionInputRef = useRef<HTMLInputElement>(null)
   const refreshExpenses = useCallback(async () => {
-    const [accountsData, expensesData] = await Promise.all([getFinancialAccounts(), getExpenses()])
+    const [accountsData, expensesData] = await Promise.all([getFinancialAccounts(), getExpenses(undefined, undefined, true)])
     setAccounts(accountsData)
     setExpenses(expensesData.map((item) => {
       let meta: Record<string, string> = {}
@@ -139,7 +139,7 @@ export function Gastos() {
   useEffect(() => {
     getExchangeRates().then((r) => { if (r.bcv > 0) setRate(r.bcv) }).catch(() => {})
     getFinancialAccounts().then(setAccounts).catch(() => setAccounts([]))
-    getExpenses().then((data) => setExpenses(data.map((item) => {
+    getExpenses(undefined, undefined, true).then((data) => setExpenses(data.map((item) => {
       let meta: Record<string, string> = {}
       try { meta = item.notes ? JSON.parse(item.notes) as Record<string, string> : {} } catch { meta = {} }
       const type: ExpenseType = item.category === 'fixed' || item.category === 'variable' ? item.category : 'other'
@@ -153,7 +153,8 @@ export function Gastos() {
   const summary = useMemo(() => {
     const now = new Date()
     const thisMonth = expenses.filter((e) => { const d = new Date(`${e.date}T12:00:00`); return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() })
-    const prevMonth = expenses.filter((e) => { const d = new Date(`${e.date}T12:00:00`); return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() - 1 })
+    const lastMonth = new Date(now.getFullYear(), now.getMonth() - 1, 1) // en enero es diciembre del año pasado
+    const prevMonth = expenses.filter((e) => { const d = new Date(`${e.date}T12:00:00`); return d.getFullYear() === lastMonth.getFullYear() && d.getMonth() === lastMonth.getMonth() })
     const total = thisMonth.reduce((s, e) => s + e.amountUsd, 0)
     const prev = prevMonth.reduce((s, e) => s + e.amountUsd, 0)
     const fixed = thisMonth.filter((e) => e.type === 'fixed').reduce((s, e) => s + e.amountUsd, 0)

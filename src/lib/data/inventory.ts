@@ -1,4 +1,4 @@
-import { client } from './client'
+import { client, fetchRows } from './client'
 import type { Ingredient, WarehouseIngredient, InventorySnapshotItem, InventorySnapshotUpdate, StockMovement } from './types'
 
 export async function getIngredients(): Promise<Ingredient[]> {
@@ -90,18 +90,18 @@ export async function applyInventorySnapshot(items: InventorySnapshotUpdate[], s
 }
 
 export async function getStockMovements(ingredientId?: string): Promise<StockMovement[]> {
-  let query = client()
-    .from('stock_movements')
-    .select('*, ingredients(name), units(symbol)')
-    .order('created_at', { ascending: false })
-    .limit(ingredientId ? 250 : 100)
+  // Se leen todas las páginas: los filtros por fecha necesitan el historial completo.
+  const rows = await fetchRows(() => {
+    let query = client()
+      .from('stock_movements')
+      .select('*, ingredients(name), units(symbol)')
+      .order('created_at', { ascending: false })
+      .order('id', { ascending: false })
+    if (ingredientId) query = query.eq('ingredient_id', ingredientId)
+    return query
+  }, true)
 
-  if (ingredientId) query = query.eq('ingredient_id', ingredientId)
-  const { data, error } = await query
-
-  if (error) throw error
-
-  return (data ?? []).map((m) => ({
+  return rows.map((m) => ({
     id: m.id as string,
     ingredientId: m.ingredient_id as string,
     ingredientName: (m.ingredients as Record<string, unknown>)?.name as string ?? '-',

@@ -45,7 +45,7 @@ export function QuickOrderModal({ bcvRate, client, isDemoMode, onClose, onCreate
     try {
       await checkout({ items: cart, method: payment, bcvRate, userId, orderType, customerName: client.name })
       requestClose()
-      const [orders, freshCredits] = await Promise.all([getCustomerOrders(client.id, client.name), getCredits()])
+      const [orders, freshCredits] = await Promise.all([getCustomerOrders(client.id, client.name), getCredits(true)])
       onCreated(orders, freshCredits)
       void alertDialog({ message: 'Pedido creado correctamente' })
     } catch (e) {

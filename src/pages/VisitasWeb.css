@@ -5,7 +5,7 @@
 
 /* ---------- Toldo ---------- */
 .visits-head { position: relative; display: flex; flex-wrap: nowrap; align-items: center; gap: 14px; padding: 30px 18px 16px; overflow: hidden; border-radius: 24px; background: repeating-linear-gradient(105deg, rgba(255,255,255,.055) 0 22px, transparent 22px 44px), radial-gradient(120% 160% at 0% 0%, #F0242E, #C8111B 55%, #9E0B13); }
-.visits-head::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 20px; filter: drop-shadow(0 5px 4px rgba(0,0,0,.3)); background: radial-gradient(circle at 18px 0, #D9141E 17px, transparent 18px) 0 9px / 72px 18px repeat-x, radial-gradient(circle at 18px 0, #FFF8EE 17px, transparent 18px) 36px 9px / 72px 18px repeat-x, repeating-linear-gradient(90deg, #D9141E 0 36px, #FFF8EE 36px 72px) 0 0 / 100% 10px no-repeat; }
+.visits-head::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 20px; filter: drop-shadow(0 5px 4px rgba(0,0,0,.3)); background: radial-gradient(ellipse 25% 11px at 25% 0, #D9141E 94%, transparent 100%) 0 9px / var(--awning-tile) 18px repeat-x, radial-gradient(ellipse 25% 11px at 75% 0, #FFF8EE 94%, transparent 100%) 0 9px / var(--awning-tile) 18px repeat-x, linear-gradient(90deg, #D9141E 50%, #FFF8EE 50%) 0 0 / var(--awning-tile) 10px repeat-x; }
 .visits-head > div:first-child { flex: 0 1 auto; min-width: 0; }
 .visits-page .visits-head .page-title { display: flex; align-items: center; gap: 10px; margin: 0; color: #fff; font: 400 clamp(24px, 3vw, 36px)/1.15 var(--display); letter-spacing: 0; text-shadow: 0 4px 0 rgba(60,0,4,.45); }
 .visits-head .page-title svg { flex: 0 0 auto; width: 28px; height: 28px; color: var(--yellow); }

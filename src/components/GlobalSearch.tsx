@@ -234,7 +234,7 @@ export function GlobalSearch({ inline = false }: { inline?: boolean }) {
           canAccessPath('/menu', ['owner', 'manager']) ? getProducts().catch(() => [] as Product[]) : Promise.resolve([] as Product[]),
           canAccessPath('/clientes', ['owner', 'manager']) ? getCustomers().catch(() => [] as Customer[]) : Promise.resolve([] as Customer[]),
           canAccessPath('/comandas', ['owner', 'manager', 'cashier']) || canAccessPath('/caja', ['owner', 'manager', 'cashier'])
-            ? getOrdersWithItems().catch(() => [] as FullOrder[])
+            ? getOrdersWithItems(undefined, undefined, true).catch(() => [] as FullOrder[])
             : Promise.resolve([] as FullOrder[]),
           canAccessPath('/proveedores', ['owner', 'manager']) ? getSuppliers().catch(() => [] as Supplier[]) : Promise.resolve([] as Supplier[]),
         ])

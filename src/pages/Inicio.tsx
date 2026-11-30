@@ -353,7 +353,7 @@ export function Inicio() {
       })
       const secondaryDataPromise = Promise.allSettled([
         loadSection(getDailySales(days), 'sales'),
-        loadSection(getCredits(), 'credits'),
+        loadSection(getCredits(true), 'credits'),
         loadSection(getPaymentMethodSales(), 'payments'),
         loadSection(getIngredients(), 'inventory'),
         getPersonalAccountOptions(),

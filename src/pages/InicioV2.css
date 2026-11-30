@@ -229,7 +229,7 @@
 @media (prefers-reduced-motion: reduce) { .admin-app .db-page *, .admin-app .db-page *::before, .admin-app .db-page *::after { animation: none !important; transition: none !important; } }
 
 /* ---------- La ventanilla: toldo, bombillos y el camión ---------- */
-.dv-roof { position: absolute; z-index: 2; top: 0; left: 0; right: 0; height: 30px; background: radial-gradient(circle at 24px 0, #D9141E 23px, transparent 24px) 0 14px / 96px 24px repeat-x, radial-gradient(circle at 24px 0, #FFF8EE 23px, transparent 24px) 48px 14px / 96px 24px repeat-x, repeating-linear-gradient(90deg, #D9141E 0 48px, #FFF8EE 48px 96px) 0 0 / 100% 15px no-repeat; filter: drop-shadow(0 6px 5px rgba(0,0,0,.35)); }
+.dv-roof { position: absolute; z-index: 2; top: 0; left: 0; right: 0; height: 30px; background: radial-gradient(ellipse 25% 16px at 25% 0, #D9141E 94%, transparent 100%) 0 14px / var(--awning-tile) 24px repeat-x, radial-gradient(ellipse 25% 16px at 75% 0, #FFF8EE 94%, transparent 100%) 0 14px / var(--awning-tile) 24px repeat-x, linear-gradient(90deg, #D9141E 50%, #FFF8EE 50%) 0 0 / var(--awning-tile) 15px repeat-x; filter: drop-shadow(0 6px 5px rgba(0,0,0,.35)); }
 .dv-bulbs { position: absolute; z-index: 1; top: 34px; left: 0; right: 0; display: flex; justify-content: space-around; height: 14px; border-top: 1px solid rgba(23,6,4,.55); }
 .dv-bulbs i { width: 8px; height: 10px; border-radius: 50% 50% 55% 55%; background: #FFE39A; box-shadow: 0 0 10px 3px rgba(255,194,26,.75); animation: dv-bulb 2.4s ease-in-out infinite alternate; }
 .dv-bulbs i:nth-child(odd) { margin-top: 3px; animation-delay: -1.2s; }
