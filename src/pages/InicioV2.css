@@ -33,7 +33,7 @@
 .db-rate-date { color: #fff; opacity: .75; }
 
 /* Semana: los palillos "agarran" el día elegido. */
-.admin-app .db-date-filter.db-date-filter { grid-area: date; position: relative; z-index: 2; display: flex; gap: 4px; width: 100%; max-width: 640px; margin: 0; padding: 6px; border: 0; border-radius: 18px; background: rgba(23,6,4,.78); backdrop-filter: blur(8px); }
+.admin-app .db-date-filter.db-date-filter { grid-area: date; position: relative; z-index: 3; display: flex; gap: 4px; width: 100%; max-width: 640px; margin: 0; padding: 6px; border: 0; border-radius: 18px; background: rgba(23,6,4,.78); backdrop-filter: blur(8px); }
 .admin-app .db-date-filter.db-date-filter > button { position: relative; flex: 1 1 0; min-width: 0; min-height: 42px; padding: 0 2px; border: 0; border-radius: 13px; color: #FFE5DA; background: transparent; font-size: 13px; font-weight: 750; cursor: pointer; transition: transform .35s var(--spring), background .2s; }
 .admin-app .db-date-filter.db-date-filter > button:not(:disabled):not(.is-active):hover { background: rgba(255,255,255,.1); }
 .admin-app .db-date-filter.db-date-filter > button.is-active { color: var(--ink); background: var(--yellow); font-weight: 900; transform: translateY(-2px); }

@@ -124,11 +124,12 @@
 /* Carga */
 .admin-app .report-results-skeleton { margin-top: 14px; }
 .admin-app .report-skeleton-summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 12px; }
-.admin-app :is(.report-skeleton-summary i, .report-skeleton-field i, .report-skeleton-field b) { display: block; border-radius: 99px; background: linear-gradient(100deg, #F0E0CF 20%, #FFFDF9 48%, #F0E0CF 76%); background-size: 220% 100%; animation: rpx-shimmer 1.35s ease-in-out infinite; }
+.admin-app :is(.report-skeleton-summary i, .report-skeleton-field i, .report-skeleton-field b) { display: block; border-radius: 99px; background: rgba(255,255,255,.075); animation: rpx-pulse 1.8s ease-in-out infinite; }
+@keyframes rpx-pulse { 50% { opacity: .55; } }
 .admin-app .report-skeleton-summary i:first-child { width: 118px; height: 26px; }
 .admin-app .report-skeleton-summary i:last-child { width: 128px; height: 26px; }
-.admin-app .report-skeleton-table { overflow: hidden; border: 2px dashed var(--dash); border-radius: 18px; background: #fff; }
-.admin-app .report-skeleton-row { display: grid; grid-template-columns: 1.2fr 1fr 1fr .8fr; align-items: center; gap: 18px; min-height: 62px; padding: 12px 16px; border-bottom: 1px dashed var(--dash); }
+.admin-app .report-skeleton-table { overflow: hidden; }
+.admin-app .report-skeleton-row { display: grid; grid-template-columns: 1.2fr 1fr 1fr .8fr; align-items: center; gap: 18px; min-height: 62px; padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,.07); }
 .admin-app .report-skeleton-row:last-child { border-bottom: 0; }
 .admin-app .report-skeleton-field { display: flex; flex-direction: column; gap: 8px; }
 .admin-app .report-skeleton-field i { width: 42%; height: 9px; }
