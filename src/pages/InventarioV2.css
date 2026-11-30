@@ -297,3 +297,7 @@ html body .inv-modal-overlay.inv-modal-overlay .inv-modal-filter-pills > .inv-mo
 .admin-app .inv-page.inv-clean.inv-page :is(.inv-movement-detail, .inv-movement-time, .inv-alert-detail) { color: #B9A69C; }
 .admin-app .inv-page.inv-clean.inv-page .inv-movement-amount.positive { color: #5DE08F; }
 .admin-app .inv-page.inv-clean.inv-page .inv-movement-amount.negative { color: #FF8A8D; }
+
+/* Alertas de existencias: etiquetas legibles sobre la ventana clara. */
+html body .inv-alert-modal-actions .inv-alert-badge.inv-alert-badge.critical { color: #fff; background: #C10F19; }
+html body .inv-alert-modal-actions .inv-alert-badge.inv-alert-badge.low { color: #17100E; background: #FFC21A; }
