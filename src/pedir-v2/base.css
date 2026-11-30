@@ -183,15 +183,6 @@ html[data-pwa-entry='cliente'] #toast-root { z-index: 10060; top: max(16px, env(
 @media (max-width: 767px) { html[data-pwa-entry='cliente'] #toast-root { right: 16px; left: 16px; width: auto; } }
 
 /* Instalar la app */
-html[data-pwa-entry='cliente'] aside.pwa-install-prompt { border: 0; color: var(--fg); background: var(--card); box-shadow: 0 24px 60px -18px rgba(40, 8, 0, .55); backdrop-filter: none; -webkit-backdrop-filter: none; font-family: var(--pd-text); }
-html[data-pwa-entry='cliente'] aside.pwa-install-prompt::before { background: var(--pd-red); }
-html[data-pwa-entry='cliente'] aside .pwa-install-prompt__eyebrow { color: var(--accent); font-size: 12px; letter-spacing: 0; }
-html[data-pwa-entry='cliente'] aside .pwa-install-prompt__content > span, html[data-pwa-entry='cliente'] aside .pwa-install-prompt__demo-copy p { color: var(--soft); font-size: 13px; }
-html[data-pwa-entry='cliente'] aside .pwa-install-prompt__icon, html[data-pwa-entry='cliente'] aside .pwa-install-prompt__install { background: var(--pd-red); box-shadow: none; border: 0; }
-html[data-pwa-entry='cliente'] aside .pwa-install-prompt__flow { border-color: var(--line); }
-html[data-pwa-entry='cliente'] aside .pwa-install-prompt__choice-label { color: var(--accent); }
-html[data-pwa-entry='cliente'] aside :is(.pwa-install-prompt__device-options > button, .pwa-install-prompt__step-navigation > button, .pwa-install-prompt__demo-heading > button, .pwa-install-prompt__android-choice-actions > button) { border-color: var(--line); color: var(--fg); background: var(--bg); }
-html[data-pwa-entry='cliente'] aside .pwa-install-prompt__device-options :is(strong, small), html[data-pwa-entry='cliente'] aside .pwa-install-prompt__demo-heading :is(strong, span), html[data-pwa-entry='cliente'] aside .pwa-install-prompt__demo-copy > :is(strong, span) { color: inherit; }
 
 .public-credits-footer { padding: 24.5px 15px 21.5px; color: var(--soft); font-size: 13px; text-align: center; }
 .public-credits-footer a { color: var(--accent); font-weight: 700; }

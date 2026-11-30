@@ -117,7 +117,6 @@ html[data-pwa-entry='cliente'] .toast-item .toast-icon { color: var(--pd-red); }
 .public-store-closed-hours { background: #241815; }
 .public-store-closed-content { background: #120C0A; }
 .pps-row { background: var(--card) !important; border-color: var(--line) !important; }
-html[data-pwa-entry='cliente'] aside.pwa-install-prompt { --bg: #FFF8EE; --card: #fff; --chip: #FFEBD6; --line: #F0E3D4; --fg: #17100E; --soft: #6B5B55; --accent: #A80C16; background: #fff; color: #17100E; }
 .public-menu-page, .public-cart-drawer, .public-modal-backdrop, .public-variant-backdrop, .customer-celebration-backdrop { --fc-skeleton-base: rgba(255, 255, 255, .06); --fc-skeleton-glow: rgba(255, 255, 255, .14); }
 .public-status:not(.is-closed) i { background: #4BE08A; }
 
