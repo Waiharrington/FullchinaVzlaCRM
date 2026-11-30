@@ -1,4 +1,6 @@
 :root {
+  /* El diseño es fijo: el modo oscuro del teléfono o del navegador no lo altera. */
+  color-scheme: only light;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-display: 'Graduate', 'Inter', -apple-system, sans-serif;
 
@@ -519,8 +521,8 @@ input:-webkit-autofill:active {
 .page-subtitle, .hero-subtitle, .clientes-subtitle, .comandas-pulse-title-row p, .login-subtitle, .cmd-history-subtitle {
   font-family: var(--font-sans) !important;
   font-size: 13.5px !important;
-  color: #9ca3af !important;
-  font-weight: 400 !important;
+  color: #FFE5DA !important;
+  font-weight: 700 !important;
   line-height: 1.4 !important;
   letter-spacing: 0.01em !important;
 }

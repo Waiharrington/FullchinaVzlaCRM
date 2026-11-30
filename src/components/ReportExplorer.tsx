@@ -39,7 +39,7 @@ function ReportTimeWheel({ label, value, onChange }: { label: string; value: str
   const columnRefs = useRef<Array<HTMLDivElement | null>>([])
   const scrollTimer = useRef<number | null>(null)
   const formatLabel = (time: string) => {
-    if (!time) return 'Seleccionar hora'
+    if (!time) return 'Elegir hora'
     const timeDraft = parseTimeDraft(time)
     return `${timeDraft.hour}:${timeDraft.minute} ${timeDraft.period === 'AM' ? 'a. m.' : 'p. m.'}`
   }
@@ -91,7 +91,7 @@ function ReportTimeWheel({ label, value, onChange }: { label: string; value: str
 
   return <div className={`report-time-wheel${label === 'Hora final' ? ' is-end' : ''}`} ref={rootRef}>
     <button type="button" className="report-time-wheel-trigger" aria-label={`${label}: ${value ? formatLabel(value) : 'sin seleccionar'}`} aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(current => !current)}>
-      <span className="report-time-wheel-trigger-value">{value ? formatLabel(value) : 'Seleccionar hora'}</span><Clock3 size={16} aria-hidden="true" /><ChevronDown size={15} aria-hidden="true" />
+      <span className="report-time-wheel-trigger-value">{value ? formatLabel(value) : 'Elegir hora'}</span><Clock3 size={16} aria-hidden="true" /><ChevronDown size={15} aria-hidden="true" />
     </button>
     {open && <div className="report-time-wheel-popover" role="dialog" aria-label={label}>
       <div className="report-time-wheel-heading"><span>{label}</span><small>Hora · minutos · período</small></div>
@@ -334,7 +334,7 @@ export function ReportExplorer() {
             <div className="report-detail-copy">
               <span className="report-eyebrow">COMANDA</span>
               <h3>#{order.orderNumber}</h3>
-              <p>{order.customerName || 'Cliente'} · {order.tableNumber ? `Mesa ${order.tableNumber}` : detailOrderType(order.orderType)} · {dateKeyInTimeZone(new Date(order.createdAt))} {new Intl.DateTimeFormat('es-VE', { timeZone: 'America/Caracas', hour: 'numeric', minute: '2-digit', hour12: true }).format(new Date(order.createdAt))}</p>
+              <p>{order.customerName || 'Cliente'} · {order.tableNumber ? `Mesa ${order.tableNumber}` : detailOrderType(order.orderType)}</p><p>{dateKeyInTimeZone(new Date(order.createdAt))} {new Intl.DateTimeFormat('es-VE', { timeZone: 'America/Caracas', hour: 'numeric', minute: '2-digit', hour12: true }).format(new Date(order.createdAt))}</p>
             </div>
             <button type="button" className="report-detail-close" onClick={closeOrderDetail} aria-label="Cerrar"><X size={18} /></button>
           </div>

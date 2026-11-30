@@ -8,12 +8,13 @@ export function Reportes() {
 
   if (user?.role === 'cashier') {
     return (
-      <div className="page animate-fade-in management-workspace management-workspace--reports" key="reportes-restricted">
-        <header className="page-header management-workspace-header">
-          <div>
+      <div className="page rep-page animate-fade-in" key="reportes-restricted">
+        <header className="page-header">
+          <div className="rep-title-wrap">
             <h1 className="page-title"><BarChart3 size={22} className="page-title-icon" /> Reportes</h1>
             <p className="page-subtitle">Acceso restringido</p>
           </div>
+          <span className="rep-art" aria-hidden="true"><img src="/optimized/pedir-v2/platos/a6d1d84a.webp" alt="" /><img src="/optimized/pedir-v2/caja.webp" alt="" /></span>
         </header>
         <div className="card restricted-card">
           <p>No tiene permisos para ver reportes financieros.</p>
@@ -23,12 +24,13 @@ export function Reportes() {
   }
 
   return (
-    <div className="page animate-fade-in management-workspace management-workspace--reports" key="reportes-full">
-      <header className="page-header management-workspace-header">
-        <div>
+    <div className="page rep-page animate-fade-in" key="reportes-full">
+      <header className="page-header">
+        <div className="rep-title-wrap">
           <h1 className="page-title"><BarChart3 size={22} className="page-title-icon" /> Reportes</h1>
           <p className="page-subtitle">Análisis de ventas y rendimiento</p>
         </div>
+        <span className="rep-art" aria-hidden="true"><img src="/optimized/pedir-v2/platos/a6d1d84a.webp" alt="" /><img src="/optimized/pedir-v2/caja.webp" alt="" /></span>
       </header>
 
       <ReportExplorer />

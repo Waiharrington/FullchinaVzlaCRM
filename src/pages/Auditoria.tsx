@@ -96,21 +96,21 @@ export function Auditoria() {
 
   if (migrationNeeded) {
     return (
-      <div className="page animate-fade-in">
+      <div className="page audit-page animate-fade-in">
         <header className="page-header">
           <div><h1 className="page-title"><Activity size={22} className="page-title-icon" /> Historial general</h1><p className="page-subtitle">Cambios hechos en el sistema</p></div>
         </header>
-        <div className="card table-card" style={{ textAlign: 'center', padding: '48px 16px' }}>
-          <AlertTriangle size={42} style={{ color: '#eab308', marginBottom: 14, opacity: .7 }} />
-          <h3 style={{ color: '#fff', margin: '0 0 8px' }}>Migración pendiente</h3>
-          <p style={{ color: '#a1a1aa', margin: 0 }}>Para empezar a registrar la actividad, aplica con backup previo la migración <code>20261003010000_general_activity_history.sql</code>.</p>
+        <div className="audit-pending">
+          <AlertTriangle size={42} />
+          <h3>Migración pendiente</h3>
+          <p>Para empezar a registrar la actividad, aplica con backup previo la migración <code>20261003010000_general_activity_history.sql</code>.</p>
         </div>
       </div>
     )
   }
 
   return (
-    <div className="page animate-fade-in">
+    <div className="page audit-page animate-fade-in">
       <header className="page-header activity-history-header">
         <div className="activity-history-heading">
           <div className="activity-history-title-line">
@@ -119,6 +119,7 @@ export function Auditoria() {
           </div>
           <p className="page-subtitle">Quién hizo cada cambio y a qué hora.</p>
         </div>
+        <span className="audit-art" aria-hidden="true"><img src="/optimized/pedir-v2/wok-mark.webp" alt="" /><img src="/optimized/pedir-v2/caja.webp" alt="" /></span>
       </header>
 
       {error && <Toast type="error" message={error} onClose={() => setError('')} />}
@@ -161,7 +162,7 @@ export function Auditoria() {
         </div>
 
         {hasMore && <button className="activity-history-more" onClick={() => void loadMore()} disabled={loadingMore} aria-label={loadingMore ? 'Cargando movimientos anteriores' : undefined}>{loadingMore ? <LoadingSkeleton label="Cargando movimientos anteriores" variant="inline" /> : 'Cargar movimientos anteriores'}</button>}
-        <p className="activity-history-footnote">Solo aparecen los cambios hechos desde que se activó el historial.</p>
+        <p className="activity-history-footnote">Solo cambios desde que se activó el historial.</p>
       </section>
     </div>
   )

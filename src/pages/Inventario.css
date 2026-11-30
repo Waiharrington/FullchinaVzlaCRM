@@ -1815,9 +1815,9 @@
   .inv-cat:nth-child(-n+2) { grid-column: span 3; }
 }
 
-/* ===== Productos en tarjetas cuando la tabla no cabe ===== */
+/* ===== Productos en tarjetas ===== */
 .management-workspace--inventory .inv-table-card { container: inv-list / inline-size; }
-@container inv-list (max-width: 1399px) {
+@container inv-list (min-width: 0px) {
   .admin-app .management-workspace--inventory .inv-table-wrapper { overflow: visible; }
   .admin-app .management-workspace--inventory .inv-table, .admin-app .management-workspace--inventory .inv-table tbody { display: block; width: 100%; min-width: 0; }
   .admin-app .management-workspace--inventory .inv-table thead { display: none; }

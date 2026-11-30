@@ -206,8 +206,8 @@
   .admin-app .page.prv-page .prv-custom-table :is(.prv-phone-text, .prv-purchases-badge, .prv-empty-text) { white-space: nowrap; }
   .admin-app .page.prv-page .prv-custom-table .prv-supplier-name { max-width: 190px; }
   .admin-app .page.prv-page .prv-custom-table .prv-contact-person span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-  .admin-app .page.prv-page .prv-custom-table .prv-email-text { max-width: 150px; }
-  .admin-app .page.prv-page .prv-custom-table .prv-email-text span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .admin-app .page.prv-page .prv-custom-table .prv-email-text { max-width: none; white-space: nowrap; }
+  .admin-app .page.prv-page .prv-custom-table .prv-email-text span { font-size: 11px; white-space: nowrap; }
   .admin-app .page.prv-page .prv-custom-table td.prv-td-actions .prv-actions-flex { flex-wrap: nowrap !important; }
 }
 

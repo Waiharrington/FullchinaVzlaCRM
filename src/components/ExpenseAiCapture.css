@@ -1,23 +1,28 @@
-.gst-ai-overlay { position: fixed; inset: 0; z-index: 1100; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(0,0,0,.72); backdrop-filter: blur(5px); }
-.gst-ai-modal { width: min(620px, 100%); max-height: calc(100dvh - 40px); overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; padding: 16px; color: #fff; background: #141419; border: 1px solid rgba(225,29,42,.24); border-radius: 16px; box-shadow: 0 24px 80px rgba(0,0,0,.65); }
-.gst-ai-header { position: sticky; top: -16px; z-index: 1; display: flex; align-items: center; justify-content: space-between; margin: -16px -16px 14px; padding: 13px 16px; background: #141419; border-bottom: 1px solid rgba(255,255,255,.08); }
-.gst-ai-header h3 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 16px; }
-.gst-ai-header h3 svg, .gst-ai-option svg { color: #ff4d5a; }
-.gst-ai-intro { margin: 0 0 16px; color: #a1a1aa; font-size: 13px; line-height: 1.5; }
-.gst-ai-error { margin: 0 0 12px; padding: 10px 12px; color: #fecaca; font-size: 13px; border: 1px solid rgba(248,113,113,.35); border-radius: 10px; background: rgba(127,29,29,.18); }
-.gst-ai-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.gst-ai-option { min-height: 76px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; padding: 10px; color: #e4e4e7; background: #1c1c22; border: 1px solid rgba(255,255,255,.09); border-radius: 11px; cursor: pointer; }
-.gst-ai-option:hover:not(:disabled) { border-color: rgba(225,29,42,.45); background: rgba(225,29,42,.08); }
-.gst-ai-option:disabled { opacity: .55; cursor: default; }
-.gst-ai-file { display: none; }
-.gst-ai-selected { margin-top: 13px; color: #a1a1aa; font-size: 12px; overflow-wrap: anywhere; }
-.gst-ai-selected strong { color: #fff; }
-.gst-ai-actions { display: flex; justify-content: flex-end; gap: 9px; margin-top: 18px; }
-.gst-ai-actions .gst-help, .gst-ai-actions .gst-btn { min-height: 40px; }
-.gst-ai-actions .gst-help { flex: 0 0 auto; width: auto; height: 40px; padding: 0 16px; border: 1px solid rgba(255,255,255,.12); border-radius: 10px; background: #1c1c22; color: #e4e4e7; font-size: 14px; line-height: 1; font-weight: 650; }
-.gst-ai-actions .gst-help:hover:not(:disabled), .gst-ai-actions .gst-help:active:not(:disabled) { border-color: rgba(225,29,42,.55); background: rgba(225,29,42,.12); color: #ff737d; }
-.gst-ai-actions .gst-help:focus-visible { outline: 2px solid rgba(225,29,42,.7); outline-offset: 2px; }
-.gst-ai-actions .gst-btn { justify-content: center; }
+/* Gasto con IA: ventana Full China. */
+html body .gst-ai-overlay { --red: #D9141E; --yellow: #FFC21A; --paper: #FFF8EE; --ink: #17100E; --soft: #6B5B55; --dash: #E4D0BC; --bad: #C10F19; position: fixed; inset: 0; z-index: 1100; box-sizing: border-box; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(8,3,2,.82); backdrop-filter: blur(6px); font-family: Archivo, system-ui, sans-serif; }
+html body .gst-ai-overlay * { box-sizing: border-box; }
+html body .gst-ai-overlay .gst-ai-modal { width: min(620px, 100%); max-height: 100%; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; padding: 0 18px 20px; border: 0; border-radius: 28px !important; color: var(--ink); background: var(--paper); box-shadow: 0 40px 90px -30px #000, 0 0 0 1px rgba(255,194,26,.28); }
+html body .gst-ai-overlay .gst-ai-header { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 -18px 14px; padding: 18px 16px 28px 18px; color: #fff; background: repeating-linear-gradient(105deg, rgba(255,255,255,.055) 0 22px, transparent 22px 44px), radial-gradient(120% 140% at 0% 0%, #F0242E, #C8111B 55%, #8E0710); }
+html body .gst-ai-overlay .gst-ai-header::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 12px; background: radial-gradient(circle at 12px 12px, var(--paper) 11px, transparent 12px) 0 0 / 24px 12px repeat-x; }
+html body .gst-ai-overlay .gst-ai-header h3 { display: flex; flex: 1 1 0; align-items: center; gap: 9px; min-width: 0; margin: 0; overflow-x: auto; color: #fff; font: 400 clamp(15px, 4.6vw, 22px)/1.4 'Alfa Slab One', Rockwell, serif; white-space: nowrap; scrollbar-width: none; }
+html body .gst-ai-overlay .gst-ai-header h3 svg { flex: 0 0 auto; color: var(--yellow); }
+html body .gst-ai-overlay .gst-ai-header .gst-close { flex: 0 0 44px !important; width: 44px !important; min-width: 44px !important; max-width: 44px !important; height: 44px !important; min-height: 44px !important; max-height: 44px !important; border: 0 !important; border-radius: 50% !important; color: var(--ink) !important; background: #fff !important; box-shadow: 0 5px 0 rgba(0,0,0,.22) !important; }
+html body .gst-ai-overlay .gst-ai-intro { margin: 0 0 14px; color: var(--soft); font-size: 14px; font-weight: 800; line-height: 1.45; }
+html body .gst-ai-overlay .gst-ai-error { margin: 0 0 12px; padding: 11px 14px; border-radius: 14px; color: #fff; background: var(--bad); font-size: 13px; font-weight: 800; }
+html body .gst-ai-overlay .gst-ai-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+html body .gst-ai-overlay .gst-ai-option { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 112px; padding: 12px; border: 2px dashed var(--dash); border-radius: 20px; color: var(--ink); background: #fff; font: 900 13px Archivo, system-ui, sans-serif; text-align: center; cursor: pointer; transition: translate .18s cubic-bezier(.3,1.6,.5,1); }
+html body .gst-ai-overlay .gst-ai-option:hover:not(:disabled) { translate: 0 -3px; border-style: solid; border-color: var(--red); }
+html body .gst-ai-overlay .gst-ai-option svg { box-sizing: content-box; padding: 11px; border-radius: 50%; color: var(--yellow); background: var(--red); }
+html body .gst-ai-overlay .gst-ai-option strong { font-weight: 900; }
+html body .gst-ai-overlay button:disabled { opacity: .5; cursor: default; }
+html body .gst-ai-overlay .gst-ai-file { display: none; }
+html body .gst-ai-overlay .gst-ai-selected { margin-top: 14px; color: var(--soft); font-size: 12.5px; font-weight: 800; overflow-wrap: anywhere; }
+html body .gst-ai-overlay .gst-ai-selected strong { color: var(--ink); }
+html body .gst-ai-overlay .gst-ai-actions { display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px; margin-top: 18px; }
+html body .gst-ai-overlay .gst-ai-actions button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: auto; min-width: 0; height: auto; min-height: 50px; padding: 0 10px; border-radius: 99px; font: 900 14px Archivo, system-ui, sans-serif; white-space: nowrap; cursor: pointer; }
+html body .gst-ai-overlay .gst-ai-actions .gst-help { border: 2px dashed var(--dash); color: var(--ink); background: #fff; }
+html body .gst-ai-overlay .gst-ai-actions .gst-btn { border: 0; color: var(--ink); background: var(--yellow); box-shadow: 0 5px 0 #8A6200; }
 .gst-ai-spinner { animation: gst-ai-spin .8s linear infinite; }
 @keyframes gst-ai-spin { to { transform: rotate(360deg); } }
-@media (max-width: 560px) { .gst-ai-overlay { align-items: center; padding: 12px; } .gst-ai-modal { max-height: calc(100dvh - 24px); border-radius: 18px; } .gst-ai-options { grid-template-columns: 1fr; } .gst-ai-option { min-height: 58px; flex-direction: row; } .gst-ai-actions { flex-wrap: wrap; } .gst-ai-actions > * { flex: 1; justify-content: center; } }
+@media (max-width: 767px) { html body .gst-ai-overlay { padding: var(--safe-modal-top, 16px) 12px var(--safe-modal-bottom, 16px); } }
+@media (max-width: 520px) { html body .gst-ai-overlay .gst-ai-options { grid-template-columns: minmax(0, 1fr); } html body .gst-ai-overlay .gst-ai-option { flex-direction: row; justify-content: flex-start; min-height: 66px; } }

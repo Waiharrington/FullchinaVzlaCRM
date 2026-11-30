@@ -543,14 +543,15 @@ export function ComprasReal() {
   if (loading) return <PageSkeleton screen="compras" />
 
   return (
-    <div className="page cmp-page animate-fade-in management-workspace management-workspace--purchases">
-      <header className="page-header management-workspace-header">
-        <div>
+    <div className="page cmp-page animate-fade-in">
+      <header className="page-header">
+        <div className="cmp-title-wrap">
           <h1 className="page-title"><ShoppingCart size={22} className="page-title-icon" /> <span className="cmp-title-desktop">Compras e Insumos</span><span className="cmp-title-mobile">Compras</span></h1>
           <p className="page-subtitle">
             Compras a proveedores.
           </p>
         </div>
+        <span className="cmp-art" aria-hidden="true"><img src="/optimized/pedir-v2/platos/a79e9da6.webp" alt="" /><img src="/optimized/pedir-v2/caja.webp" alt="" /></span>
         <div className="cmp-header-actions">
           <button className="cmp-ghost-btn cmp-ai-launch" onClick={() => setShowAiCapture(true)}><Sparkles size={16} /><span className="cmp-action-label-desktop">Nueva compra con IA</span><span className="cmp-action-label-mobile">Compra con IA</span></button>
           <button className="cmp-new-btn" onClick={openPurchaseForm}><Plus size={16} /><span className="cmp-action-label-desktop">Nueva Compra</span><span className="cmp-action-label-mobile">Nueva compra</span></button>
@@ -562,7 +563,7 @@ export function ComprasReal() {
       {showAiCapture && <PurchaseAiCapture onClose={() => setShowAiCapture(false)} onDraft={openAiDraft} />}
 
       {/* Resumen */}
-      <div className="cmp-summary management-workspace-metrics">
+      <div className="cmp-summary">
         <div className="cmp-sum red">
           <span className="cmp-sum-ic"><ShoppingBag size={20} /></span>
           <div><div className="cmp-sum-lbl">Total compras (este mes)</div><div className="cmp-sum-val"><MoneyWithBcv usd={summary.totalThis} primaryCurrency="VES" align="start" compact usdPrecise /></div>
@@ -580,7 +581,7 @@ export function ComprasReal() {
         <div className="cmp-sum orange">
           <span className="cmp-sum-ic"><CalendarClock size={20} /></span>
           <div><div className="cmp-sum-lbl">Última compra</div>
-            <div className="cmp-sum-val" style={{ fontSize: 16 }}>{summary.last ? formatDateOnly(summary.last.purchaseDate, { day: '2-digit', month: 'short', year: 'numeric' }) : '—'}</div>
+            <div className="cmp-sum-val">{summary.last ? formatDateOnly(summary.last.purchaseDate, { day: '2-digit', month: 'short', year: 'numeric' }) : '—'}</div>
             <div className="cmp-sum-sub">{summary.last ? `Proveedor: ${summary.last.supplierName}` : 'Sin compras'}</div>
           </div>
         </div>
@@ -607,10 +608,10 @@ export function ComprasReal() {
             </div>
 
             {showSupplierForm && (
-              <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 10, padding: 12, marginBottom: 16 }}>
-                <div className="cmp-new-supplier-inline" style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-                  <input placeholder="Nombre del proveedor *" value={newSupplierName} onChange={(e) => setNewSupplierName(e.target.value)} style={{ flex: 2, background: '#17171d', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 9, color: '#fff', padding: 9 }} />
-                  <input placeholder="Teléfono" value={newSupplierPhone} onChange={(e) => setNewSupplierPhone(e.target.value)} style={{ flex: 1, background: '#17171d', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 9, color: '#fff', padding: 9 }} />
+              <div className="cmp-inline-new">
+                <div className="cmp-new-supplier-inline cmp-inline-new-row">
+                  <input placeholder="Nombre del proveedor *" value={newSupplierName} onChange={(e) => setNewSupplierName(e.target.value)} />
+                  <input placeholder="Teléfono" value={newSupplierPhone} onChange={(e) => setNewSupplierPhone(e.target.value)} />
                   <button type="button" className="cmp-new-btn" onClick={handleCreateSupplier}>Crear</button>
                 </div>
               </div>
@@ -644,19 +645,19 @@ export function ComprasReal() {
               )
             })}
             </div>
-            {items.length === 0 && <p style={{ color: '#71717a', fontSize: 13 }}>Agrega ítems a la compra.</p>}
-            <div style={{ display: 'flex', gap: 8, marginTop: 4, flexWrap: 'wrap' }}>
+            {items.length === 0 && <p className="cmp-items-empty">Agrega ítems a la compra.</p>}
+            <div className="cmp-item-actions">
               {!editingPurchaseId && <button type="button" className="cmp-add-item" onClick={addItem}><Plus size={14} /> Agregar ítem del inventario</button>}
               <button type="button" className="cmp-add-item" onClick={addExpenseItem}><Plus size={14} /> Agregar gasto</button>
-              {!editingPurchaseId && <button type="button" className="cmp-ghost-btn" style={{ padding: '8px 14px' }} onClick={() => { setNewIngredientName(items.find((item) => item.kind === 'purchase' && !item.ingredientId)?.description ?? ''); setShowIngredientForm(!showIngredientForm) }}><Plus size={14} /> Nuevo Ingrediente</button>}
+              {!editingPurchaseId && <button type="button" className="cmp-ghost-btn" onClick={() => { setNewIngredientName(items.find((item) => item.kind === 'purchase' && !item.ingredientId)?.description ?? ''); setShowIngredientForm(!showIngredientForm) }}><Plus size={14} /> Nuevo Ingrediente</button>}
             </div>
 
             {showIngredientForm && (
-              <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 10, padding: 12, marginTop: 10 }}>
-                <div style={{ fontSize: 12, color: '#a1a1aa', marginBottom: 8 }}>Crear un ingrediente nuevo (elige su <strong>unidad base</strong>: cómo lo mides en inventario).</div>
-                <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
-                  <input placeholder="Nombre del ingrediente *" value={newIngredientName} onChange={(e) => setNewIngredientName(e.target.value)} style={{ flex: 2, minWidth: 180, borderRadius: 9, padding: 9 }} />
-                  <StyledSelect value={newIngredientUnitId || units[0]?.id || ''} onChange={(e) => setNewIngredientUnitId(e.target.value)} style={{ flex: 1, minWidth: 170 }}>
+              <div className="cmp-inline-new is-after">
+                <p>Crear un ingrediente nuevo (elige su <strong>unidad base</strong>: cómo lo mides en inventario).</p>
+                <div className="cmp-inline-new-row">
+                  <input placeholder="Nombre del ingrediente *" value={newIngredientName} onChange={(e) => setNewIngredientName(e.target.value)} />
+                  <StyledSelect value={newIngredientUnitId || units[0]?.id || ''} onChange={(e) => setNewIngredientUnitId(e.target.value)}>
                     {units.map((u) => <option key={u.id} value={u.id}>{u.name} ({u.symbol})</option>)}
                   </StyledSelect>
                   <button type="button" className="cmp-new-btn" onClick={handleCreateIngredient}>Crear ingrediente</button>
@@ -709,7 +710,7 @@ export function ComprasReal() {
       )}
 
       {/* Historial */}
-      <div className="cmp-card management-workspace-panel">
+      <div className="cmp-card">
         <h3 className="cmp-card-title">Historial de Compras</h3>
         <div className="cmp-hist-tools">
           <div className="cmp-search"><Search size={15} className="ic" /><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Buscar compra..." />{search && <button type="button" className="search-clear-btn search-clear-btn--floating" onClick={() => setSearch('')} aria-label="Borrar búsqueda"><X size={13} /></button>}</div>
@@ -816,7 +817,7 @@ export function ComprasReal() {
               </>
             )}
             {detail.notes && <div className="cmp-detail-row"><span className="k">Notas</span><span>{detail.notes}</span></div>}
-            <div style={{ margin: '12px 0 4px', fontSize: 12, color: '#71717a', textTransform: 'uppercase' }}>Ítems</div>
+            <div className="cmp-detail-title">Ítems</div>
             {detail.items.map((it) => (
               <div className="cmp-detail-row" key={it.id}>
                 <span>{it.ingredientName} · {it.quantity} {it.unitSymbol} × <MoneyWithBcv usd={it.unitCost} rate={detail.exchangeRate} primaryCurrency="VES" align="start" compact usdPrecise /><small className="cmp-item-destination">{it.stockLocation === 'warehouse' ? 'Almacén' : 'Inventario operativo'}</small></span>

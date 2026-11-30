@@ -355,12 +355,13 @@ export function MarketingWhatsApp() {
   }
 
   return (
-    <div className="page whatsapp-page animate-fade-in management-workspace management-workspace--whatsapp">
-      <header className="page-header management-workspace-header">
-        <div>
+    <div className="page whatsapp-page animate-fade-in">
+      <header className="page-header">
+        <div className="wa-title-wrap">
           <h1 className="page-title"><MessageSquare size={22} className="page-title-icon" /> Marketing por WhatsApp</h1>
           <p className="page-subtitle">Mensajes y campañas para clientes.</p>
         </div>
+        <span className="wa-art" aria-hidden="true"><img src="/optimized/pedir-v2/platos/719e1857.webp" alt="" /><img src="/optimized/pedir-v2/caja.webp" alt="" /></span>
         <div className="wa-header-actions">
           <span className={`wa-provider-state ${user?.role === 'owner' ? (botIsConnected ? 'wa-provider-state--connected' : 'wa-provider-state--disconnected') : ''}`}><span /> {user?.role === 'owner' ? `${botStatusLabel}${hasQueued ? ` · ${queuedCount} en cola` : ''}` : hasQueued ? `Enviando: ${queuedCount} en cola` : 'Envío por el WhatsApp de Full China'}</span>
         </div>
@@ -377,7 +378,7 @@ export function MarketingWhatsApp() {
         <button type="button" className="wa-bot-refresh" onClick={() => void refreshBotStatus()} disabled={refreshingBotStatus} aria-label="Actualizar estado del bot"><RefreshCw size={16} className={refreshingBotStatus ? 'wa-spin' : ''} /> Actualizar</button>
       </section>}
 
-      <section className="wa-metrics management-workspace-metrics" aria-label="Resumen de marketing">
+      <section className="wa-metrics" aria-label="Resumen de marketing">
         <article className="wa-metric wa-metric--green"><span className="wa-metric-icon"><MessageSquare size={20} /></span><div><small>Mensajes</small><strong>{messages.length}</strong><span>En el historial</span></div></article>
         <button type="button" className="wa-metric wa-metric--purple" onClick={() => openAudienceModal('Cumpleañeros de hoy', 'Clientes que cumplen años hoy.', birthdayCustomers)}><span className="wa-metric-icon"><Cake size={20} /></span><div><small>Cumpleañeros</small><strong>{birthdayCustomers.length}</strong><span>Ver lista <span aria-hidden="true">→</span></span></div></button>
         <button type="button" className="wa-metric wa-metric--orange" onClick={() => openAudienceModal('Clientes inactivos', 'Clientes sin visitas en más de 21 días.', inactiveCustomers)}><span className="wa-metric-icon"><Clock size={20} /></span><div><small>Inactivos</small><strong>{inactiveCustomers.length}</strong><span>Ver lista <span aria-hidden="true">→</span></span></div></button>
@@ -412,7 +413,7 @@ export function MarketingWhatsApp() {
           <section className="wa-panel wa-history">
             <header className="wa-panel-header">
               <span className="wa-panel-icon wa-panel-icon--history"><MessageSquare size={19} /></span>
-              <div><span className="wa-eyebrow">Seguimiento</span><h2>Historial de envíos</h2><p>Toca un mensaje para ver el detalle.</p></div>
+              <div><span className="wa-eyebrow">Seguimiento</span><h2>Historial de envíos</h2><p>Toca uno para ver el detalle.</p></div>
               <span className="wa-count">{messages.length} recientes</span>
             </header>
 

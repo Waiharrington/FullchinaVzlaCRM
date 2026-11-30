@@ -1,638 +1,200 @@
-/* ============================================================
-   Nómina y Personal — rediseño
-   ============================================================ */
-.nom-page { color: #fff; }
-.nom-page .page-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.nom-head-actions { display: flex; gap: 10px; align-items: center; }
-.nom-header-copy { flex: 1 1 auto; min-width: 0; }
-.nom-title-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.nom-title-row .page-title { min-width: 0; }
-.nom-subtitle-mobile { display: none; }
-.nom-help-label-mobile { display: none; }
-.nom-card-subtitle-mobile { display: none; }
-.nom-btn { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; background: #e11d2a; color: #fff; border: 0; border-radius: 12px; padding: 10px 16px; font-size: 14px; font-weight: 600; cursor: pointer; transition: filter .15s; }
-.nom-btn:hover { filter: brightness(1.08); }
-.nom-btn:disabled { opacity: .5; cursor: default; }
-.nom-ghost { display: inline-flex; align-items: center; gap: 7px; background: #1c1c22; border: 1px solid rgba(255,255,255,0.1); color: #d4d4d8; border-radius: 12px; padding: 9px 14px; font-size: 13px; cursor: pointer; }
-.nom-help-wrap { position: relative; flex: 0 0 auto; }
-.nom-help-trigger { border-color: rgba(255, 77, 61, .3); background: rgba(227, 27, 43, .09); color: #ff8a8f; transition: background .18s ease, border-color .18s ease, transform .18s ease; }
-.nom-help-trigger:hover, .nom-help-trigger[aria-expanded="true"] { border-color: rgba(255, 77, 61, .62); background: rgba(227, 27, 43, .18); color: #ffb0b3; }
-.nom-help-trigger:focus-visible, .nom-help-close:focus-visible { outline: 2px solid #ff4d3d; outline-offset: 3px; }
-.nom-help-popover { position: absolute; z-index: 50; top: calc(100% + 10px); right: 0; width: min(360px, calc(100vw - 36px)); padding: 16px; border: 1px solid rgba(255, 77, 61, .32); border-radius: 16px; background: linear-gradient(145deg, #21191b, #151518 72%); box-shadow: 0 18px 48px rgba(0, 0, 0, .55), 0 0 24px rgba(227, 27, 43, .1); animation: nom-help-enter .18s ease-out both; }
-.nom-help-popover::before { content: ''; position: absolute; top: -1px; left: 16px; right: 16px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #e31b2b, #ff4d3d, transparent); }
-.nom-help-popover-head { display: flex; align-items: center; gap: 9px; }
-.nom-help-popover-icon { display: grid; flex: 0 0 auto; place-items: center; width: 32px; height: 32px; border: 1px solid rgba(255, 77, 61, .25); border-radius: 10px; background: rgba(227, 27, 43, .14); color: #ff777e; }
-.nom-help-popover-head > strong { flex: 1; color: #fff; font-size: 14px; font-weight: 800; }
-.nom-help-close { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid rgba(255,255,255,.08); border-radius: 9px; background: rgba(255,255,255,.035); color: #a1a1aa; cursor: pointer; }
-.nom-help-close:hover { border-color: rgba(255,77,61,.4); background: rgba(227,27,43,.12); color: #ff858b; }
-.nom-help-popover > p { margin: 11px 0 13px; color: #a1a1aa; font-size: 12px; line-height: 1.45; }
-.nom-help-popover ol { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.nom-help-popover li { display: flex; align-items: flex-start; gap: 9px; color: #d4d4d8; font-size: 12px; line-height: 1.45; }
-.nom-help-popover li > span:first-child { display: grid; flex: 0 0 auto; place-items: center; width: 20px; height: 20px; border-radius: 7px; background: rgba(227,27,43,.14); color: #ff777e; font-size: 11px; font-weight: 800; }
-.nom-help-popover li b { color: #fff; font-weight: 750; }
-@keyframes nom-help-enter { from { opacity: 0; transform: translateY(-5px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
-@media (prefers-reduced-motion: reduce) { .nom-help-popover { animation: none; } }
+@import url('https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo:wdth,wght@75..100,400..900&display=swap');
+/* Nómina Full China: la libreta de pagos del equipo. */
+.admin-app .nom-page, html body .nom-modal-overlay { --red: #D9141E; --yellow: #FFC21A; --paper: #FFF8EE; --ink: #17100E; --card: #1A1210; --line: #35241F; --soft: #6B5B55; --dash: #E4D0BC; --green: #14803F; --bad: #C10F19; --light: #F4E7E0; --display: 'Alfa Slab One', Rockwell, serif; --spring: cubic-bezier(.3,1.6,.5,1); font-family: Archivo, system-ui, sans-serif; }
+.admin-app .nom-page { box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; width: 100%; max-width: 1380px; min-width: 0; margin: 0 auto; color: #fff; container: nom / inline-size; }
+.admin-app .nom-page *, html body .nom-modal-overlay * { box-sizing: border-box; }
+.admin-app .nom-page :is(h1, h2, p, ol), html body .nom-modal-overlay :is(h3, h4, p) { margin: 0; }
+.admin-app .nom-page button, html body .nom-modal-overlay :is(button, input) { font-family: Archivo, system-ui, sans-serif; }
+.admin-app .nom-page button, html body .nom-modal-overlay button { cursor: pointer; }
+.admin-app .nom-page button:disabled, html body .nom-modal-overlay button:disabled { opacity: .5; cursor: not-allowed; }
+.admin-app .nom-page button:focus-visible, html body .nom-modal-overlay button:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
 
-/* Resumen */
-.nom-summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 16px 0; }
-@media (max-width: 900px) { .nom-summary { grid-template-columns: repeat(2, 1fr); } }
-.nom-sum { background: #141419; border: 1px solid rgba(255,255,255,0.07); border-radius: 14px; padding: 14px 16px; }
-.nom-sum-top { display: flex; align-items: center; gap: 12px; }
-.nom-sum-ic { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.nom-sum-lbl { font-size: 12px; color: #a1a1aa; }
-.nom-sum-val { font-size: 22px; font-weight: 800; }
-.nom-sum-sub { font-size: 11px; color: #71717a; margin-top: 2px; }
-.nom-sum-link { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.06); font-size: 12px; color: #a1a1aa; cursor: pointer; }
-.nom-sum-link:hover { color: #fff; }
+/* Encabezado */
+.admin-app .nom-page > .page-header { position: relative; z-index: 5; display: flex; flex-wrap: nowrap; align-items: center; gap: 12px; min-height: 112px; margin: 0; padding: 30px 18px 16px; border-radius: 24px; background: repeating-linear-gradient(105deg, rgba(255,255,255,.055) 0 22px, transparent 22px 44px), radial-gradient(120% 160% at 0% 0%, #F0242E, #C8111B 55%, #9E0B13); box-shadow: 0 20px 34px -24px #000; }
+.admin-app .nom-page > .page-header::before { content: ''; position: absolute; inset: 0 0 auto; height: 20px; border-radius: 24px 24px 0 0; background: radial-gradient(circle at 18px 0, #D9141E 17px, transparent 18px) 0 9px / 72px 18px repeat-x, radial-gradient(circle at 18px 0, #FFF8EE 17px, transparent 18px) 36px 9px / 72px 18px repeat-x, repeating-linear-gradient(90deg, #D9141E 0 36px, #FFF8EE 36px 72px) 0 0 / 100% 10px no-repeat; }
+.admin-app .nom-page .nom-header-copy { flex: 1 1 0; min-width: 0; }
+.admin-app .nom-page > .page-header .page-title { display: flex; align-items: center; gap: 9px; margin: 0; color: #fff; font: 400 clamp(18px, 5.6vw, 30px)/1.25 var(--display); letter-spacing: 0; white-space: nowrap; text-shadow: 0 3px 0 rgba(60,0,4,.45); }
+.admin-app .nom-page > .page-header .page-title-icon { flex: 0 0 auto; width: 22px; height: 22px; padding: 0; border: 0; color: var(--yellow); background: none; box-shadow: none; }
+.admin-app .nom-page > .page-header .page-subtitle { margin: 6px 0 0; color: #FFE5DA; font-size: clamp(12px, 3.3vw, 14px) !important; font-weight: 700; white-space: nowrap; }
+.admin-app .nom-page :is(.nom-subtitle-mobile, .nom-card-subtitle-mobile, .nom-help-label-mobile) { display: none; }
+.admin-app .nom-page .nom-art { flex: 0 0 auto; display: flex; align-items: flex-end; gap: 4px; height: 70px; }
+.admin-app .nom-page .nom-art img { width: auto; max-width: 96px; height: 100%; object-fit: contain; filter: drop-shadow(0 8px 10px rgba(0,0,0,.4)); animation: nom-bob 3.6s ease-in-out infinite; }
+.admin-app .nom-page .nom-art img:last-child { height: 78%; animation-delay: .4s; }
+.admin-app .nom-page .nom-help-wrap { position: relative; flex: 0 0 auto; }
+.admin-app .nom-page .nom-help-trigger { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 46px; min-height: 46px; padding: 0 18px; border: 0; border-radius: 99px; color: var(--ink); background: #fff; box-shadow: 0 5px 0 rgba(0,0,0,.25); font-size: 13.5px; font-weight: 900; white-space: nowrap; }
+.admin-app .nom-page .nom-help-trigger svg { color: var(--red); }
+.admin-app .nom-page .nom-help-trigger[aria-expanded='true'] { background: var(--yellow); }
+.admin-app .nom-page .nom-help-popover { position: absolute; z-index: 20; top: calc(100% + 12px); right: 0; display: grid; gap: 11px; width: min(340px, calc(100vw - 44px)); padding: 18px; border-radius: 22px; color: var(--ink); background: var(--paper); box-shadow: 0 24px 50px -12px #000; animation: nom-deal .3s var(--spring) backwards; }
+.admin-app .nom-page .nom-help-popover-head { display: flex; align-items: center; gap: 10px; }
+.admin-app .nom-page .nom-help-popover-head strong { flex: 1; min-width: 0; font: 400 15px/1.4 var(--display); white-space: nowrap; }
+.admin-app .nom-page .nom-help-popover-icon { display: grid; flex: 0 0 34px; place-items: center; width: 34px; height: 34px; border-radius: 50%; color: var(--yellow); background: var(--red); }
+.admin-app .nom-page .nom-help-popover .nom-help-close { width: 36px !important; min-width: 0 !important; max-width: 36px !important; height: 36px !important; min-height: 0 !important; max-height: 36px !important; flex: 0 0 36px !important; border: 0 !important; border-radius: 50% !important; color: #fff !important; background: var(--ink) !important; }
+.admin-app .nom-page .nom-help-popover p { color: var(--soft); font-size: 13px; font-weight: 800; }
+.admin-app .nom-page .nom-help-popover ol { display: grid; gap: 8px; padding: 0; list-style: none; }
+.admin-app .nom-page .nom-help-popover li { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 14px; background: #fff; font-size: 12.5px; font-weight: 700; }
+.admin-app .nom-page .nom-help-popover li > span:first-child { display: grid; flex: 0 0 26px; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--yellow); font-weight: 900; }
 
-.nom-card { background: #141419; border: 1px solid rgba(255,255,255,0.07); border-radius: 16px; padding: 18px; margin-bottom: 16px; }
-.nom-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
-.nom-card-head h2 { font-size: 16px; font-weight: 700; margin: 0; }
-.nom-card-head p { font-size: 12px; color: #a1a1aa; margin: 2px 0 0; }
+/* Equipo */
+.admin-app .nom-page > .nom-card { display: flex; flex-direction: column; gap: 14px; min-width: 0; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+.admin-app .nom-page .nom-card-head { display: block; margin: 0; padding: 12px 18px; border: 2px solid var(--line); border-radius: 20px; background: var(--card); }
+.admin-app .nom-page .nom-card-head h2 { color: #fff; font: 400 clamp(14px, 4.4vw, 19px)/1.45 var(--display); white-space: nowrap; }
+.admin-app .nom-page .nom-card-head p { color: var(--light) !important; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.admin-app .nom-page .nom-employee-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 16px; align-items: start; }
+.admin-app .nom-page .nom-employee-card { display: flex; flex-direction: column; gap: 11px; min-width: 0; margin: 0; padding: 15px; border: 0; border-radius: 24px; color: var(--ink); background: var(--paper); box-shadow: 0 6px 0 #CDB59C, 0 18px 30px -24px #000; animation: nom-deal .45s var(--spring) backwards; transition: translate .2s var(--spring); }
+.admin-app .nom-page .nom-employee-card:nth-child(2) { animation-delay: .05s; }
+.admin-app .nom-page .nom-employee-card:nth-child(3) { animation-delay: .1s; }
+.admin-app .nom-page .nom-employee-card:nth-child(n+4) { animation-delay: .15s; }
+.admin-app .nom-page .nom-employee-card:hover { translate: 0 -3px; }
+.admin-app .nom-page .nom-employee-card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 9px; }
+.admin-app .nom-page .nom-employee-identity { display: flex; flex: 1 1 150px; align-items: center; gap: 11px; min-width: 0; }
+.admin-app .nom-page .nom-employee-avatar { display: grid; flex: 0 0 52px; place-items: center; width: 52px; height: 52px; overflow: hidden; border: 3px solid var(--yellow); border-radius: 50%; color: #fff; background: var(--red); font: 400 17px var(--display); }
+.admin-app .nom-page .nom-employee-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.admin-app .nom-page .nom-employee-name-wrap { display: flex; flex-direction: column; min-width: 0; }
+.admin-app .nom-page .nom-employee-name-wrap strong { font: 400 17px/1.35 var(--display); overflow-wrap: anywhere; }
+.admin-app .nom-page .nom-employee-name-wrap span { color: var(--bad); font-size: 11.5px; font-weight: 900; text-transform: uppercase; }
+.admin-app .nom-page .nom-employee-due { display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px; border-radius: 99px; color: var(--ink); background: var(--yellow); font-size: 11.5px; font-weight: 900; text-transform: uppercase; white-space: nowrap; }
+.admin-app .nom-page .nom-employee-due--paid { color: #fff; background: var(--green); }
+.admin-app .nom-page .nom-employee-balance { display: flex; flex-direction: column; gap: 11px; padding: 13px; border-radius: 18px; color: #fff; background: repeating-linear-gradient(105deg, rgba(255,255,255,.055) 0 22px, transparent 22px 44px), radial-gradient(120% 160% at 0% 0%, #F0242E, #9E0B13); container-type: inline-size; }
+.admin-app .nom-page .nom-employee-balance--negative { background: var(--card); }
+.admin-app .nom-page .nom-employee-balance-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px; }
+.admin-app .nom-page .nom-employee-balance-head > div { display: flex; flex-direction: column; min-width: 0; }
+.admin-app .nom-page .nom-employee-eyebrow { font-size: 11px; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; }
+.admin-app .nom-page .nom-employee-balance-head strong { font: 400 clamp(19px, 8.4cqi, 30px)/1.35 var(--display); white-space: nowrap; }
+.admin-app .nom-page .nom-employee-usd { display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px; border-radius: 99px; color: var(--ink); background: var(--yellow); font-size: 12px; font-weight: 900; white-space: nowrap; }
+.admin-app .nom-page .nom-employee-totals { display: grid; padding: 2px 12px; border-radius: 14px; color: var(--ink); background: var(--paper); }
+.admin-app .nom-page .nom-employee-totals > div { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; }
+.admin-app .nom-page .nom-employee-totals > div + div { border-top: 2px dashed var(--dash); }
+.admin-app .nom-page .nom-employee-total-label { display: inline-flex; align-items: center; gap: 6px; color: var(--soft); font-size: 12.5px; font-weight: 900; }
+.admin-app .nom-page .nom-trend { color: var(--green); }
+.admin-app .nom-page .nom-trend--down { color: var(--bad); }
+.admin-app .nom-page .nom-employee-totals strong { color: var(--ink); font-size: 14px; font-weight: 900; white-space: nowrap; }
+.admin-app .nom-page .nom-employee-totals strong.nom-employee-deduction { color: var(--bad); }
+.admin-app .nom-page .nom-employee-meta { color: var(--soft); font-size: 12px; font-weight: 800; }
+.admin-app .nom-page .nom-employee-payment-methods { display: grid; gap: 5px; }
+.admin-app .nom-page .nom-employee-payment-methods > .nom-employee-eyebrow { color: var(--soft); }
+.admin-app .nom-page .nom-employee-payment-methods > div { display: grid; max-height: 128px; overflow-y: auto; padding: 0 12px; border: 2px dashed var(--dash); border-radius: 14px; background: #fff; }
+.admin-app .nom-page .nom-employee-payment-chip { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 0; font-size: 12.5px; font-weight: 800; }
+.admin-app .nom-page .nom-employee-payment-chip + .nom-employee-payment-chip { border-top: 2px dashed var(--dash); }
+.admin-app .nom-page .nom-employee-payment-chip > span { min-width: 0; overflow-wrap: anywhere; }
+.admin-app .nom-page .nom-employee-payment-chip strong { color: var(--green); font-weight: 900; white-space: nowrap; }
+.admin-app .nom-page .nom-employee-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: auto; }
+.admin-app .nom-page .nom-employee-actions button { min-width: 0; min-height: 42px; padding: 0 8px; border: 2px solid var(--dash); border-radius: 99px; color: var(--ink); background: #fff; font-size: 13px; font-weight: 900; white-space: nowrap; transition: translate .15s var(--spring); }
+.admin-app .nom-page .nom-employee-actions button:hover { translate: 0 -2px; border-color: var(--ink); }
+.admin-app .nom-page .nom-employee-actions .nom-employee-action--discount { color: var(--bad); }
+.admin-app .nom-page .nom-employee-actions .nom-employee-action--detail { grid-column: 1 / -1; order: 1; border: 0; color: #fff; background: var(--ink); }
+.admin-app .nom-page .nom-employee-actions .nom-employee-pay { grid-column: 1 / -1; order: -1; min-height: 50px; border: 0; color: var(--ink); background: var(--yellow); box-shadow: 0 5px 0 #8A6200; font-size: 14.5px; }
 
-/* Períodos */
-.nom-periods { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 4px; }
-.nom-period { flex: 0 0 260px; background: #17171d; border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 14px; cursor: pointer; text-align: left; color: #fff; }
-.nom-period.active { border-color: #e11d2a; background: rgba(225,29,42,0.08); }
-.nom-period-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
-.nom-period-top strong { font-size: 14px; }
-.nom-status { font-size: 11px; padding: 2px 8px; border-radius: 20px; font-weight: 600; }
-.nom-status.open { color: #22c55e; background: rgba(34,197,94,0.12); }
-.nom-status.closed { color: #facc15; background: rgba(250, 204, 21,0.12); }
-.nom-status.paid { color: #facc15; background: rgba(253, 224, 71,0.12); }
-.nom-period small { color: #a1a1aa; font-size: 12px; display: block; }
-.nom-period .liq { color: #22c55e; font-weight: 700; font-size: 13px; margin-top: 4px; }
-
-/* Tabla liquidación */
-.nom-table-wrap { overflow-x: auto; border-radius: 14px; border: 1px solid rgba(255,255,255,0.06); }
-.nom-history-note { margin: 0; padding: 12px 14px; color: #f4c77d; background: rgba(245, 158, 11, 0.08); border-bottom: 1px solid rgba(245, 158, 11, 0.18); font-size: 13px; line-height: 1.5; }
-.nom-history-table { min-width: 560px; }
-.nom-history-table th, .nom-history-table td { text-align: left; }
-.nom-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; min-width: 980px; }
-.nom-table th { color: #85858f; font-weight: 800; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; padding: 12px 10px; background: rgba(255,255,255,0.025); border-bottom: 1px solid rgba(255,255,255,0.08); white-space: nowrap; }
-.nom-table tbody tr { transition: background 0.15s ease; }
-.nom-table tbody tr:hover { background: rgba(255,255,255,0.02); }
-.nom-table td { padding: 14px 10px; border-bottom: 1px solid rgba(255,255,255,0.05); vertical-align: middle; }
-.nom-table tbody tr:last-child td { border-bottom: none; }
-.nom-col-left { text-align: left !important; }
-.nom-col-center { text-align: center !important; }
-.nom-col-right { text-align: right !important; }
-.nom-col-avatar { width: 42px; padding-right: 0 !important; text-align: center !important; }
-
-.nom-emp { display: flex; align-items: center; gap: 10px; }
-.nom-avatar { width: 36px; height: 36px; border-radius: 50%; background: #ca8a04; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; }
-
-/* Envoltorio consistente para alinear todos los campos a la misma altura exacta */
-.nom-cell-wrap {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  height: 52px;
-  min-height: 52px;
-  box-sizing: border-box;
+@container nom (max-width: 640px) {
+  .admin-app .nom-page > .page-header { gap: 8px; padding-inline: 14px; }
+  .admin-app .nom-page .nom-art { height: 58px; }
+  .admin-app .nom-page .nom-art img:first-child { display: none; }
+  .admin-app .nom-page .nom-help-trigger { width: 46px !important; min-width: 46px !important; height: 46px !important; padding: 0 !important; border-radius: 50% !important; }
+  .admin-app .nom-page .nom-help-trigger :is(.nom-help-label-desktop, .nom-help-label-mobile) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
+@container nom (max-width: 340px) { .admin-app .nom-page .nom-art { display: none; } }
 
-.nom-cell-wrap.nom-cell-emp {
-  justify-content: center;
+/* ═════ Ventanas (modelo Full China) ═════ */
+html body .nom-modal-overlay { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 20px; overflow: hidden; background: rgba(8,3,2,.82); backdrop-filter: blur(6px); }
+html body .nom-modal-overlay.closing { pointer-events: none; animation: fc-overlay-exit var(--motion-fast) var(--motion-exit) both; }
+html body .nom-modal-overlay.closing > .nom-modal { animation: fc-dialog-exit var(--motion-fast) var(--motion-exit) both; }
+html body .nom-modal-overlay > .nom-modal { position: relative; display: flex; flex-direction: column; gap: 13px; width: min(540px, 100%); min-width: 0; max-width: 100%; max-height: 100%; margin: 0; padding: 0 18px 20px; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; border: 0; border-radius: 28px !important; color: var(--ink); background: var(--paper); box-shadow: 0 40px 90px -30px #000, 0 0 0 1px rgba(255,194,26,.28); }
+html body .nom-modal-overlay > .nom-modal--detail { width: min(940px, 100%); container: nomd / inline-size; }
+html body .nom-modal-overlay .nom-modal > * { flex-shrink: 0; margin: 0; }
+html body .nom-modal-overlay .nom-modal-header { position: sticky; top: 0; z-index: 70; display: flex; flex-wrap: nowrap; align-items: center; gap: 11px; margin: 0 -18px; padding: 18px 16px 28px 18px !important; border: 0; border-radius: 0; color: #fff; background: repeating-linear-gradient(105deg, rgba(255,255,255,.055) 0 22px, transparent 22px 44px), radial-gradient(120% 140% at 0% 0%, #F0242E, #C8111B 55%, #8E0710); }
+html body .nom-modal-overlay .nom-modal-header::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 12px; background: radial-gradient(circle at 12px 12px, var(--paper) 11px, transparent 12px) 0 0 / 24px 12px repeat-x; }
+html body .nom-modal-overlay .nom-modal-header-icon { display: grid; flex: 0 0 40px; place-items: center; width: 40px; height: 40px; margin: 0; border: 0; border-radius: 50%; color: var(--ink); background: var(--yellow); box-shadow: none; }
+html body .nom-modal-overlay .nom-modal-header h3 { flex: 1 1 0; min-width: 0; overflow-x: auto; color: #fff; font: 400 clamp(15px, 4.6vw, 21px)/1.4 var(--display); white-space: nowrap; scrollbar-width: none; }
+html body .nom-modal-overlay .nom-modal-header .nom-status { flex: 0 0 auto; padding: 4px 12px; border: 0; border-radius: 99px; color: #fff; background: var(--ink); font-size: 11px; font-weight: 900; text-transform: uppercase; }
+html body .nom-modal-overlay .nom-modal-header .nom-detail-close { flex: 0 0 44px !important; width: 44px !important; min-width: 44px !important; max-width: 44px !important; height: 44px !important; min-height: 44px !important; max-height: 44px !important; border: 0 !important; border-radius: 50% !important; color: var(--ink) !important; background: #fff !important; box-shadow: 0 5px 0 rgba(0,0,0,.22) !important; }
+html body .nom-modal-overlay .nom-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+html body .nom-modal-overlay .nom-field > label { margin: 0; color: var(--ink); font-size: 12.5px; font-weight: 900; }
+html body .nom-modal-overlay .nom-field > label.nom-check { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+html body .nom-modal-overlay .nom-field :is(input:not([type='checkbox']), .fc-select-trigger, .num-stepper) { width: 100%; min-height: 46px !important; margin: 0; padding: 0 13px; border: 2px dashed var(--dash) !important; border-radius: 14px !important; outline: 0; color: var(--ink) !important; background: #fff !important; box-shadow: none !important; font-size: 16px; font-weight: 800; -webkit-text-fill-color: var(--ink); color-scheme: light; }
+html body .nom-modal-overlay .nom-field .fc-select-trigger { padding: 0 12px; font-size: 13.5px; }
+html body .nom-modal-overlay .nom-field .num-stepper { display: flex; align-items: center; padding: 0; overflow: hidden; }
+html body .nom-modal-overlay .nom-field .num-stepper > input.num-stepper-input { flex: 1; min-width: 0; min-height: 40px !important; border: 0 !important; background: none !important; text-align: center; box-shadow: none !important; }
+html body .nom-modal-overlay .nom-field :is(input:not([type='checkbox']):focus, .fc-select-trigger:focus-visible, .num-stepper:focus-within) { border-style: solid !important; border-color: var(--yellow) !important; box-shadow: 0 0 0 4px rgba(255,194,26,.25) !important; }
+html body .nom-modal-overlay input::placeholder { color: #8A776F; -webkit-text-fill-color: #8A776F; }
+html body .nom-modal-overlay .fc-date-field-shell { display: flex; align-items: center; gap: 8px; }
+html body .nom-modal-overlay .fc-date-field-shell > input { flex: 1 1 0; min-width: 0; }
+html body .nom-modal-overlay .fc-date-field-shell button[class*='trigger'] { display: grid; flex: 0 0 46px; place-items: center; width: 46px !important; height: 46px !important; min-width: 0 !important; min-height: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 50% !important; color: var(--ink) !important; background: var(--yellow) !important; opacity: 1; }
+html body .nom-modal-overlay .fc-date-field-shell button[class*='trigger'] svg { color: var(--ink); opacity: 1; }
+html body .nom-modal-overlay :is(.nom-field-help, .nom-payment-reference) { display: block; color: var(--soft); font-size: 12px; font-weight: 800; line-height: 1.35; }
+html body .nom-modal-overlay input[type='checkbox'] { display: inline-grid; flex: 0 0 24px; place-items: center; width: 24px !important; height: 24px !important; min-width: 0 !important; min-height: 0 !important; margin: 0; padding: 0; appearance: none; -webkit-appearance: none; border: 2px solid var(--ink); border-radius: 8px; background: #fff; cursor: pointer; }
+html body .nom-modal-overlay input[type='checkbox']::after { content: ''; width: 11px; height: 5px; border-bottom: 3px solid #fff; border-left: 3px solid #fff; opacity: 0; transform: translateY(-1px) rotate(-45deg) scale(.6); transition: opacity .12s, transform .2s var(--spring); }
+html body .nom-modal-overlay input[type='checkbox']:checked { border-color: var(--green); background: var(--green); }
+html body .nom-modal-overlay input[type='checkbox']:checked::after { opacity: 1; transform: translateY(-1px) rotate(-45deg) scale(1); }
+html body .nom-modal-overlay .nom-row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 10px; }
+html body .nom-modal-overlay .nom-history-note { padding: 11px 14px; border: 2px solid var(--yellow); border-radius: 14px; color: var(--ink); background: #FFF0C2; font-size: 12.5px; font-weight: 800; line-height: 1.4; }
+html body .nom-modal-overlay .nom-payment-fill { align-self: flex-start; min-height: 36px !important; padding: 0 14px; border: 0; border-radius: 99px; color: #fff; background: var(--ink); font-size: 12px; font-weight: 900; }
+html body .nom-modal-overlay .nom-modal-actions { display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px; padding: 4px 0 0; border: 0; }
+html body .nom-modal-overlay .nom-modal-actions button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 0; min-height: 52px; padding: 0 10px; border-radius: 99px; font-size: 14px; font-weight: 900; white-space: nowrap; }
+html body .nom-modal-overlay .nom-modal-actions .nom-cancel { border: 2px dashed var(--dash); color: var(--ink); background: #fff; }
+html body .nom-modal-overlay .nom-modal-actions .nom-cancel:only-child { grid-column: 1 / -1; border: 0; color: #fff; background: var(--ink); }
+html body .nom-modal-overlay .nom-modal-actions .nom-btn { border: 0; color: var(--ink); background: var(--yellow); box-shadow: 0 5px 0 #8A6200; }
+html body .nom-modal-overlay .nom-modal-actions .nom-btn:active:not(:disabled) { translate: 0 4px; box-shadow: 0 1px 0 #8A6200; }
+
+/* Detalle del empleado */
+html body .nom-modal-overlay .nom-detail-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+html body .nom-modal-overlay .nom-detail-stat { display: flex; flex-direction: column; gap: 1px; min-width: 0; padding: 13px; border-radius: 18px; color: var(--ink); background: #fff; border: 2px dashed var(--dash); }
+html body .nom-modal-overlay .nom-detail-stat:first-child { border: 0; color: #fff; background: radial-gradient(120% 160% at 0% 0%, #F0242E, #9E0B13); }
+html body .nom-modal-overlay .nom-detail-stat span { font-size: 11px; font-weight: 900; text-transform: uppercase; }
+html body .nom-modal-overlay .nom-detail-stat strong { font: 400 22px/1.4 var(--display); white-space: nowrap; }
+html body .nom-modal-overlay .nom-detail-stat small { color: var(--soft); font-size: 11.5px; font-weight: 800; }
+html body .nom-modal-overlay .nom-detail-stat:first-child small { color: #FFE5DA; }
+html body .nom-modal-overlay .nom-detail-section { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+html body .nom-modal-overlay .nom-detail-section h4 { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 9px; color: var(--ink); font: 400 16px/1.45 var(--display); }
+html body .nom-modal-overlay .nom-detail-section h4 > span:not(.nom-detail-section-title) { display: inline-grid; place-items: center; min-width: 30px; height: 30px; margin-right: auto; padding: 0 8px; border-radius: 99px; color: var(--ink); background: var(--yellow); font: 900 13px Archivo, system-ui, sans-serif; }
+html body .nom-modal-overlay .nom-detail-section h4 small { flex: 1 1 100%; color: var(--soft); font: 800 12.5px Archivo, system-ui, sans-serif; }
+html body .nom-modal-overlay .nom-detail-month-picker { position: relative; }
+html body .nom-modal-overlay .nom-detail-month-trigger { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 16px; border: 0; border-radius: 99px; color: #fff; background: var(--ink); font-size: 13px; font-weight: 900; white-space: nowrap; }
+html body .nom-modal-overlay .nom-detail-month-trigger svg:first-child { color: var(--yellow); }
+html body .nom-modal-overlay .nom-detail-month-popover { position: absolute; z-index: 60; top: calc(100% + 6px); right: 0; width: min(270px, calc(100vw - 70px)); padding: 12px; border: 2px solid var(--ink); border-radius: 20px; background: #fff; box-shadow: 0 20px 40px -14px rgba(0,0,0,.5); animation: nom-deal .25s var(--spring) backwards; }
+html body .nom-modal-overlay .nom-detail-month-year { display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px; font: 400 16px var(--display); }
+html body .nom-modal-overlay .nom-detail-month-year button { display: grid; place-items: center; width: 36px !important; height: 36px !important; min-width: 0 !important; min-height: 0 !important; padding: 0; border: 0; border-radius: 50%; color: #fff; background: var(--ink); }
+html body .nom-modal-overlay .nom-detail-month-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+html body .nom-modal-overlay .nom-detail-month-grid button { min-height: 38px !important; border: 2px solid var(--dash); border-radius: 99px; color: var(--ink); background: #fff; font-size: 12.5px; font-weight: 900; text-transform: capitalize; }
+html body .nom-modal-overlay .nom-detail-month-grid button.is-selected { border-color: var(--red); color: #fff; background: var(--red); }
+html body .nom-modal-overlay .nom-detail-empty { padding: 18px; border: 2px dashed var(--dash); border-radius: 18px; color: var(--soft); background: #fff; font-size: 13px; font-weight: 800; text-align: center; }
+html body .nom-modal-overlay .nom-mini-table-wrap { max-height: 320px; overflow: auto; border: 2px dashed var(--dash); border-radius: 18px; background: #fff; }
+html body .nom-modal-overlay .nom-mini-table { width: 100%; margin: 0; border-collapse: collapse; font-size: 13px; }
+html body .nom-modal-overlay .nom-mini-table th { position: sticky; top: 0; padding: 11px 10px; border: 0; color: var(--light); background: var(--ink); font-size: 11px; font-weight: 900; text-align: left; text-transform: uppercase; white-space: nowrap; }
+html body .nom-modal-overlay .nom-mini-table td { padding: 10px; border: 0; border-bottom: 2px dashed var(--dash); color: var(--ink); background: none; font-weight: 700; vertical-align: top; overflow-wrap: anywhere; }
+html body .nom-modal-overlay .nom-mini-table tr:last-child td { border-bottom: 0; }
+html body .nom-modal-overlay .nom-mini-table td:first-child { color: var(--soft); white-space: nowrap; }
+html body .nom-modal-overlay .nom-amt { color: var(--soft); font-weight: 900; white-space: nowrap; }
+html body .nom-modal-overlay .nom-amt.add { color: var(--green); }
+html body .nom-modal-overlay .nom-amt.deduct { color: var(--bad); }
+html body .nom-modal-overlay .nom-payment-list-mobile { display: none; }
+html body .nom-modal-overlay .nom-payment-card { display: grid; gap: 8px; padding: 12px; border: 2px dashed var(--dash); border-radius: 18px; background: #fff; }
+html body .nom-modal-overlay .nom-payment-card :is(.nom-payment-card-head, .nom-payment-card-details) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+html body .nom-modal-overlay .nom-payment-card-details { padding: 9px 12px; border-radius: 14px; background: var(--paper); }
+html body .nom-modal-overlay .nom-payment-card div > div { display: flex; flex-direction: column; min-width: 0; }
+html body .nom-modal-overlay .nom-payment-card span { color: var(--soft); font-size: 10.5px; font-weight: 900; text-transform: uppercase; }
+html body .nom-modal-overlay .nom-payment-card :is(time, strong) { color: var(--ink); font-size: 13px; font-weight: 900; overflow-wrap: anywhere; }
+html body .nom-modal-overlay .nom-payment-card-head > div:last-child { align-items: flex-end; }
+html body .nom-modal-overlay .nom-payment-card-head strong { font: 400 16px/1.4 var(--display); }
+
+@container nomd (max-width: 620px) {
+  html body .nom-modal-overlay .nom-detail-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html body .nom-modal-overlay .nom-detail-stat:first-child { grid-column: 1 / -1; }
+  html body .nom-modal-overlay .nom-detail-stat strong { font-size: 18px; }
+  html body .nom-modal-overlay .nom-mini-table-wrap--payments { display: none; }
+  html body .nom-modal-overlay .nom-payment-list-mobile { display: grid; gap: 10px; }
+  html body .nom-modal-overlay .nom-mini-table-wrap { max-height: none; overflow: visible; border: 0; background: none; }
+  html body .nom-modal-overlay .nom-mini-table, html body .nom-modal-overlay .nom-mini-table tbody { display: block; }
+  html body .nom-modal-overlay .nom-mini-table thead { display: none; }
+  html body .nom-modal-overlay .nom-mini-table tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; margin-bottom: 9px; padding: 11px 13px; border: 2px dashed var(--dash); border-radius: 16px; background: #fff; }
+  html body .nom-modal-overlay .nom-mini-table td { padding: 0; border: 0; }
+  html body .nom-modal-overlay .nom-mini-table td:nth-child(1) { grid-area: 1 / 1; font-size: 11.5px; }
+  html body .nom-modal-overlay .nom-mini-table td:nth-child(2) { grid-area: 2 / 1; font-weight: 900; }
+  html body .nom-modal-overlay .nom-mini-table td:nth-child(3) { grid-area: 1 / 2 / span 2; align-self: center; text-align: right; }
+  html body .nom-modal-overlay .nom-mini-table td:nth-child(4) { grid-column: 1 / -1; color: var(--soft); font-size: 12px; }
 }
+@media (max-width: 767px) { html body .nom-modal-overlay { padding: var(--safe-modal-top, 16px) 12px var(--safe-modal-bottom, 16px); } }
+@media (max-width: 420px) { html body .nom-modal-overlay .nom-row2 { grid-template-columns: minmax(0, 1fr); } }
 
-.nom-cell-wrap.nom-cell-amount {
-  align-items: center;
-  justify-content: flex-start;
-}
-
-.nom-cell-wrap.nom-cell-right {
-  align-items: flex-end;
-  justify-content: flex-start;
-}
-
-.nom-cell-wrap strong {
-  display: flex;
-  align-items: center;
-  height: 32px;
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1;
-}
-
-.nom-cell-sub {
-  display: block;
-  height: 14px;
-  line-height: 14px;
-  font-size: 11px;
-  color: #71717a;
-  margin-top: 3px;
-  white-space: nowrap;
-}
-
-.nom-stepper-cell {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 3px;
-  width: 82px;
-  max-width: 82px;
-  height: 52px;
-  min-height: 52px;
-  margin: 0 auto;
-  box-sizing: border-box;
-}
-
-.nom-stepper-cell .num-stepper {
-  width: 100%;
-  max-width: 82px;
-  height: 32px;
-  border-radius: 8px;
-  background: #18181f;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  display: flex;
-  /* Centrado por flexbox en vez de line-height: así el número queda
-     verticalmente centrado sin depender de cuadrar alturas a mano. */
-  align-items: center;
-  overflow: hidden;
-  flex-shrink: 0;
-}
-
-.nom-stepper-cell .num-stepper-input {
-  font-size: 13px !important;
-  font-weight: 700 !important;
-  text-align: center !important;
-  color: #fff !important;
-  /* Los controles +/- solo ocupan el lado derecho (22px); este padding
-     compensa ese peso visual para que el número quede centrado en la caja
-     completa, no solo en el espacio que le queda al input. */
-  padding: 0 0 0 22px !important;
-  height: auto !important;
-  line-height: normal !important;
-  min-width: 0 !important;
-}
-
-.nom-stepper-cell .num-stepper-controls {
-  align-self: stretch;
-  width: 22px;
-  flex-shrink: 0;
-}
-
-.nom-stepper-cell .num-stepper-btn {
-  width: 22px;
-}
-
-.nom-stepper-cell small,
-.nom-stepper-hint {
-  display: block;
-  text-align: center;
-  width: 100%;
-  height: 14px;
-  line-height: 14px;
-  font-size: 11px;
-  font-weight: 600;
-  white-space: nowrap;
-  margin-top: 0;
-}
-
-.nom-net { color: #22c55e !important; font-weight: 800 !important; font-size: 15px !important; }
-.nom-tot-row td { font-weight: 700; border-top: 2px solid rgba(255, 255, 255, 0.1); border-bottom: 0; padding: 16px 10px; color: #fff; vertical-align: middle; }
-
-/* Sub-grid inferior */
-.nom-grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; align-items: start; }
-@media (max-width: 1050px) { .nom-grid3 { grid-template-columns: 1fr; } }
-.nom-mini-table { width: 100%; border-collapse: collapse; font-size: 12px; }
-.nom-mini-table th { text-align: left; color: #71717a; font-weight: 600; font-size: 11px; text-transform: uppercase; padding: 6px; border-bottom: 1px solid rgba(255,255,255,0.06); }
-.nom-mini-table td { padding: 8px 6px; border-bottom: 1px solid rgba(255,255,255,0.05); }
-.nom-pill { font-size: 11px; padding: 2px 8px; border-radius: 20px; font-weight: 600; cursor: pointer; }
-.nom-pill.pend { color: #eab308; background: rgba(234,179,8,0.15); }
-.nom-pill.done { color: #22c55e; background: rgba(34,197,94,0.15); }
-.nom-see { display: block; text-align: center; margin-top: 10px; color: #a1a1aa; font-size: 12px; cursor: pointer; }
-
-.nom-res-row { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 14px; }
-.nom-res-row.total { border-bottom: 0; border-top: 2px solid rgba(255,255,255,0.08); margin-top: 4px; padding-top: 12px; font-weight: 800; font-size: 16px; }
-.nom-res-row .k { color: #a1a1aa; }
-
-/* Modal */
-.nom-modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.75);
-  backdrop-filter: blur(6px);
-  z-index: 9999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  overflow: hidden;
-}
-.nom-modal-overlay--detail:not(.closing) .nom-modal{animation:fc-dialog-enter var(--motion-fast,180ms) var(--motion-enter,ease-out) both}
-.nom-modal-overlay--detail.closing{pointer-events:none;animation:fc-overlay-exit var(--motion-fast,180ms) var(--motion-exit,ease-in) both}
-.nom-modal-overlay--detail.closing .nom-modal{animation:fc-dialog-exit var(--motion-fast,180ms) var(--motion-exit,ease-in) both}
-
-/* The modal is the only scroll surface while payroll dialogs are open. */
-html:has(.nom-modal-overlay),
-body:has(.nom-modal-overlay) {
-  overflow: hidden !important;
-}
-
-body:has(.nom-modal-overlay) .app-main {
-  overflow: hidden !important;
-  scrollbar-width: none;
-}
-
-body:has(.nom-modal-overlay) .app-main::-webkit-scrollbar {
-  display: none;
-}
-
-.nom-modal {
-  width: 100%;
-  max-width: 480px;
-  max-height: min(90vh, 700px);
-  max-height: min(90dvh, 700px);
-  background: #141419;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 16px;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
-  margin: auto;
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-
-.nom-modal h3 {
-  font-size: 18px;
-  font-weight: 700;
-  margin: 0 0 14px;
-}
-
-.nom-modal-header {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: -20px -20px 16px;
-  padding: 18px 20px 14px;
-  border-radius: 16px 16px 0 0;
-  background: linear-gradient(135deg, rgba(225, 29, 42, 0.14) 0%, rgba(225, 29, 42, 0.02) 45%, transparent 70%);
-  border-bottom: 1px solid rgba(225, 29, 42, 0.18);
-}
-.nom-modal-header h3 { margin: 0; }
-.nom-modal-header-icon {
-  width: 34px;
-  height: 34px;
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  border-radius: 10px;
-  color: #fca5a5;
-  background: rgba(225, 29, 42, 0.15);
-}
-
-.nom-modal--period.nom-modal { border-color: rgba(250, 204, 21, 0.25); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(250, 204, 21, 0.06); }
-.nom-modal--period .nom-modal-header {
-  background: linear-gradient(135deg, rgba(250, 204, 21, 0.14) 0%, rgba(250, 204, 21, 0.02) 45%, transparent 70%);
-  border-bottom-color: rgba(250, 204, 21, 0.18);
-}
-.nom-modal--period .nom-modal-header-icon { color: #fde047; background: rgba(250, 204, 21, 0.15); }
-
-.nom-modal--advance.nom-modal { border-color: rgba(250, 204, 21, 0.25); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(250, 204, 21, 0.06); }
-.nom-modal--advance .nom-modal-header {
-  background: linear-gradient(135deg, rgba(250, 204, 21, 0.14) 0%, rgba(250, 204, 21, 0.02) 45%, transparent 70%);
-  border-bottom-color: rgba(250, 204, 21, 0.18);
-}
-.nom-modal--advance .nom-modal-header-icon { color: #fde047; background: rgba(250, 204, 21, 0.15); }
-
-.nom-modal--bonus.nom-modal { border-color: rgba(34, 197, 94, 0.25); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(34, 197, 94, 0.06); }
-.nom-modal--bonus .nom-modal-header {
-  background: linear-gradient(135deg, rgba(34, 197, 94, 0.14) 0%, rgba(34, 197, 94, 0.02) 45%, transparent 70%);
-  border-bottom-color: rgba(34, 197, 94, 0.18);
-}
-.nom-modal--bonus .nom-modal-header-icon { color: #86efac; background: rgba(34, 197, 94, 0.15); }
-
-.nom-modal--payment.nom-modal { border-color: rgba(250, 204, 21, 0.3); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(250, 204, 21, 0.08); }
-.nom-modal--payment .nom-modal-header {
-  background: linear-gradient(135deg, rgba(250, 204, 21, 0.16) 0%, rgba(250, 204, 21, 0.02) 45%, transparent 70%);
-  border-bottom-color: rgba(250, 204, 21, 0.2);
-}
-.nom-modal--payment .nom-modal-header-icon { color: #fde047; background: rgba(250, 204, 21, 0.18); }
-
-.nom-field {
-  margin-bottom: 12px;
-  min-width: 0;
-}
-
-.nom-field label {
-  display: block;
-  font-size: 12px;
-  color: #a1a1aa;
-  margin-bottom: 5px;
-}
-
-.nom-field-help {
-  display: block;
-  margin-top: 5px;
-  color: #71717a;
-  font-size: 11px;
-  line-height: 1.35;
-}
-.nom-payment-fill {
-  display: block;
-  margin-top: 5px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: #f4c77d;
-  font: inherit;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.nom-payment-fill:disabled { opacity: .45; cursor: not-allowed; }
-.nom-payment-reference {
-  display: block;
-  margin-top: 5px;
-  color: #a1a1aa;
-  font-size: 11px;
-}
-
-.nom-field > input,
-.nom-field > select {
-  width: 100%;
-  font-size: 14px;
-  box-sizing: border-box;
-}
-.nom-field > .fc-date-field-shell { width: 100%; }
-
-.nom-field .num-stepper {
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.nom-row2 {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 12px;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.nom-row2 > .nom-field {
-  min-width: 0;
-}
-
-.nom-modal-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-  margin-top: 16px;
-  flex-shrink: 0;
-}
-
-.nom-settlement-total {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin: 2px 0 14px;
-  padding: 12px 14px;
-  border: 1px solid rgba(34, 197, 94, 0.2);
-  border-radius: 12px;
-  background: rgba(34, 197, 94, 0.06);
-}
-.nom-settlement-total strong { color: #4ade80; font-size: 15px; }
-.nom-settlement-total span { color: #a1a1aa; font-size: 12px; }
-.nom-settlement-balance { display: flex; flex-direction: column; gap: 4px; margin: -4px 0 2px; font-size: 12px; color: #a1a1aa; }
-.nom-settlement-balance strong { color: #e4e4e7; font-weight: 750; }
-.nom-settlement-warn { color: #fca5a5; font-weight: 650; }
-.nom-src-list { display: flex; flex-direction: column; gap: 10px; margin: 12px 0 6px; }
-.nom-src-row { padding: 10px; border: 1px solid rgba(255,255,255,.08); border-radius: 11px; background: rgba(255,255,255,.02); }
-.nom-src-grid { display: grid; grid-template-columns: 1.4fr 1fr auto; gap: 10px; align-items: end; }
-.nom-src-grid .nom-field { margin: 0; }
-.nom-src-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; font-size: 11px; color: #9ca3af; flex-wrap: wrap; }
-.nom-src-actions { display: inline-flex; gap: 10px; margin-left: auto; }
-.nom-src-link, .nom-src-remove { background: none; border: 0; padding: 0; font: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }
-.nom-src-link { color: #60a5fa; }
-.nom-src-remove { color: #f87171; }
-.nom-src-add { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; padding: 7px 11px; color: #86efac; background: rgba(34,197,94,.1); border: 1px solid rgba(34,197,94,.28); border-radius: 9px; font: inherit; font-size: 12px; font-weight: 750; cursor: pointer; }
-.nom-src-add:hover { background: rgba(34,197,94,.18); }
-.nom-src-summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 4px 0 10px; padding: 10px 13px; border: 1px solid rgba(255,255,255,.1); border-radius: 11px; font-size: 12.5px; color: #cbd5e1; }
-.nom-src-summary strong { color: #fff; }
-.nom-src-summary.ok { border-color: rgba(34,197,94,.4); background: rgba(34,197,94,.08); color: #86efac; }
-@media (max-width: 560px) { .nom-src-grid { grid-template-columns: 1fr 1fr; } }
-
-.nom-cancel {
-  background: #1c1c22;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #d4d4d8;
-  border-radius: 12px;
-  padding: 11px 18px;
-  font-size: 14px;
-  cursor: pointer;
-}
-
-@media (max-width: 767px) {
-  .nom-page .page-header { display: block; }
-  .nom-title-row { justify-content: flex-start; gap: 8px; }
-  .nom-title-row .page-title { flex: 1 1 auto; gap: 8px; font-size: clamp(19px, 5.8vw, 24px); white-space: nowrap; }
-  .nom-title-row .page-title-icon { flex: 0 0 auto; width: 20px; height: 20px; }
-  .nom-title-row .nom-ghost { flex: 0 0 auto; gap: 5px; padding: 7px 9px; font-size: 11px; white-space: nowrap; }
-  .nom-help-popover { right: -2px; width: min(340px, calc(100vw - 34px)); }
-  .nom-help-label-desktop { display: none; }
-  .nom-help-label-mobile { display: inline; }
-  .nom-subtitle-desktop { display: none; }
-  .nom-subtitle-mobile { display: block; margin-top: 5px; font-size: 13px; line-height: 1.3; white-space: nowrap; }
-  .nom-card-subtitle-desktop { display: none; }
-  .nom-card-head .nom-card-subtitle-mobile { display: block; margin-top: 3px; font-size: 11px; line-height: 1.3; }
-  .nom-modal-overlay { align-items: flex-end; padding: 6px; }
-  .nom-modal {
-    max-width: none;
-    max-height: calc(100dvh - 12px);
-    overflow-y: auto;
-    padding: 18px 16px;
-    border-radius: 18px 18px 10px 10px;
-  }
-  .nom-modal-header {
-    margin: -18px -16px 14px;
-    padding: 16px 16px 12px;
-    border-radius: 18px 18px 0 0;
-  }
-  .nom-row2 { grid-template-columns: 1fr; gap: 0; }
-  .nom-modal-actions {
-    position: sticky;
-    bottom: -18px;
-    z-index: 2;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-    margin: 16px -16px -18px;
-    padding: 14px 16px;
-    background: #141419;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-  }
-  .nom-modal-actions button { width: 100%; min-height: 44px; }
-}
-.nom-period-actions{margin-left:auto;display:inline-flex;align-items:center}.nom-period-delete{display:grid;place-items:center;width:28px;height:28px;border:1px solid #7f1d1d;border-radius:7px;color:#f87171;background:#450a0a;cursor:pointer}.nom-period-delete:hover{background:#7f1d1d;color:#fff}
-
-/* Las tarjetas de personal y períodos se reacomodan en filas para evitar
-   que el contenido obligue a usar desplazamiento horizontal. */
-.nom-periods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;overflow:visible;padding-bottom:0}
-.nom-period{width:auto;min-width:0;box-sizing:border-box}
-
-/* Tarjetas de saldo inspiradas en el panel de nómina de PandaBarber. */
-.nom-employee-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
-.nom-employee-card{display:flex;min-width:0;flex-direction:column;gap:14px;padding:20px;border:1px solid rgba(212,175,55,.2);border-radius:22px;background:linear-gradient(160deg,rgba(26,26,30,.97) 0%,rgba(17,17,20,.99) 100%);box-shadow:0 14px 30px -12px rgba(0,0,0,.58);transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease}
-.nom-employee-card:hover{transform:translateY(-2px);border-color:rgba(212,175,55,.38);box-shadow:0 18px 34px -12px rgba(0,0,0,.68),0 0 20px -8px rgba(212,175,55,.12)}
-.nom-employee-card--delivery{border-color:rgba(74,163,255,.24)}
-.nom-employee-card--delivery:hover{border-color:rgba(74,163,255,.42);box-shadow:0 18px 34px -12px rgba(0,0,0,.68),0 0 20px -8px rgba(74,163,255,.14)}
-.nom-employee-card-head,.nom-employee-identity,.nom-employee-balance-head{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
-.nom-employee-identity{justify-content:flex-start;flex:1}
-.nom-employee-avatar{display:grid;width:46px;height:46px;flex:0 0 46px;place-items:center;border:1.5px solid rgba(212,175,55,.38);border-radius:14px;background:rgba(212,175,55,.1);box-shadow:0 0 14px rgba(212,175,55,.1);color:#f1c75b;font-size:15px;font-weight:900}
-.nom-employee-card--delivery .nom-employee-avatar{border-color:rgba(74,163,255,.4);background:rgba(74,163,255,.1);box-shadow:0 0 14px rgba(74,163,255,.1);color:#78bdff}
-.nom-employee-avatar img{width:100%;height:100%;border-radius:inherit;object-fit:cover}
-.nom-employee-name-wrap{display:flex;min-width:0;flex-direction:column;gap:2px}
-.nom-employee-name-wrap strong{overflow:hidden;color:#fff;font-size:15px;font-weight:850;letter-spacing:-.25px;text-overflow:ellipsis;white-space:nowrap}
-.nom-employee-name-wrap>span{overflow:hidden;color:#c8a951;font-size:11px;font-weight:800;letter-spacing:.45px;text-overflow:ellipsis;text-transform:uppercase;white-space:nowrap}
-.nom-employee-card--delivery .nom-employee-name-wrap>span{color:#78bdff}
-.nom-employee-role{flex:0 0 auto;padding:4px 9px;border:1px solid rgba(34,197,94,.16);border-radius:999px;background:rgba(34,197,94,.12);color:#22c55e;font-size:11px;font-weight:850;white-space:nowrap}
-.nom-employee-role--delivery{border-color:rgba(74,163,255,.2);background:rgba(74,163,255,.12);color:#78bdff}
-.nom-employee-due{flex:0 0 auto;padding:6px 10px;border:1px solid rgba(212,175,55,.3);border-radius:999px;background:rgba(212,175,55,.1);color:#e3c56c;font-size:11px;font-weight:850;white-space:nowrap}
-.nom-employee-due--paid{border-color:rgba(34,197,94,.22);background:rgba(34,197,94,.1);color:#22c55e}
-.nom-employee-balance{display:flex;flex-direction:column;gap:10px;padding:15px;border:1px solid rgba(212,175,55,.23);border-radius:18px;background:linear-gradient(135deg,rgba(212,175,55,.085),rgba(212,175,55,.018))}
-.nom-employee-balance--negative{border-color:rgba(255,69,58,.24);background:linear-gradient(135deg,rgba(255,69,58,.085),rgba(255,69,58,.018))}
-.nom-employee-balance-head{align-items:flex-end;flex-wrap:wrap}
-.nom-employee-balance-head>div{display:flex;min-width:0;flex-direction:column;gap:3px}
-.nom-employee-eyebrow{color:#a5a5ad;font-size:11px;font-weight:900;letter-spacing:.65px;text-transform:uppercase}
-.nom-employee-balance-head>div>strong{color:#32d74b;font-size:22px;font-weight:950;letter-spacing:-.55px;line-height:1.2;overflow-wrap:anywhere}
-.nom-employee-balance--negative .nom-employee-balance-head>div>strong{color:#ff6961}
-.nom-employee-usd{flex:0 0 auto;padding:5px 9px;border:1px solid rgba(212,175,55,.25);border-radius:9px;background:rgba(212,175,55,.1);color:#e3c56c;font-size:11px;font-weight:850;white-space:nowrap}
-.nom-employee-balance--negative .nom-employee-usd{border-color:rgba(255,69,58,.22);background:rgba(255,69,58,.08);color:#ff827c}
-.nom-employee-totals{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding-top:10px;border-top:1px solid rgba(255,255,255,.07)}
-.nom-employee-totals>div{display:flex;min-width:0;flex-direction:column;gap:4px;padding:9px 10px;border:1px solid rgba(255,255,255,.045);border-radius:11px;background:rgba(255,255,255,.025)}
-.nom-employee-total-label{display:flex;align-items:center;gap:4px;color:#a1a1aa;font-size:11px;font-weight:750;white-space:nowrap}
-.nom-trend{font-size:12px;font-weight:900;line-height:1}
-.nom-trend--up{color:#32d74b}.nom-trend--down{color:#ff6961}
-.nom-employee-totals>div>strong{min-width:0;color:#fff;font-size:12px;font-weight:900;line-height:1.25;overflow-wrap:anywhere;word-break:normal}
-.nom-employee-totals>div>strong.nom-employee-deduction{color:#ff6961}
-.nom-employee-meta{color:#a1a1aa;font-size:11px;font-weight:650}
-.nom-employee-meta span{padding:0 3px;color:#606068}
-.nom-employee-payment-methods{display:flex;flex-direction:column;gap:7px}
-.nom-employee-payment-methods>div{display:flex;flex-wrap:wrap;gap:6px}
-.nom-employee-payment-chip{display:flex;width:100%;max-width:100%;align-items:center;justify-content:space-between;gap:10px;padding:7px 9px;border:1px solid rgba(255,255,255,.08);border-radius:9px;background:rgba(255,255,255,.035);font-size:11px}
-.nom-employee-payment-chip>span{min-width:0;color:#a1a1aa;overflow-wrap:anywhere;word-break:normal}
-.nom-employee-payment-chip>strong{color:#22c55e;font-size:11px;font-weight:850;white-space:nowrap}
-.nom-employee-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:auto;padding-top:2px}
-.nom-employee-action,.nom-employee-pay{display:inline-flex;min-width:0;min-height:42px;align-items:center;justify-content:center;gap:6px;padding:9px 10px;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:rgba(255,255,255,.045);color:#e4e4e7;font-size:12px;font-weight:750;cursor:pointer;transition:background .15s ease,border-color .15s ease,transform .15s ease}
-.nom-employee-action:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.09)}
-.nom-employee-action--discount{border-color:rgba(255,105,97,.17);color:#ff827c}
-.nom-employee-action--discount:hover{border-color:rgba(255,105,97,.35);background:rgba(255,69,58,.1)}
-.nom-employee-action--detail{grid-column:1/-1;justify-content:center;padding-inline:10px;border-color:rgba(212,175,55,.18);background:rgba(212,175,55,.045);color:#e3c56c}
-.nom-employee-action--detail span{color:#c8a951;font-size:16px}
-.nom-employee-pay{grid-column:1/-1;min-height:46px;border-color:transparent;background:#e11d2a;box-shadow:0 5px 16px rgba(225,29,42,.2);color:#fff;font-size:13px;font-weight:900}
-.nom-employee-pay:not(:disabled):hover{transform:translateY(-1px);background:#f01f2e;box-shadow:0 7px 20px rgba(225,29,42,.28)}
-.nom-employee-pay:disabled{border-color:rgba(255,255,255,.07);background:rgba(255,255,255,.035);box-shadow:none;color:#777780;cursor:default}
-@media(max-width:1150px){.nom-employee-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:650px){.nom-employee-grid{grid-template-columns:minmax(0,1fr);gap:11px}.nom-employee-card{padding:16px;border-radius:18px}.nom-employee-balance-head>div>strong{font-size:21px}}
-
-/* Ajustes de liquidación: entrada simple y referencia BCV separada. */
-.nom-adjust-cell{display:inline-flex;flex-direction:column;align-items:center;gap:7px;width:92px;max-width:92px;margin:0 auto;box-sizing:border-box}
-.nom-adjust-input{width:92px;height:34px;box-sizing:border-box;padding:0 8px;color:#fff;background:#18181f;border:1px solid rgba(255,255,255,.12);border-radius:8px;font:inherit;font-size:13px;font-weight:700;text-align:center}
-.nom-adjust-input:focus{outline:none;border-color:rgba(227,27,43,.75);box-shadow:0 0 0 3px rgba(227,27,43,.12)}
-.nom-adjust-input::-webkit-inner-spin-button,.nom-adjust-input::-webkit-outer-spin-button{margin:0;-webkit-appearance:none}
-.nom-adjust-input[type=number]{-moz-appearance:textfield}
-.nom-bs-ref{display:block;min-height:14px;color:#71717a;font-size:11px;font-weight:650;line-height:14px;white-space:nowrap}
-.nom-bs-ref--green{color:#22c55e}
-
-/* Tarjetas de personal clicables + su modal de detalle */
-.nom-period--clickable{position:relative;font:inherit;appearance:none;-webkit-appearance:none;transition:border-color .15s ease,background .15s ease,transform .15s ease}
-.nom-period--clickable:hover{border-color:rgba(225,29,42,.4);background:#1b1b22;transform:translateY(-1px)}
-.nom-period--clickable:focus-visible{outline:2px solid rgba(225,29,42,.7);outline-offset:2px}
-.nom-period-more{display:block;margin-top:9px;color:#8a8a94;font-size:11px;font-weight:700}
-.nom-period--clickable:hover .nom-period-more{color:#fca5a5}
-
-.nom-modal--detail.nom-modal{max-width:560px}
-.nom-modal--detail .nom-modal-header h3{font-size:17px}
-.nom-detail-close{margin-left:auto;display:grid;place-items:center;width:32px;height:32px;flex-shrink:0;border:1px solid rgba(255,255,255,.1);border-radius:9px;background:rgba(255,255,255,.04);color:#a1a1aa;cursor:pointer}
-.nom-detail-close:hover{color:#fff;background:rgba(255,255,255,.09)}
-.nom-detail-summary{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
-.nom-detail-stat{flex:1 1 130px;min-width:0;padding:11px 13px;background:#17171d;border:1px solid rgba(255,255,255,.07);border-radius:11px}
-.nom-detail-stat>span{display:block;color:#8a8a94;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
-.nom-detail-stat>strong{display:block;margin-top:4px;color:#22c55e;font-size:19px;font-weight:800;letter-spacing:-.02em}
-.nom-detail-stat>strong.nom-neg{color:#f87171}
-.nom-detail-stat>small{color:#71717a;font-size:11px;font-weight:600}
-.nom-detail-section{margin-top:16px}
-.nom-detail-section h4{display:flex;align-items:center;gap:8px;margin:0 0 8px;color:#e4e4e7;font-size:12px;font-weight:750}
-.nom-detail-section h4>span{padding:2px 8px;color:#a1a1aa;background:rgba(255,255,255,.06);border-radius:999px;font-size:11px;font-weight:700}
-.nom-detail-section h4 .nom-detail-section-title{min-width:0;padding:0;background:transparent;border:0;border-radius:0;color:#e4e4e7;font-size:inherit;font-weight:inherit;white-space:nowrap}
-.nom-detail-month-picker{position:relative;flex:0 0 auto;margin-left:auto;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important}
-.nom-detail-month-trigger{display:inline-flex;max-width:100%;min-height:36px;align-items:center;gap:6px;padding:0 9px;border:1px solid rgba(255,77,61,.28);border-radius:10px;background:linear-gradient(145deg,rgba(227,27,43,.12),rgba(25,25,29,.98));color:#f4f4f5;font:inherit;font-size:11px;font-weight:700;line-height:1;cursor:pointer;white-space:nowrap;transition:border-color .16s ease,background .16s ease,color .16s ease}
-.nom-detail-month-trigger:hover,.nom-detail-month-trigger[aria-expanded="true"]{border-color:rgba(255,77,61,.62);background:linear-gradient(145deg,rgba(227,27,43,.2),rgba(30,30,34,.98));color:#fff}
-.nom-detail-month-trigger:focus-visible,.nom-detail-month-year button:focus-visible,.nom-detail-month-grid button:focus-visible{outline:2px solid #ff4d3d;outline-offset:2px}
-.nom-detail-month-trigger>svg:first-child{color:#ff777e;flex:0 0 auto}
-.nom-detail-month-trigger>svg:last-child{color:#a1a1aa;flex:0 0 auto}
-.nom-detail-month-popover{position:absolute;z-index:100000;top:calc(100% + 8px);right:0;width:min(264px,calc(100vw - 44px));padding:12px;border:1px solid rgba(255,77,61,.28);border-radius:14px;background:linear-gradient(150deg,#21191b,#151518 72%);box-shadow:0 18px 45px rgba(0,0,0,.6),0 0 22px rgba(227,27,43,.1);animation:nom-help-enter .16s ease-out both}
-.nom-detail-month-year{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.nom-detail-month-year strong{color:#fff;font-size:14px;font-weight:800}
-.nom-detail-month-year button{display:grid;place-items:center;width:32px;height:30px;border:1px solid rgba(255,255,255,.08);border-radius:8px;background:rgba(255,255,255,.035);color:#d4d4d8;cursor:pointer}
-.nom-detail-month-year button:hover:not(:disabled){border-color:rgba(255,77,61,.4);background:rgba(227,27,43,.12);color:#ff858b}
-.nom-detail-month-year button:disabled{opacity:.35;cursor:not-allowed}
-.nom-detail-month-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.nom-detail-month-grid button{min-width:0;min-height:36px;border:1px solid rgba(255,255,255,.07);border-radius:9px;background:rgba(255,255,255,.035);color:#c4c4cc;font:inherit;font-size:11px;font-weight:700;line-height:1;text-transform:capitalize;cursor:pointer;transition:background .14s ease,border-color .14s ease,color .14s ease}
-.nom-detail-month-grid button:hover{border-color:rgba(255,77,61,.4);background:rgba(227,27,43,.12);color:#fff}
-.nom-detail-month-grid button.is-selected{border-color:#e31b2b;background:linear-gradient(135deg,#e31b2b,#b91024);color:#fff;box-shadow:0 5px 14px rgba(227,27,43,.22)}
-.nom-modal--detail .nom-mini-table-wrap{width:100%;max-width:100%;min-width:0;overflow-x:hidden}
-.nom-modal--detail .nom-mini-table{width:100%;max-width:100%;min-width:0;table-layout:fixed}
-.nom-modal--detail .nom-mini-table th,.nom-modal--detail .nom-mini-table td{min-width:0;overflow-wrap:anywhere;word-break:break-word}
-.nom-modal--detail .nom-mini-table--payments{table-layout:fixed}
-.nom-mini-table--payments .nom-payment-col--date{width:26%}
-.nom-mini-table--payments .nom-payment-col--amount{width:24%}
-.nom-mini-table--payments .nom-payment-col--account{width:24%}
-.nom-mini-table--payments .nom-payment-col--reference{width:26%}
-.nom-modal--detail .nom-mini-table--payments td:first-child{white-space:nowrap;overflow-wrap:normal;word-break:normal}
-.nom-modal--detail .nom-mini-table--payments td:nth-child(2){overflow-wrap:normal;word-break:normal}
-.nom-modal--detail .nom-mini-table--payments th:last-child{white-space:nowrap;overflow-wrap:normal;word-break:normal}
-.nom-modal--detail .nom-mini-table--payments td:last-child{overflow-wrap:anywhere;word-break:normal}
-.nom-payment-list-mobile{display:none}
-.nom-payment-card{padding:11px;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:rgba(255,255,255,.025)}
-.nom-payment-card-head,.nom-payment-card-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.nom-payment-card-head>div,.nom-payment-card-details>div{display:flex;min-width:0;flex-direction:column;gap:4px}
-.nom-payment-card-head>div>span,.nom-payment-card-details>div>span{color:#92929b;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
-.nom-payment-card-head time{color:#f4f4f5;font-size:13px;font-weight:750;white-space:nowrap}
-.nom-payment-card-head strong{color:#34d16a;font-size:14px;font-weight:850;overflow-wrap:anywhere}
-.nom-payment-card-details{margin-top:10px;padding-top:9px;border-top:1px solid rgba(255,255,255,.07)}
-.nom-payment-card-details strong{color:#d4d4d8;font-size:11px;font-weight:650;overflow-wrap:anywhere}
-.nom-detail-empty{margin:0;padding:12px;color:#71717a;background:rgba(255,255,255,.02);border:1px dashed rgba(255,255,255,.09);border-radius:9px;font-size:11.5px}
-.nom-detail-hint{margin:8px 0 0;color:#71717a;font-size:11px;line-height:1.45}
-.nom-mini-table tfoot td{padding:9px 6px;color:#d4d4d8;font-weight:750;border-top:1px solid rgba(255,255,255,.12)}
-.nom-neg{color:#f87171}
-.nom-chip{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:750;white-space:nowrap}
-.nom-chip--pending{color:#fbbf24;background:rgba(250,204,21,.12)}
-.nom-chip--paid{color:#22c55e;background:rgba(34,197,94,.12)}
-.nom-detail-pay{width:100%;margin-top:12px;justify-content:center}
-.nom-detail-pay:disabled{opacity:.6;cursor:not-allowed}
-
-@media(max-width:560px){.nom-modal--detail .nom-mini-table th,.nom-modal--detail .nom-mini-table td{padding:7px 4px;font-size:11px}.nom-modal--detail .nom-mini-table th{font-size:11px}.nom-modal--detail .nom-mini-table-wrap--payments{display:none}.nom-modal--detail .nom-payment-list-mobile{display:grid;gap:8px}}
-@media(max-width:360px){.nom-detail-section h4{gap:5px;font-size:11px}.nom-detail-month-trigger{gap:4px;padding-inline:7px;font-size:11px}}
-
-.nom-employee-name-wrap strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; white-space: normal; overflow-wrap: anywhere; }
-
-/* ===== Nómina: montos completos y tarjetas más ordenadas ===== */
-.admin-app .management-workspace--payroll .nom-employee-card .nom-employee-totals { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
-.admin-app .management-workspace--payroll .nom-employee-card .nom-employee-totals > div { display: flex; flex-direction: row; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 8px; }
-.admin-app .management-workspace--payroll .nom-employee-card .nom-employee-totals strong { margin: 0 0 0 auto; font-size: 15px; white-space: nowrap; }
-.admin-app .management-workspace--payroll .nom-employee-card .nom-employee-actions .nom-employee-action { min-height: 44px; font-size: 13.5px; }
-.admin-app .management-workspace--payroll .nom-employee-card .nom-employee-pay { grid-column: 1 / -1; order: -1; min-height: 50px; font-size: 15px; }
-.admin-app .management-workspace--payroll .nom-employee-card .nom-employee-action--detail { grid-column: 1 / -1; }
-body .nom-modal-overlay .nom-modal { box-sizing: border-box; max-width: 100%; overflow-x: hidden; }
-body .nom-modal-overlay .nom-modal .nom-field { min-width: 0; }
-body .nom-modal-overlay .nom-modal .nom-field > label { color: #e4e4e7; font-size: 13.5px; font-weight: 700; }
-body .nom-modal-overlay .nom-modal .nom-field :is(input, textarea) { box-sizing: border-box; width: 100%; min-width: 0; font-size: 16px; }
-body .nom-modal-overlay .nom-modal .nom-modal-actions > button { justify-content: center; min-height: 48px; }
-@media (max-width: 520px) { body .nom-modal-overlay .nom-modal .nom-row2 { grid-template-columns: minmax(0, 1fr); } }
-/* Teléfonos angostos (o con la letra agrandada): nada se sale ni se parte. */
-@media (max-width: 389px) {
-  .admin-app .management-workspace--payroll .nom-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; width: 100%; min-width: 0; }
-  .admin-app .management-workspace--payroll .nom-title-row .page-title { min-width: 0; margin: 0; }
-  .admin-app .management-workspace--payroll .nom-card { padding-inline: 10px; }
-  .admin-app .management-workspace--payroll .nom-employee-card { padding-inline: 10px; }
-  .admin-app .management-workspace--payroll .nom-employee-card > div:has(> .nom-employee-identity) { flex-wrap: wrap; gap: 8px; }
-  .admin-app .management-workspace--payroll .nom-employee-card .nom-employee-identity { flex: 1 1 180px; min-width: 0; }
-  .admin-app .management-workspace--payroll .nom-employee-card .nom-employee-name-wrap { min-width: 0; }
-  .admin-app .management-workspace--payroll .nom-employee-card .nom-employee-name-wrap :is(strong, span) { overflow-wrap: normal; word-break: normal; }
-}
+@keyframes nom-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
+@keyframes nom-deal { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .admin-app .nom-page *, html body .nom-modal-overlay * { animation: none !important; transition: none !important; } }
+@container nom (max-width: 480px) { .admin-app .nom-page .nom-art { display: none; } .admin-app .nom-page > .page-header .page-title { font-size: clamp(17px, 5.8cqi, 24px); } }

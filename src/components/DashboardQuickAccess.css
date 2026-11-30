@@ -21,7 +21,7 @@
 .db-quick-access-loading { display: flex; min-height: 100%; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 32px 20px; color: #fff; text-align: center; font-family: Archivo, system-ui, sans-serif; }
 .db-quick-access-loading img { width: 110px; height: auto; animation: dbQuickAccessBob 2.4s ease-in-out infinite; }
 .db-quick-access-loading strong { font: 400 21px/1.2 'Alfa Slab One', Rockwell, serif; }
-.db-quick-access-loading p { margin: 0; color: #C3B3AB; font-size: 14px; }
+.db-quick-access-loading p { margin: 0; color: #F4E7E0; font-size: 14px; }
 .db-quick-access-loading-track { position: relative; width: 112px; height: 4px; margin-top: 12px; overflow: hidden; border-radius: 9px; background: rgba(255,255,255,.1); }
 .db-quick-access-loading-track i { position: absolute; inset: 0 auto 0 0; width: 42%; border-radius: inherit; background: linear-gradient(90deg, #D9141E, #FFC21A); animation: dbQuickAccessProgress 1.25s ease-in-out infinite; }
 
@@ -52,3 +52,27 @@ body:has(.db-quick-access-overlay) .cart-sidebar.mobile-cart-open { z-index: 161
 @media (prefers-reduced-motion: reduce) {
   .db-quick-access-overlay, .db-quick-access-dialog, .db-quick-access-loading img, .db-quick-access-loading-track i { animation: none; }
 }
+
+/* Dentro del acceso directo, la ventana ya dice dónde estás: la pantalla no repite
+   su toldo, título ni foto. Solo quedan sus botones y los datos propios. */
+html body .db-quick-access-body.db-quick-access-body :is(.fin-page > .page-header .fin-head-actions) { flex: 1 1 auto; margin: 0 !important; }
+html body .db-quick-access-body.db-quick-access-body :is(.fin-page > .page-header > .fin-title-wrap, .fin-art, .cash-ops-title-wrap, .cmp-title-wrap, .gst-title-wrap, .gst-art, .nom-header-copy, .nom-art, .mas-title-wrap, .mas-art, .rep-title-wrap, .rep-art, .fidel-title-wrap, .fidel-art, .promo-title-wrap, .promo-art, .wa-title-wrap, .wa-art, .equipo-title-wrap, .equipo-art, .audit-page .page-title, .audit-page .page-subtitle, .audit-art) { display: none !important; }
+html body .db-quick-access-body.db-quick-access-body :is(.management-workspace-header, .mnu-page > .page-header, .mesas-page-header, .almacen-page-header, .rec-page > .page-header, .prod-header, .fin-page > .page-header, .cash-ops-header, .cmp-page > .page-header, .gst-page > .page-header, .nom-page > .page-header, .rep-page > .page-header, .fidel-page > .page-header, .promo-page > .page-header, .whatsapp-page > .page-header, .equipo-page > .equipo-hero, .audit-page > .page-header) { display: flex !important; flex-direction: row !important; flex-wrap: wrap !important; align-items: center !important; justify-content: flex-end !important; gap: 8px !important; min-height: 0 !important; height: auto !important; margin: 0 0 12px !important; padding: 0 !important; overflow: visible !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; }
+html body .db-quick-access-body.db-quick-access-body :is(.management-workspace-header, .mnu-page > .page-header, .mesas-page-header, .comandas-pulse, .cash-session-strip, .fin-page > .page-header, .cash-ops-header, .cmp-page > .page-header, .gst-page > .page-header, .nom-page > .page-header, .rec-page > .page-header, .prod-header, .almacen-page-header, .mas-page--credits > .page-header, .rep-page > .page-header, .fidel-page > .page-header, .promo-page > .page-header, .whatsapp-page > .page-header, .equipo-page > .equipo-hero, .audit-page > .page-header)::before,
+html body .db-quick-access-body.db-quick-access-body :is(.management-workspace-header, .mnu-page > .page-header, .mesas-page-header, .comandas-pulse, .cash-session-strip)::after { content: none !important; }
+html body .db-quick-access-body.db-quick-access-body :is(.inv-header, .mas-page--credits > .page-header),
+html body .db-quick-access-body.db-quick-access-body :is(.management-workspace-header, .mnu-page > .page-header) > div:first-child:not(.cmp-header-actions),
+html body .db-quick-access-body.db-quick-access-body :is(.menu-art, .mesas-art, .cli-art, .cash-ops-art, .cmp-art, .prod-art, .comandas-art, .alm-art, .rec-art, .cash-awning-brand, .comandas-pulse-icon),
+html body .db-quick-access-body.db-quick-access-body :is(.management-workspace-header, .mnu-page > .page-header, .mesas-page-header, .almacen-page-header, .rec-page > .page-header, .prod-header) > :is(img, [aria-hidden="true"]),
+html body .db-quick-access-body.db-quick-access-body :is(.mesas-page-header .page-title, #comandas-title) { display: none !important; }
+html body .db-quick-access-body.db-quick-access-body .mesas-page-header > .mesas-page-title-wrap { flex: 1 1 auto; min-width: 0; margin: 0 !important; }
+html body .db-quick-access-body.db-quick-access-body .mesas-page-header p { margin: 0 !important; color: #F4E7E0 !important; font-size: 13px !important; white-space: nowrap; }
+html body .db-quick-access-body.db-quick-access-body :is(.cmp-header-actions, .mnu-page > .page-header > div:last-child) { display: flex !important; flex: 1 1 auto; justify-content: flex-end; gap: 8px; margin: 0 !important; }
+html body .db-quick-access-body.db-quick-access-body :is(.comandas-pulse, .cash-session-strip) { margin-top: 0 !important; border: 1px solid #35241F !important; border-radius: 18px !important; background: #1A1210 !important; box-shadow: none !important; padding: 12px !important; }
+@media (max-width: 767px) {
+  html body .db-quick-access-body.db-quick-access-body :is(.btn-nuevo-cliente-red, .prod-new-batch-btn, .cash-refresh) { flex: 1 1 100%; width: 100% !important; }
+  html body .db-quick-access-body.db-quick-access-body :is(.cmp-header-actions, .mnu-page > .page-header > div:last-child) > button { flex: 1 1 0; min-width: 0; }
+}
+html body .db-quick-access-body.db-quick-access-body:not(#_) .cash-ops-header.cash-ops-header > .cash-refresh.cash-refresh { position: static !important; width: 100% !important; height: 44px !important; display: flex !important; align-items: center; justify-content: center; gap: 8px; border-radius: 999px !important; }
+html body .db-quick-access-body.db-quick-access-body:not(#_) .cash-ops-header.cash-ops-header > .cash-refresh.cash-refresh > .cash-refresh-label { display: inline !important; }
+html body .db-quick-access-body.db-quick-access-body:not(#_) .cash-ops-page .cash-ops-header.cash-ops-header > .cash-refresh.cash-refresh { inset: auto !important; flex: 1 1 100% !important; min-width: 0 !important; max-width: none !important; width: 100% !important; max-height: 44px !important; border-radius: 999px !important; }

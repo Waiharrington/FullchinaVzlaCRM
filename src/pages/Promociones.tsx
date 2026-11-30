@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
 import { supabase } from '../lib/supabase'
 import NumberStepper from '../components/NumberStepper'
-import { Plus, Trash2, Eye, EyeOff, Check, Tag, Lock, ChevronUp, ChevronDown, Gift, Bike, Package, PartyPopper, UtensilsCrossed, Flame, Star, Clock, DollarSign, CupSoda, Disc, Soup, CookingPot, Beef, Gem, Trophy } from 'lucide-react'
+import { Plus, Trash2, Eye, EyeOff, Check, Tag, Lock, ChevronUp, ChevronDown, Gift, Bike, Package, PartyPopper, UtensilsCrossed, Flame, Star, Clock, DollarSign, X, CupSoda, Disc, Soup, CookingPot, Beef, Gem, Trophy } from 'lucide-react'
 import './Promociones.css'
 import { useLiveDataRefresh } from '../lib/liveDataRefresh'
 import { confirmDialog, alertDialog } from '../components/ConfirmDialog'
@@ -208,12 +208,13 @@ export function Promociones() {
   if (loading) return <PageSkeleton screen="promociones" />
 
   return (
-    <div className="page promo-page animate-fade-in management-workspace management-workspace--promotions">
-      <header className="page-header management-workspace-header">
-        <div>
+    <div className="page promo-page animate-fade-in">
+      <header className="page-header">
+        <div className="promo-title-wrap">
           <h1 className="page-title"><Tag size={22} className="page-title-icon" /> Promociones</h1>
           <p className="page-subtitle">Cupones para tus promociones</p>
         </div>
+        <span className="promo-art" aria-hidden="true"><img src="/optimized/pedir-v2/platos/6472a0b8.webp" alt="" /><img src="/optimized/pedir-v2/caja.webp" alt="" /></span>
 
         <div className="promo-header-actions">
           <div className="promo-stats">
@@ -278,13 +279,14 @@ export function Promociones() {
         </div>
       )}
 
-      <p className="promo-footer-note"><Lock size={13} /> Toca una promoción para editarla. Las activas se usan en WhatsApp.</p>
+      <p className="promo-footer-note"><Lock size={13} /> Toca para editar. Las activas van a WhatsApp.</p>
 
       {showForm && createPortal(
         <div className={`promo-modal-overlay ${closingForm ? 'closing' : ''}`} onClick={() => closeForm()}>
           <div className="promo-form-modal animate-slide-up" onClick={e => e.stopPropagation()}>
             <div className="promo-form-header">
               <h3>{editing ? 'Editar promoción' : 'Nueva promoción'}</h3>
+              <button type="button" className="promo-form-close" aria-label="Cerrar ventana" onClick={() => closeForm()}><X size={20} /></button>
             </div>
 
             <div className="promo-form-content">

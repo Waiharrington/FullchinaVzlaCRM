@@ -521,14 +521,15 @@ export function RecetasReal() {
   const costPct = sel && cost != null && sel.salePrice > 0 ? (cost / sel.salePrice) * 100 : null
 
   return (
-    <div className="page rec-page animate-fade-in management-workspace management-workspace--recipes">
-      <header className="page-header management-workspace-header">
+    <div className="page rec-page animate-fade-in">
+      <header className="page-header">
         <div>
           <h1 className="page-title"><BookOpen size={22} className="page-title-icon" /> Recetas</h1>
           <p className="page-subtitle">
             Recetas para cada plato.
           </p>
         </div>
+        <span className="rec-art" aria-hidden="true"><img src="/optimized/pedir-v2/platos/41db2c04.webp" alt="" /><img src="/optimized/pedir-v2/caja.webp" alt="" /></span>
         <button
           className="rec-add-btn"
           onClick={() => { setNewRecipeProductId(''); setShowNewRecipe(true) }}
@@ -546,10 +547,10 @@ export function RecetasReal() {
       {error && <Toast type="error" message={error} onClose={() => setError('')} />}
       {notice && <Toast type="success" message={notice} onClose={() => setNotice('')} />}
 
-      {recipeView === 'platos' ? <div ref={recipeLayoutRef} className={`rec-layout management-workspace-content${mobileDetailOpen ? ' rec-layout--mobile-detail' : ''}`}>
+      {recipeView === 'platos' ? <div ref={recipeLayoutRef} className={`rec-layout${mobileDetailOpen ? ' rec-layout--mobile-detail' : ''}`}>
         {/* ============ Lista ============ */}
         <div
-          className="rec-panel management-workspace-panel"
+          className="rec-panel"
           style={isMobileLayout && mobileDetailOpen ? { display: 'none' } : undefined}
         >
           <div className="rec-search">
@@ -643,7 +644,7 @@ export function RecetasReal() {
 
         {/* ============ Detalle ============ */}
         <div
-          className="rec-panel management-workspace-panel"
+          className="rec-panel"
           style={isMobileLayout && !mobileDetailOpen ? { display: 'none' } : undefined}
         >
           {!sel ? (
@@ -792,7 +793,7 @@ export function RecetasReal() {
           )}
         </div>
       </div> : recipeView === 'porciones' ? (
-        <section className="rec-module-view management-workspace-content rec-portion-view">
+        <section className="rec-module-view rec-portion-view">
           <div className="rec-module-view-head">
             <div>
               <h2><span className="rec-portion-title-desktop">Recetas de porciones</span><span className="rec-portion-title-mobile">Porciones</span></h2>
@@ -803,7 +804,7 @@ export function RecetasReal() {
           {portions.length === 0 ? <div className="rec-empty-module"><EmptyState title="No hay recetas de porciones registradas" description="Ej.: pollo de 125 g." actionLabel="Crear receta de porción" onAction={openPortionForm} /></div> : <div className="rec-portion-list"><div className="rec-portion-header"><span>Porción</span><span>Ingrediente</span><span>Cantidad</span><span>Origen</span><span>Acciones</span></div>{portions.map(portion => <article className="rec-portion-row" key={portion.id}><strong>{portion.name}</strong><span>{portion.ingredientName || 'Ingrediente no encontrado'}</span><b>{portion.quantity} {portion.unitSymbol}</b><span className="rec-origin">Inventario</span><div className="rec-portion-actions"><button type="button" aria-label={`Editar ${portion.name}`} onClick={() => openEditPortion(portion)}><Pencil size={15} /></button><button type="button" aria-label={`Eliminar ${portion.name}`} onClick={() => void handleDeletePortion(portion)}><Trash2 size={15} /></button></div></article>)}</div>}
         </section>
       ) : (
-        <section className="rec-module-view management-workspace-content rec-staff-view">
+        <section className="rec-module-view rec-staff-view">
           <div className="rec-module-view-head">
             <div>
               <h2><span className="rec-staff-title-desktop">Alimentación del personal</span><span className="rec-staff-title-mobile">Comida del personal</span></h2>
@@ -1096,7 +1097,7 @@ export function RecetasReal() {
           <form className="rec-modal rec-staff-consume-modal" onClick={(e) => e.stopPropagation()} onSubmit={handleSubmitConsume}>
             <div className="rec-modal-header">
               <div className="rec-modal-header-icon"><Utensils size={18} /></div>
-              <h3>Registrar consumo de personal</h3>
+              <h3>Consumo del personal</h3>
             </div>
 
             <div className="rec-staff-modal-type-tabs">
@@ -1142,7 +1143,7 @@ export function RecetasReal() {
 
             <div className="rec-staff-servings-row">
               <label className="rec-form-label" style={{ marginTop: 0 }}>
-                <span>Número de personas / raciones servidas</span>
+                <span>Personas servidas</span>
                 <NumberStepper
                   value={String(consumeServings)}
                   min={1}

@@ -239,42 +239,43 @@ export function Nomina() {
   if (loading) return <PageSkeleton screen="nomina" />
 
   return (
-    <div className="page nom-page animate-fade-in management-workspace management-workspace--payroll">
-      <header className="page-header management-workspace-header">
+    <div className="page nom-page animate-fade-in">
+      <header className="page-header">
         <div className="nom-header-copy">
           <div className="nom-title-row">
             <h1 className="page-title"><Banknote size={22} className="page-title-icon" /> Nómina y Personal</h1>
-            <div className="nom-help-wrap">
-              <button
-                type="button"
-                className="nom-ghost nom-help-trigger"
-                aria-expanded={showPayrollHelp}
-                aria-controls="nom-payroll-help"
-                onClick={() => setShowPayrollHelp((open) => !open)}
-              >
-                <HelpCircle size={15} aria-hidden="true" />
-                <span className="nom-help-label-desktop">¿Cómo funciona?</span>
-                <span className="nom-help-label-mobile">¿Cómo?</span>
-              </button>
-              {showPayrollHelp && (
-                <div className="nom-help-popover" id="nom-payroll-help" role="region" aria-label="Cómo funciona Nómina">
-                  <div className="nom-help-popover-head">
-                    <span className="nom-help-popover-icon"><Banknote size={16} aria-hidden="true" /></span>
-                    <strong>Así funciona Nómina</strong>
-                    <button type="button" className="nom-help-close" aria-label="Cerrar ayuda" onClick={() => setShowPayrollHelp(false)}><X size={16} /></button>
-                  </div>
-                  <p>Saldo y movimientos de cada persona.</p>
-                  <ol>
-                    <li><span>1</span><span><b>Registra</b> salarios, bonos, descuentos o adelantos.</span></li>
-                    <li><span>2</span><span><b>Anota pagos</b> completos o parciales para actualizar el saldo.</span></li>
-                    <li><span>3</span><span><b>Revisa el detalle</b> de movimientos organizado por mes.</span></li>
-                  </ol>
-                </div>
-              )}
-            </div>
           </div>
           <p className="page-subtitle nom-subtitle-desktop">Pagos y saldos del equipo.</p>
           <p className="page-subtitle nom-subtitle-mobile">Pagos y saldos del equipo.</p>
+        </div>
+        <span className="nom-art" aria-hidden="true"><img src="/optimized/pedir-v2/platos/6472a0b8.webp" alt="" /><img src="/optimized/pedir-v2/caja.webp" alt="" /></span>
+        <div className="nom-help-wrap">
+          <button
+            type="button"
+            className="nom-ghost nom-help-trigger"
+            aria-expanded={showPayrollHelp}
+            aria-controls="nom-payroll-help"
+            onClick={() => setShowPayrollHelp((open) => !open)}
+          >
+            <HelpCircle size={15} aria-hidden="true" />
+            <span className="nom-help-label-desktop">¿Cómo funciona?</span>
+            <span className="nom-help-label-mobile">¿Cómo?</span>
+          </button>
+          {showPayrollHelp && (
+            <div className="nom-help-popover" id="nom-payroll-help" role="region" aria-label="Cómo funciona Nómina">
+              <div className="nom-help-popover-head">
+                <span className="nom-help-popover-icon"><Banknote size={16} aria-hidden="true" /></span>
+                <strong>Así funciona Nómina</strong>
+                <button type="button" className="nom-help-close" aria-label="Cerrar ayuda" onClick={() => setShowPayrollHelp(false)}><X size={16} /></button>
+              </div>
+              <p>Saldo y movimientos de cada persona.</p>
+              <ol>
+                <li><span>1</span><span><b>Registra</b> salarios, bonos, descuentos o adelantos.</span></li>
+                <li><span>2</span><span><b>Anota pagos</b> completos o parciales para actualizar el saldo.</span></li>
+                <li><span>3</span><span><b>Revisa el detalle</b> de movimientos organizado por mes.</span></li>
+              </ol>
+            </div>
+          )}
         </div>
       </header>
 
@@ -349,6 +350,7 @@ export function Nomina() {
             <div className="nom-modal-header">
               <div className="nom-modal-header-icon"><Banknote size={18} /></div>
               <h3>Nuevo adelanto</h3>
+              <button type="button" className="nom-detail-close" onClick={() => closeAdvance()} aria-label="Cerrar"><X size={18} /></button>
             </div>
             <div className="nom-field"><label>Empleado *</label><StyledSelect value={advEmp} onChange={(e) => setAdvEmp(e.target.value)} required><option value="">Seleccionar...</option>{activeEmployees.map((e) => <option key={e.id} value={e.id}>{e.fullName}</option>)}</StyledSelect></div>
             <div className="nom-field"><label>Cuenta de salida *</label><StyledSelect value={advAccount} onChange={(e) => { const account = activeAccounts.find((item) => item.id === e.target.value); setAdvAccount(e.target.value); setAdvRate(account?.currency === 'VES' ? String(bcvRate || '') : '') }} required><option value="">Seleccionar cuenta...</option>{activeAccounts.map((account) => <option key={account.id} value={account.id}>{account.name} · {account.currency === 'VES' ? 'Bs' : 'USD'}</option>)}</StyledSelect><small className="nom-field-help">El adelanto se descuenta inmediatamente de esta cuenta y queda pendiente de descontar en nómina.</small></div>
@@ -367,7 +369,8 @@ export function Nomina() {
         <div className="nom-modal-overlay" onClick={() => setAdjustmentModal(null)}>
           <form className="nom-modal nom-modal--bonus" onClick={(event) => event.stopPropagation()} onSubmit={submitAdjustment}>
             <div className="nom-modal-header"><div className="nom-modal-header-icon">{adjustmentModal.type === 'bonus' ? <Gift size={18} /> : adjustmentModal.type === 'salary' ? <Banknote size={18} /> : <Hourglass size={18} />}</div>
-              <h3>{adjustmentModal.type === 'salary' ? 'Añadir salario' : adjustmentModal.type === 'bonus' ? 'Añadir bono' : 'Registrar descuento'}</h3></div>
+              <h3>{adjustmentModal.type === 'salary' ? 'Añadir salario' : adjustmentModal.type === 'bonus' ? 'Añadir bono' : 'Registrar descuento'}</h3>
+              <button type="button" className="nom-detail-close" onClick={() => setAdjustmentModal(null)} aria-label="Cerrar"><X size={18} /></button></div>
             <p className="nom-history-note">{adjustmentModal.employee.fullName} · Este movimiento se suma al historial del mes y actualiza el saldo acumulado.</p>
             <div className="nom-row2"><div className="nom-field"><label>Monto (USD) *</label><NumberStepper step={0.01} min={0.01} value={adjustmentModal.amount} onChange={(value) => setAdjustmentModal((current) => current ? { ...current, amount: value } : current)} required /></div><div className="nom-field"><label>Fecha *</label><DateField value={adjustmentModal.date} onChange={(date) => setAdjustmentModal((current) => current ? { ...current, date } : current)} required /></div></div>
             <div className="nom-field"><label>{adjustmentModal.type === 'discount' ? 'Motivo del descuento' : 'Descripción'}</label><input value={adjustmentModal.description} onChange={(event) => setAdjustmentModal((current) => current ? { ...current, description: event.target.value } : current)} placeholder={adjustmentModal.type === 'salary' ? 'Ej. Salario semanal' : adjustmentModal.type === 'bonus' ? 'Ej. Bono de producción' : 'Ej. Ausencia, corrección'} /></div>
@@ -381,6 +384,7 @@ export function Nomina() {
             <div className="nom-modal-header">
               <div className="nom-modal-header-icon"><Banknote size={18} /></div>
               <h3>Registrar pago directo</h3>
+              <button type="button" className="nom-detail-close" onClick={() => closePayment()} aria-label="Cerrar"><X size={18} /></button>
             </div>
             <div className="nom-field"><label>Empleado *</label><StyledSelect value={payEmp} onChange={(e) => setPayEmp(e.target.value)} required><option value="">Seleccionar...</option>{activeEmployees.map((e) => <option key={e.id} value={e.id}>{e.fullName} — {e.position || 'Empleado'}</option>)}</StyledSelect></div>
             <p className="nom-history-note">Saldo pendiente: {formatUsd(Math.max(0, payrollBalanceByEmployee.get(payEmp) ?? 0))}. Puedes registrar un abono y el resto seguirá pendiente.</p>
@@ -388,7 +392,7 @@ export function Nomina() {
               <div className="nom-field"><label>Monto {selectedPayAccount?.currency === 'VES' ? '(Bs)' : '($)'} *</label><NumberStepper step={0.01} min={0.01} value={payAmt} onChange={(v) => setPayAmt(v)} required /><button type="button" className="nom-payment-fill" onClick={fillPayrollRemainder} disabled={!payEmp || !selectedPayAccount || (selectedPayAccount.currency === 'VES' && effectivePayRate <= 0)}>Poner resto</button>{payAmountReference && <small className="nom-payment-reference">Equivale a {payAmountReference} {selectedPayAccount?.currency === 'VES' ? 'al BCV indicado' : 'al BCV de hoy'}</small>}</div>
               <div className="nom-field"><label>Cuenta de salida *</label><StyledSelect value={payAccount} onChange={(e) => { const account = accounts.find((item) => item.id === e.target.value); setPayAccount(e.target.value); setPayRate(account?.currency === 'VES' ? String(bcvRate || '') : ''); setPayMobile(account?.currency === 'VES' && account.accountType !== 'cash'); setPayFeeEdited(false); setPayFeeAmount('') }} required><option value="">Seleccionar cuenta...</option>{accounts.filter((item) => item.isActive && ['USD', 'VES'].includes(item.currency)).map((account) => <option key={account.id} value={account.id}>{account.name} · {account.currency === 'VES' ? 'Bs' : 'USD'}</option>)}</StyledSelect></div>
             </div>
-            {selectedPayAccount?.currency === 'VES' && selectedPayAccount.accountType !== 'cash' && <div className="nom-field"><label style={{ display: 'flex', alignItems: 'center', gap: 8 }}><input type="checkbox" checked={payMobile} onChange={(e) => { setPayMobile(e.target.checked); setPayFeeEdited(false); setPayFeeAmount('') }} /> Pago móvil · comisión bancaria</label>{payMobile && <><label>Comisión (Bs)</label><input type="number" min="0" step="any" value={payFeeEdited ? payFeeAmount : String(suggestedPayFee)} onChange={(e) => { setPayFeeAmount(e.target.value); setPayFeeEdited(true) }} /><small className="nom-field-help">Calculada al 0,3%, mínimo Bs. 14. Puedes modificarla.</small></>}</div>}
+            {selectedPayAccount?.currency === 'VES' && selectedPayAccount.accountType !== 'cash' && <div className="nom-field"><label className="nom-check"><input type="checkbox" checked={payMobile} onChange={(e) => { setPayMobile(e.target.checked); setPayFeeEdited(false); setPayFeeAmount('') }} /> Pago móvil · comisión bancaria</label>{payMobile && <><label>Comisión (Bs)</label><input type="number" min="0" step="any" value={payFeeEdited ? payFeeAmount : String(suggestedPayFee)} onChange={(e) => { setPayFeeAmount(e.target.value); setPayFeeEdited(true) }} /><small className="nom-field-help">Calculada al 0,3%, mínimo Bs. 14. Puedes modificarla.</small></>}</div>}
             {selectedPayAccount?.currency === 'VES' && <div className="nom-field"><label>Tasa BCV *</label><input type="number" inputMode="decimal" min="0" step="any" value={payRate} onChange={(event) => setPayRate(event.target.value)} required /><small className="nom-field-help">Tasa del día: {bcvRate ? formatVes(bcvRate) : 'no disponible'}</small></div>}
             <div className="nom-row2">
               <div className="nom-field"><label>Referencia</label><input value={payRef} onChange={(e) => setPayRef(e.target.value)} /></div>
@@ -424,9 +428,9 @@ export function Nomina() {
               </div>
               <div className="nom-detail-summary"><div className="nom-detail-stat"><span>Saldo pendiente</span><strong>{formatUsd(Math.max(0, balance))}</strong><small>{bsReference(Math.max(0, balance))}</small></div><div className="nom-detail-stat"><span>Generado acumulado</span><strong>{formatUsd(balance + (paidByEmployee.get(emp.id) ?? 0) + advances.filter((item) => item.employeeId === emp.id && !item.isDeducted).reduce((sum, item) => sum + item.amount, 0))}</strong><small>Incluye períodos, ajustes y delivery</small></div><div className="nom-detail-stat"><span>Vales y pagos acumulados</span><strong>{formatUsd((paidByEmployee.get(emp.id) ?? 0) + advances.filter((item) => item.employeeId === emp.id && !item.isDeducted).reduce((sum, item) => sum + item.amount, 0))}</strong><small>Pagos registrados y adelantos pendientes</small></div></div>
               <div className="nom-detail-section"><h4><span className="nom-detail-section-title">Movimientos del mes</span><DetailMonthPicker value={detailMonth} onChange={setDetailMonth} /></h4>
-                {items.length === 0 ? <p className="nom-detail-empty">No hay movimientos registrados este mes.</p> : <div className="nom-mini-table-wrap"><table className="nom-mini-table"><thead><tr><th>Fecha</th><th>Concepto</th><th>Monto USD</th><th>Detalle</th></tr></thead><tbody>{items.map((item) => <tr key={item.id}><td>{new Date(`${item.date}T00:00:00`).toLocaleDateString('es-VE')}</td><td>{item.label}</td><td><strong style={{ color: item.direction === 'add' ? '#22c55e' : item.direction === 'deduct' ? '#ef4444' : '#a1a1aa' }}>{item.direction === 'add' ? '+' : item.direction === 'deduct' ? '−' : ''}{formatUsd(item.amount)}</strong></td><td>{item.note || '—'}</td></tr>)}</tbody></table></div>}
+                {items.length === 0 ? <p className="nom-detail-empty">No hay movimientos registrados este mes.</p> : <div className="nom-mini-table-wrap"><table className="nom-mini-table"><thead><tr><th>Fecha</th><th>Concepto</th><th>Monto USD</th><th>Detalle</th></tr></thead><tbody>{items.map((item) => <tr key={item.id}><td>{new Date(`${item.date}T00:00:00`).toLocaleDateString('es-VE')}</td><td>{item.label}</td><td><strong className={`nom-amt ${item.direction}`}>{item.direction === 'add' ? '+' : item.direction === 'deduct' ? '−' : ''}{formatUsd(item.amount)}</strong></td><td>{item.note || '—'}</td></tr>)}</tbody></table></div>}
               </div>
-              <div className="nom-detail-section"><h4>Historial acumulado de pagos <span>{empPayments.length}</span><small style={{ display: 'block', color: '#a1a1aa', fontWeight: 400 }}>Pagado acumulado: {formatUsd(paidByEmployee.get(emp.id) ?? 0)}</small></h4>
+              <div className="nom-detail-section"><h4>Historial acumulado de pagos <span>{empPayments.length}</span><small>Pagado acumulado: {formatUsd(paidByEmployee.get(emp.id) ?? 0)}</small></h4>
                 {empPayments.length === 0 ? <p className="nom-detail-empty">Todavía no hay pagos registrados.</p> : <>
                   <div className="nom-mini-table-wrap nom-mini-table-wrap--payments"><table className="nom-mini-table nom-mini-table--payments"><colgroup><col className="nom-payment-col--date" /><col className="nom-payment-col--amount" /><col className="nom-payment-col--account" /><col className="nom-payment-col--reference" /></colgroup><thead><tr><th>Fecha</th><th>Pagado</th><th>Cuenta</th><th>Referencia</th></tr></thead><tbody>{empPayments.map((payment) => <tr key={payment.id}><td><time dateTime={payment.paymentDate}>{new Date(`${payment.paymentDate}T00:00:00`).toLocaleDateString('es-VE')}</time></td><td><strong>{payment.currency === 'Bs' ? formatVes(payment.amount) : formatUsd(payment.amount)}</strong></td><td>{payment.paymentAccount || '—'}</td><td>{payment.reference || '—'}</td></tr>)}</tbody></table></div>
                   <div className="nom-payment-list-mobile">{empPayments.map((payment) => <article className="nom-payment-card" key={`mobile-${payment.id}`}>

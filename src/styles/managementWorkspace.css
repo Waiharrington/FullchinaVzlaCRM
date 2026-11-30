@@ -67,7 +67,8 @@
 .management-workspace .management-workspace-header p:not(.almacen-eyebrow),
 .management-workspace .management-workspace-header .metric-sub-text {
   margin: 5px 0 0;
-  color: #9696a0;
+  color: #FFE5DA;
+  font-weight: 700;
   font-size: 0.82rem;
   line-height: 1.4;
 }

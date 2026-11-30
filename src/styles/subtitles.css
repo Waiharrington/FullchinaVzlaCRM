@@ -1,0 +1,5 @@
+/* Regla de la casa: los subtítulos sobre fondo oscuro van claros; en gris desaparecen. */
+.admin-app.admin-app :is(.db-card-support),
+.admin-app.admin-app :is([class*='card-head']:not(.fidel-card-head, .fidel-account-card-head, .card-header-row, .gst-card-head, .nom-card-head, .nom-employee-card-head, .nom-payment-card-head, .wa-panel-header), [class*='section-head'], [class*='panel-head']:not(.wa-panel-header)) :is(p, small, .sub) { color: #F4E7E0 !important; }
+.admin-app.admin-app .cnt { color: #D9CBC4 !important; }
+

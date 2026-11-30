@@ -206,8 +206,8 @@ export function Almacen() {
   if (loading) return <PageSkeleton screen="almacen" />
 
   return (
-    <div className="almacen-page management-workspace management-workspace--warehouse">
-      <header className="almacen-page-header management-workspace-header">
+    <div className="almacen-page">
+      <header className="almacen-page-header">
         <div className="almacen-page-title-wrap">
           <div>
             <h1 className="page-title"><Warehouse size={22} className="page-title-icon" /> Almacén principal</h1>
@@ -216,6 +216,7 @@ export function Almacen() {
             </p>
           </div>
         </div>
+        <span className="alm-art" aria-hidden="true"><img src="/optimized/pedir-v2/platos/b8e60734.webp" alt="" /><img src="/optimized/pedir-v2/caja.webp" alt="" /></span>
       </header>
 
       {successMsg && <Toast type="success" message={successMsg} onClose={() => setSuccessMsg('')} />}

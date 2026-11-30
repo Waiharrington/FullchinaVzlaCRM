@@ -15,6 +15,7 @@ import { PageSkeleton } from '../components/PageSkeleton'
 import { confirmDialog } from '../components/ConfirmDialog'
 import { DateField } from '../components/DateField'
 import './Inventario.css'
+import './InventarioV2.css'
 import { ITEMS_PER_PAGE, InventoryModal, getIngredientCategory, INVENTORY_GROUP_ORDER, getInventoryDisplayGroup } from './inventario/model'
 import { useLiveDataRefresh } from '../lib/liveDataRefresh'
 
@@ -527,6 +528,7 @@ export function Inventario() {
             Controla inventario y existencias.
           </p>
         </div>
+        <span className="inv-art" aria-hidden="true"><img src="/optimized/pedir-v2/platos/b65fdd1e.webp" alt="" /><img src="/optimized/pedir-v2/caja.webp" alt="" /></span>
       </header>
 
       {/* KPI Cards */}
@@ -1046,7 +1048,7 @@ export function Inventario() {
               </div>
             </div>
             <p className="inv-form-hint">
-              Raciones listas preparadas en el Food Truck disponibles para el despacho de pedidos.
+              Raciones listas para despachar.
             </p>
 
             {portionItems.length === 0 ? (
@@ -1100,7 +1102,7 @@ export function Inventario() {
               <span><RefreshCw size={18} /></span>
               <div>
                 <small>Auditoría de almacén</small>
-                <h3>Historial de movimientos ({stockMovements.length})</h3>
+                <h3>Movimientos ({stockMovements.length})</h3>
               </div>
             </div>
 

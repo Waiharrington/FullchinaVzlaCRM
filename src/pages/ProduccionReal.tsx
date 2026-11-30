@@ -402,14 +402,15 @@ export function ProduccionReal() {
   }
 
   return (
-    <div className="page animate-fade-in prod-page management-workspace management-workspace--production">
-      <header className="prod-header management-workspace-header">
+    <div className="page animate-fade-in prod-page">
+      <header className="prod-header">
         <div className="prod-header-title-wrap">
           <div>
             <h1 className="page-title"><Flame size={22} className="page-title-icon" /><span className="prod-title-desktop">Producción y Porcionamiento</span><span className="prod-title-mobile">Producción</span></h1>
             <p>Anota lo que preparas y lo que se bota.</p>
           </div>
         </div>
+        <span className="prod-art" aria-hidden="true"><img src="/optimized/pedir-v2/platos/a6d1d84a.webp" alt="" /><img src="/optimized/pedir-v2/caja.webp" alt="" /></span>
         <button
           type="button"
           className="prod-new-batch-btn"
@@ -423,7 +424,7 @@ export function ProduccionReal() {
       {notice && <Toast type="success" message={notice} onClose={() => setNotice('')} />}
 
       {/* KPI Stats Cards */}
-      <div className="prod-stats-grid management-workspace-metrics">
+      <div className="prod-stats-grid">
         <div className="prod-stat-card red">
           <div className="prod-stat-icon"><Package size={18} /></div>
           <div className="prod-stat-info">
@@ -458,7 +459,7 @@ export function ProduccionReal() {
       </div>
 
       {/* Main Panel with Batches List */}
-      <div className="prod-panel management-workspace-panel">
+      <div className="prod-panel">
         <div className="prod-toolbar">
           <div className="prod-search-wrap">
             <Search size={16} />

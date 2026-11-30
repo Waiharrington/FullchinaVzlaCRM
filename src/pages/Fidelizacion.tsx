@@ -354,18 +354,19 @@ export function Fidelizacion() {
   )
 
   return (
-    <div className="page fidel-page animate-fade-in management-workspace management-workspace--loyalty" key="fidel-full">
-      <header className="page-header management-workspace-header">
-        <div>
+    <div className="page fidel-page animate-fade-in" key="fidel-full">
+      <header className="page-header">
+        <div className="fidel-title-wrap">
           <h1 className="page-title"><Award size={22} className="page-title-icon" /> Fidelización</h1>
           <p className="page-subtitle">Premia la fidelidad de tus clientes.</p>
         </div>
+        <span className="fidel-art" aria-hidden="true"><img src="/optimized/pedir-v2/platos/b65fdd1e.webp" alt="" /><img src="/optimized/pedir-v2/wok-mark.webp" alt="" /></span>
       </header>
 
       {/* Métricas */}
       <div
         ref={metricsCarouselRef}
-        className="fidel-metrics management-workspace-metrics"
+        className="fidel-metrics"
         role="region"
         aria-label="Resumen de fidelización"
         aria-roledescription="carrusel"
@@ -461,7 +462,7 @@ export function Fidelizacion() {
       {activeSection === 'accounts' && <section className="fidel-accounts-panel fidel-accounts-page" role="tabpanel">
         <header className="fidel-accounts-page-head"><div><span className="fidel-accounts-eyebrow">ACCESO A MI PERFIL</span><h2><UsersRound size={19} /> Cuentas de clientes</h2><p>Revisa cuentas y restablece claves.</p></div><span className="fidel-accounts-total"><strong>{filteredAccounts.length}</strong><small>{filteredAccounts.length === 1 ? 'cuenta' : 'cuentas'}</small></span></header>
         {adminNotice && <p className="fidel-admin-notice" role="status">{adminNotice}</p>}
-        <div className="filter-search-box fidel-account-search"><Search size={17} className="filter-search-icon" /><input type="search" placeholder="Buscar por nombre, cédula, teléfono o correo…" value={accountSearch} onChange={event => setAccountSearch(event.target.value)} className="filter-search-input" />{accountSearch && <button type="button" className="search-clear-btn" onClick={() => setAccountSearch('')} aria-label="Limpiar búsqueda"><X size={13} /></button>}</div>
+        <div className="filter-search-box fidel-account-search"><Search size={17} className="filter-search-icon" /><input type="search" placeholder="Buscar cuenta…" value={accountSearch} onChange={event => setAccountSearch(event.target.value)} className="filter-search-input" />{accountSearch && <button type="button" className="search-clear-btn" onClick={() => setAccountSearch('')} aria-label="Limpiar búsqueda"><X size={13} /></button>}</div>
         {pagedAccounts.length > 0 && <div className="fidel-accounts-table-wrap"><table className="fidel-accounts-table"><thead><tr><th>Cliente</th><th>Cédula</th><th>Contacto</th><th>Estado</th><th><span className="sr-only">Acciones</span></th></tr></thead><tbody>{pagedAccounts.map(account => <tr key={account.customer_id}><td><div className="fidel-account-table-customer"><span className="fidel-account-avatar" style={{ background: avatarColorFor(account.customer_name) }}>{initialsFor(account.customer_name)}</span><strong>{account.customer_name}</strong></div></td><td>{account.identification || <span className="fidel-table-muted">Sin cédula</span>}</td><td><div className="fidel-account-table-contact"><strong>{account.phone || 'Sin teléfono'}</strong>{account.email && <small>{account.email}</small>}</div></td><td><span className={`fidel-account-status ${account.status}`}><i />{account.status === 'active' ? 'Activa' : 'Desactivada'}</span></td><td><button className="fidel-account-table-action" type="button" onClick={() => void resetCustomerPassword(account)}><KeyRound size={14} /> Restablecer clave</button></td></tr>)}</tbody></table></div>}
         <div className="fidel-accounts-list">{pagedAccounts.length === 0 ? <div className="fidel-accounts-empty"><UsersRound size={25} /><strong>{accountSearch ? 'No encontramos esa cuenta' : 'Todavía no hay cuentas'}</strong><span>{accountSearch ? 'Prueba con otro nombre, teléfono o correo.' : 'Las cuentas creadas desde Mi perfil aparecerán aquí.'}</span></div> : pagedAccounts.map(account => <article className="fidel-account-card" key={account.customer_id}><div className="fidel-account-card-head"><span className="fidel-account-avatar" style={{ background: avatarColorFor(account.customer_name) }}>{initialsFor(account.customer_name)}</span><div className="fidel-account-identity"><strong>{account.customer_name}</strong><span>Cliente de Full China</span></div><span className={`fidel-account-status ${account.status}`}><i />{account.status === 'active' ? 'Activa' : 'Desactivada'}</span></div><div className="fidel-account-details"><span><small>CÉDULA</small><strong>{account.identification || 'Sin cédula'}</strong></span><span><small>TELÉFONO</small><strong>{account.phone || 'Sin teléfono'}</strong></span>{account.email && <span className="fidel-account-email"><small>CORREO</small><strong>{account.email}</strong></span>}</div><div className="fidel-account-actions"><button type="button" onClick={() => void resetCustomerPassword(account)}><KeyRound size={15} /> Restablecer clave</button></div></article>)}</div>
         {filteredAccounts.length > 0 && <div className="fidel-account-pagination"><span>Mostrando {(safeAccountPage - 1) * ACCOUNT_PAGE_SIZE + 1}–{Math.min(safeAccountPage * ACCOUNT_PAGE_SIZE, filteredAccounts.length)} de {filteredAccounts.length}</span><div><button type="button" disabled={safeAccountPage <= 1} onClick={() => setAccountPage(current => Math.max(1, current - 1))} aria-label="Página anterior"><ChevronLeft size={17} /></button><b>Página {safeAccountPage} de {accountTotalPages}</b><button type="button" disabled={safeAccountPage >= accountTotalPages} onClick={() => setAccountPage(current => Math.min(accountTotalPages, current + 1))} aria-label="Página siguiente"><ChevronRight size={17} /></button></div></div>}

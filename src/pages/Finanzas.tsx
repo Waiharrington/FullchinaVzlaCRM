@@ -791,12 +791,13 @@ export function Finanzas() {
   const allChecksOk = reconciliationChecks.every(check => check.ok)
 
   return (
-    <div className="page fin-page animate-fade-in management-workspace management-workspace--finance">
-      <header className="page-header management-workspace-header">
-        <div>
+    <div className="page fin-page animate-fade-in">
+      <header className="page-header">
+        <div className="fin-title-wrap">
           <h1 className="page-title"><TrendingUp size={22} className="page-title-icon" /> <span className="fin-title-desktop">Finanzas & Cierre Financiero Automático</span><span className="fin-title-mobile">Finanzas y reportes</span></h1>
           <p className="page-subtitle">Ingresos, gastos y saldos del negocio.</p>
         </div>
+        <span className="fin-art" aria-hidden="true"><img src="/optimized/pedir-v2/platos/719e1857.webp" alt="" /><img src="/optimized/pedir-v2/caja.webp" alt="" /></span>
         <div className="fin-head-actions">
           <span className="fin-period"><CalendarDays size={15} />
             <StyledSelect value={period} onChange={(e) => {
@@ -814,7 +815,7 @@ export function Finanzas() {
       </header>
 
       {!loading && !fullHistory && (
-        <p className="fin-history-window" role="status" style={{ margin: '0 0 12px', fontSize: 13, opacity: 0.8 }}>
+        <p className="fin-history-window" role="status">
           Pedidos desde {new Date(`${windowStart}T12:00:00`).toLocaleDateString('es-VE', { day: 'numeric', month: 'long' })}.{' '}
           <button type="button" className="fin-dialog-secondary" disabled={loadingFull} onClick={() => void loadFullHistory()}>{loadingFull ? 'Cargando…' : 'Cargar historial completo'}</button>
         </p>
@@ -893,7 +894,7 @@ export function Finanzas() {
 
       {/* KPIs */}
       {activeTab === 'overview' && <>
-      <div className="fin-kpis management-workspace-metrics">
+      <div className="fin-kpis">
         <div className="fin-kpi green fin-kpi--clickable" role="button" tabIndex={0} onClick={() => setKpiDetail('sales')} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setKpiDetail('sales') } }}>
           <div className="fin-kpi-top"><span className="fin-kpi-ic"><ShoppingCart size={18} /></span>
             <div><div className="fin-kpi-lbl">Ventas Brutas</div><div className="fin-kpi-help">Todo lo que vendiste</div><div className="fin-kpi-val">{formatUsd(cur.grossSales)}</div></div></div>
@@ -921,7 +922,7 @@ export function Finanzas() {
         </div>
       </div>
 
-      <div className="fin-card fin-accounts-card management-workspace-panel">
+      <div className="fin-card fin-accounts-card">
         <div className="fin-accounts-toolbar">
           <div><h2><span className="fin-accounts-title-desktop">Saldos actuales por cuenta</span><span className="fin-accounts-title-mobile">Saldos por cuenta</span></h2>
             <p className="sub">Saldo y movimientos por cuenta.</p>
@@ -1072,7 +1073,7 @@ export function Finanzas() {
                   </div>
                 )
               })}
-              {totalPayments === 0 && <p style={{ color: '#71717a', padding: '10px 0' }}>Sin cobros en el período.</p>}
+              {totalPayments === 0 && <p className="fin-pay-empty">Sin cobros en el período.</p>}
             </div>
       </div>
       <div className="fin-card">

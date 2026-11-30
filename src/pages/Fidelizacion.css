@@ -1,795 +1,273 @@
-/* ─── Fidelización (dark premium, brand Full China) ──────────────────── */
-.fidel-subtitle-mobile { display: none; }
-.fidel-page {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  max-width: 1600px;
-  margin: 0 auto;
-  padding: 0 4px 20px;
-}
+@import url('https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo:wdth,wght@75..100,400..900&display=swap');
+/* Fidelización Full China. */
+.admin-app .fidel-page, html body .fidel-customer-card-modal-overlay { --red: #D9141E; --yellow: #FFC21A; --paper: #FFF8EE; --ink: #17100E; --card: #1A1210; --soft: #6B5B55; --dash: #E4D0BC; --green: #14803F; --bad: #C10F19; --light: #F4E7E0; --display: 'Alfa Slab One', Rockwell, serif; --spring: cubic-bezier(.3,1.6,.5,1); font-family: Archivo, system-ui, sans-serif; }
+.admin-app .fidel-page { box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; width: 100%; max-width: 1380px; min-width: 0; margin: 0 auto; color: #fff; container: fid / inline-size; }
+.admin-app .fidel-page *, html body .fidel-customer-card-modal-overlay * { box-sizing: border-box; }
+.admin-app .fidel-page :is(h1, h2, h3, p), html body .fidel-customer-card-modal-overlay :is(h2, h3) { margin: 0; }
+.admin-app .fidel-page :is(button, input, select), html body .fidel-customer-card-modal-overlay :is(button, select) { font-family: Archivo, system-ui, sans-serif; }
+.admin-app .fidel-page button, html body .fidel-customer-card-modal-overlay button { min-width: 0; cursor: pointer; }
+.admin-app .fidel-page button:disabled, html body .fidel-customer-card-modal-overlay button:disabled { opacity: .45; cursor: not-allowed; }
+.admin-app .fidel-page :is(button, summary):focus-visible, html body .fidel-customer-card-modal-overlay :is(button, summary):focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.admin-app .fidel-page .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-.fidel-empty {
-  background: #18181b;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
-  padding: 48px 20px;
-  text-align: center;
-  color: #a1a1aa;
-}
+/* Encabezado */
+.admin-app .fidel-page > .page-header { position: relative; display: flex; flex-wrap: nowrap; align-items: center; gap: 12px; min-height: 112px; margin: 0; padding: 30px 18px 16px; overflow: hidden; border-radius: 24px; background: repeating-linear-gradient(105deg, rgba(255,255,255,.055) 0 22px, transparent 22px 44px), radial-gradient(120% 160% at 0% 0%, #F0242E, #C8111B 55%, #9E0B13); box-shadow: 0 20px 34px -24px #000; }
+.admin-app .fidel-page > .page-header::before { content: ''; position: absolute; inset: 0 0 auto; height: 20px; background: radial-gradient(circle at 18px 0, #D9141E 17px, transparent 18px) 0 9px / 72px 18px repeat-x, radial-gradient(circle at 18px 0, #FFF8EE 17px, transparent 18px) 36px 9px / 72px 18px repeat-x, repeating-linear-gradient(90deg, #D9141E 0 36px, #FFF8EE 36px 72px) 0 0 / 100% 10px no-repeat; }
+.admin-app .fidel-page .fidel-title-wrap { flex: 1 1 0; min-width: 0; container-type: inline-size; }
+.admin-app .fidel-page > .page-header .page-title { display: flex; align-items: center; gap: 9px; margin: 0; color: #fff; font: 400 clamp(17px, 8cqi, 30px)/1.3 var(--display); letter-spacing: 0; white-space: nowrap; text-shadow: 0 3px 0 rgba(60,0,4,.45); }
+.admin-app .fidel-page > .page-header .page-title-icon { flex: 0 0 auto; width: 22px; height: 22px; padding: 0; border: 0; color: var(--yellow); background: none; box-shadow: none; }
+.admin-app .fidel-page > .page-header .page-subtitle { margin: 6px 0 0; color: #FFE5DA; font-size: clamp(11.5px, 5cqi, 14px) !important; font-weight: 700; white-space: nowrap; }
+.admin-app .fidel-page .fidel-art { flex: 0 0 auto; display: flex; align-items: flex-end; height: 70px; }
+.admin-app .fidel-page .fidel-art img { width: auto; max-width: 110px; height: 100%; object-fit: contain; filter: drop-shadow(0 8px 10px rgba(0,0,0,.4)); animation: fid-bob 3.6s ease-in-out infinite; }
+.admin-app .fidel-page .fidel-art img + img { height: 82%; margin-left: -14px; animation-delay: .5s; }
 
-/* ─── Premios ganados que esperan entrega ────────────────────────────── */
-.fidel-pending-panel {
-  position: relative;
-  overflow: hidden;
-  padding: 18px;
-  border: 1px solid rgba(255, 200, 61, .25);
-  border-radius: 16px;
-  background: linear-gradient(135deg, rgba(66, 43, 12, .28), rgba(20, 18, 18, .94) 55%);
-}
-.fidel-pending-panel > header,
-.fidel-pending-panel > header > div {
-  display: flex;
-  align-items: center;
-}
-.fidel-pending-panel > header { justify-content: space-between; gap: 14px; }
-.fidel-pending-panel > header > div { gap: 11px; min-width: 0; }
-.fidel-pending-panel > header > div > svg { flex: 0 0 auto; color: #ffd23f; }
-.fidel-pending-panel h2 { margin: 0; color: #fff; font-size: 16px; }
-.fidel-pending-panel header p { margin: 4px 0 0; color: #aaa5a0; font-size: 12px; line-height: 1.4; }
-.fidel-pending-panel > header > b { display: grid; place-items: center; min-width: 30px; height: 30px; padding: 0 8px; border-radius: 999px; color: #ffe28a; background: rgba(255, 200, 61, .12); font-size: 13px; }
-.fidel-pending-list { display: grid; gap: 9px; margin-top: 15px; }
-.fidel-pending-list article { display: grid; grid-template-columns: minmax(150px, .8fr) minmax(180px, 1fr) auto; align-items: center; gap: 14px; padding: 12px; border: 1px solid rgba(255,255,255,.08); border-radius: 12px; background: rgba(7,7,9,.52); }
-.fidel-pending-customer,.fidel-pending-prize { display: grid; gap: 4px; min-width: 0; }
-.fidel-pending-customer strong { overflow: hidden; color: #fff; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
-.fidel-pending-customer small,.fidel-pending-prize small { color: #949198; font-size: 11px; }
-.fidel-pending-prize span { color: #ffe28a; font-size: 13px; font-weight: 750; }
-.fidel-pending-list article > button { min-height: 36px; padding: 0 12px; border: 1px solid rgba(255,98,89,.48); border-radius: 9px; color: #ffaaa5; background: rgba(227,27,43,.14); font: inherit; font-size: 11px; font-weight: 750; cursor: pointer; white-space: nowrap; }
-.fidel-pending-list article > button:hover:not(:disabled) { color: #fff; background: #e31b2b; }
-.fidel-pending-list article > button:disabled { opacity: .55; cursor: wait; }
-.fidel-pending-empty,.fidel-reward-storage-notice { margin: 14px 0 0; padding: 12px; border-radius: 10px; color: #aaa5a0; background: rgba(0,0,0,.2); font-size: 12px; line-height: 1.5; }
-.fidel-reward-storage-notice { color: #ffd98a; border: 1px solid rgba(255,200,61,.2); }
-@media (max-width: 700px) {
-  .fidel-pending-panel { padding: 14px; }
-  .fidel-pending-list article { grid-template-columns: minmax(0,1fr) auto; gap: 10px; }
-  .fidel-pending-customer { grid-column: 1 / -1; }
-  .fidel-pending-list article > button { grid-column: 1 / -1; width: 100%; }
-}
+/* Resumen */
+.admin-app .fidel-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; }
+.admin-app .fidel-metric { display: flex; align-items: center; gap: 11px; min-width: 0; padding: 13px 12px; border-radius: 20px; color: var(--ink); background: var(--paper); box-shadow: 0 5px 0 #CDB59C; animation: fid-deal .45s var(--spring) backwards; }
+.admin-app .fidel-metric:nth-child(2) { animation-delay: .05s; }
+.admin-app .fidel-metric:nth-child(3) { animation-delay: .1s; }
+.admin-app .fidel-metric:nth-child(4) { animation-delay: .15s; }
+.admin-app .fidel-metric-icon { display: grid; flex: 0 0 46px; place-items: center; width: 46px; height: 46px; border-radius: 50%; color: var(--yellow); background: var(--red); box-shadow: 0 4px 0 #6E050B; }
+.admin-app .fidel-metric-icon:is(.gold, .violet) { color: var(--ink); background: var(--yellow); box-shadow: 0 4px 0 #8A6200; }
+.admin-app .fidel-metric-body { display: flex; flex: 1; flex-direction: column; min-width: 0; container-type: inline-size; }
+.admin-app .fidel-metric-label { color: var(--soft); font-size: clamp(10px, 11cqi, 11.5px); font-weight: 900; text-transform: uppercase; white-space: nowrap; }
+.admin-app .fidel-metric-value { font: 400 clamp(19px, 22cqi, 27px)/1.35 var(--display); white-space: nowrap; }
+.admin-app .fidel-metric-sub { color: var(--soft); font-size: clamp(10px, 9cqi, 12px); font-weight: 800; white-space: nowrap; }
+.admin-app .fidel-carousel-hint { display: none; }
 
-/* ─── Métricas ───────────────────────────────────────────────────────── */
-.fidel-metrics {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
-}
-.fidel-carousel-hint { display: none; }
-.fidel-section-tabs { display:flex;gap:8px;overflow-x:auto;padding:5px;border:1px solid rgba(255,255,255,.08);border-radius:14px;background:rgba(18,18,21,.92);scrollbar-width:none; }
-.fidel-section-tabs::-webkit-scrollbar { display:none;width:0;height:0; }
-.fidel-section-tabs button { display:flex;align-items:center;justify-content:center;gap:9px;flex:1 0 auto;min-height:44px;padding:0 16px;border:1px solid transparent;border-radius:10px;color:#a4a1a8;background:transparent;font:inherit;font-size:13px;font-weight:750;white-space:nowrap;cursor:pointer;transition:background .16s,color .16s,border-color .16s; }
-.fidel-section-tabs button:hover { color:#fff;background:rgba(255,255,255,.05); }
-.fidel-section-tabs button[aria-selected="true"] { color:#fff;border-color:rgba(255,77,91,.32);background:linear-gradient(135deg,rgba(227,27,43,.22),rgba(227,27,43,.08));box-shadow:inset 0 -2px #e31b2b; }
-.fidel-section-tabs button>svg { color:#ff6259;flex:0 0 auto; }
-.fidel-section-tabs button>b { display:grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;color:#ffd96a;background:rgba(255,200,61,.1);font-size:11px; }
-.fidel-tab-panel { min-width:0; }
-.fidel-accounts-page { margin-top:0; }
-.fidel-accounts-page-head { display:flex;align-items:center;justify-content:space-between;gap:16px; }
-.fidel-accounts-page-head>div { min-width:0; }
-.fidel-accounts-page-head .fidel-card-count { flex:0 0 auto; }
-.fidel-account-search { max-width:680px;margin-top:18px; }
-.fidel-account-search input { min-width:0; }
-.fidel-accounts-page .fidel-accounts-list { gap:10px;margin-top:16px; }
-.fidel-accounts-page .fidel-accounts-list article { min-height:66px;padding:14px 16px; }
-.fidel-account-identity { display:grid;gap:5px;min-width:0; }
-.fidel-account-identity strong { overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
-.fidel-account-identity small { overflow-wrap:anywhere; }
-.fidel-account-pagination { display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08);color:#a4a1a8;font-size:12px; }
-.fidel-account-pagination>div { display:flex;align-items:center;gap:10px; }
-.fidel-account-pagination b { color:#e6e3e8;font-size:12px;white-space:nowrap; }
-.fidel-account-pagination button { display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(255,255,255,.1);border-radius:9px;color:#fff;background:#202024;cursor:pointer; }
-.fidel-account-pagination button:hover:not(:disabled) { border-color:rgba(255,98,89,.55);background:rgba(227,27,43,.17); }
-.fidel-account-pagination button:disabled { opacity:.35;cursor:not-allowed; }
-.fidel-program-panel { margin-top:0; }
-@media (max-width: 1100px) { .fidel-metrics { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 560px)  { .fidel-metrics { grid-template-columns: 1fr; } }
+/* Secciones */
+.admin-app .fidel-section-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 6px; border-radius: 99px; background: var(--card); }
+.admin-app .fidel-section-tabs button { position: relative; display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 48px; padding: 0 6px; border: 0; border-radius: 99px; color: var(--light); background: transparent; font-size: 13.5px; font-weight: 900; white-space: nowrap; transition: background .2s, color .2s, translate .2s var(--spring); }
+.admin-app .fidel-section-tabs button:hover { translate: 0 -2px; }
+.admin-app .fidel-section-tabs button[aria-selected='true'] { color: var(--ink); background: var(--yellow); box-shadow: 0 4px 0 #8A6200; }
+.admin-app .fidel-section-tabs button[aria-selected='true'] svg { animation: fid-pop .45s var(--spring); }
+.admin-app .fidel-section-tabs b { display: inline-grid; place-items: center; min-width: 24px; height: 22px; padding: 0 7px; border-radius: 99px; color: var(--ink); background: var(--paper); font-size: 11px; font-weight: 900; }
+.admin-app .fidel-section-tabs button[aria-selected='true'] b { color: #fff; background: var(--red); }
 
-.fidel-metric {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  background: linear-gradient(135deg, #1a1a1d 0%, #121214 100%);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 16px;
-  padding: 16px 18px;
-  transition: border-color 0.2s, transform 0.15s;
-}
-.fidel-metric:hover { transform: translateY(-2px); border-color: rgba(234, 179, 8, 0.35); }
+/* Paneles */
+.admin-app .fidel-page :is(.fidel-card, .fidel-pending-panel, .fidel-accounts-panel) { display: flex; flex-direction: column; gap: 12px; min-width: 0; margin: 0; padding: 16px; border: 0; border-radius: 24px; color: var(--ink); background: var(--paper); box-shadow: 0 18px 30px -24px #000; }
+.admin-app .fidel-page :is(.fidel-card-title, .fidel-pending-panel h2, .fidel-accounts-panel h2) { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--ink); font: 400 clamp(15px, 4.6vw, 20px)/1.45 var(--display); white-space: nowrap; }
+.admin-app .fidel-page .fidel-accounts-panel h2 svg { flex: 0 0 auto; color: var(--red); }
+.admin-app .fidel-page :is(.fidel-card-sub, .fidel-pending-panel > header p, .fidel-accounts-panel > header p) { display: block; margin: 0; color: var(--soft) !important; font-size: clamp(11.5px, 3.3vw, 13px); font-weight: 800; white-space: nowrap; }
+.admin-app .fidel-card-head { display: flex; align-items: center; gap: 11px; }
+.admin-app .fidel-card-head > div:not(.fidel-card-head-icon) { flex: 1 1 0; min-width: 0; }
+.admin-app .fidel-card-head-icon, .admin-app .fidel-pending-panel > header > div > svg { display: grid; flex: 0 0 44px; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--yellow); background: var(--red); }
+.admin-app .fidel-pending-panel > header > div > svg { padding: 11px; }
+.admin-app .fidel-card-count { flex: 0 0 auto; padding: 6px 13px; border-radius: 99px; color: var(--ink); background: var(--yellow); font-size: 12px; font-weight: 900; white-space: nowrap; }
 
-.fidel-metric-icon {
-  width: 50px; height: 50px;
-  flex-shrink: 0;
-  border-radius: 13px;
-  display: grid;
-  place-items: center;
-  color: #fff;
-}
-.fidel-metric-icon.gold   { background: linear-gradient(135deg, #FFC83D, #FF9E1B); color: #1c1917; box-shadow: 0 0 18px rgba(255,158,27,.4); }
-.fidel-metric-icon.fire   { background: linear-gradient(135deg, #f97316, #c2410c); box-shadow: 0 0 18px rgba(249,115,22,.3); }
-.fidel-metric-icon.violet { background: linear-gradient(135deg, #a855f7, #7c3aed); box-shadow: 0 0 18px rgba(168,85,247,.3); }
-.fidel-metric-icon.red    { background: linear-gradient(135deg, #FF4D3D, #b91c1c); box-shadow: 0 0 18px rgba(255, 77, 61,.3); }
+/* Buscadores */
+.admin-app .fidel-page :is(.fidel-search-box, .fidel-account-search, .fidel-reward-search) { position: relative; display: flex; flex-direction: row; align-items: center; gap: 10px; width: 100%; max-width: none; height: 50px; min-height: 50px; margin: 0; padding: 0 15px; border: 2px dashed var(--dash); border-radius: 99px; color: var(--red); background: #fff; box-shadow: none; }
+.admin-app .fidel-page :is(.fidel-search-box, .fidel-account-search, .fidel-reward-search):focus-within { border-style: solid; border-color: var(--yellow); box-shadow: 0 0 0 4px rgba(255,194,26,.25); }
+.admin-app .fidel-page :is(.fidel-search-box, .fidel-account-search, .fidel-reward-search) > svg { position: static; flex: 0 0 auto; translate: none; transform: none; color: var(--red); }
+.admin-app .fidel-page :is(.fidel-search-box, .fidel-account-search, .fidel-reward-search) input { flex: 1; width: 100%; min-width: 0; min-height: 0 !important; height: 44px; margin: 0; padding: 0 !important; border: 0 !important; border-radius: 0 !important; outline: 0 !important; color: var(--ink) !important; background: transparent !important; box-shadow: none !important; font-size: 16px; font-weight: 800; text-overflow: ellipsis; -webkit-text-fill-color: var(--ink); }
+.admin-app .fidel-page :is(.fidel-search-box, .fidel-account-search, .fidel-reward-search) input::placeholder { color: #8A776F; -webkit-text-fill-color: #8A776F; }
+.admin-app .fidel-page .search-clear-btn { position: static; display: grid; flex: 0 0 32px; place-items: center; width: 32px !important; height: 32px !important; min-height: 0 !important; padding: 0; translate: none; transform: none; border: 0; border-radius: 50%; color: #fff; background: var(--ink); }
 
-.fidel-metric-body { display: flex; flex-direction: column; min-width: 0; }
-.fidel-metric-label { font-size: 11.5px; color: #a1a1aa; font-weight: 600; }
-.fidel-metric-value { font-size: 24px; font-weight: 900; color: #fff; line-height: 1.15; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.fidel-metric-sub { font-size: 11px; color: #71717a; }
+/* Tarjetas de clientes */
+.admin-app .fidel-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; gap: 14px; margin: 0; }
+.admin-app .fidel-side { position: sticky; top: 12px; display: block; min-width: 0; margin: 0; }
+.admin-app .fidel-list { display: grid; gap: 8px; max-height: none; padding: 0; overflow: visible; }
+.admin-app .fidel-list-empty { padding: 26px 12px; border: 2px dashed var(--dash); border-radius: 18px; color: var(--ink); background: #fff; font-weight: 800; text-align: center; }
+.admin-app .fidel-page .fidel-row { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto auto; align-items: center; gap: 11px; width: 100%; min-height: 70px; padding: 10px 12px; border: 2px dashed var(--dash); border-radius: 18px; color: var(--ink); background: #fff; box-shadow: none; text-align: left; transition: translate .2s var(--spring), border-color .15s; }
+.admin-app .fidel-page .fidel-row:hover { translate: 0 -2px; border-style: solid; border-color: var(--ink); }
+.admin-app .fidel-page .fidel-row.selected { border-style: solid; border-color: var(--yellow); background: #FFF0C2; }
+.admin-app .fidel-row-avatar, .admin-app .fidel-account-avatar { display: grid; place-items: center; width: 46px; height: 46px; border: 3px solid var(--yellow); border-radius: 50%; color: #fff; font: 400 14px var(--display); text-shadow: 0 1px 2px rgba(0,0,0,.5); }
+.admin-app .fidel-row-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.admin-app .fidel-row-name { color: var(--ink); font-size: 14.5px; font-weight: 900; line-height: 1.35; overflow-wrap: anywhere; }
+.admin-app.admin-app .fidel-page .fidel-row-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; color: var(--soft) !important; font-size: 12px; font-weight: 800; }
+.admin-app .fidel-row-progress-track { display: block; width: 100%; height: 6px; margin-top: 2px; overflow: hidden; border-radius: 99px; background: #F0E0CF; }
+.admin-app .fidel-row-progress-fill { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--red), var(--yellow)); }
+.admin-app .fidel-row-visits { display: flex; flex-direction: column; align-items: center; line-height: 1.2; }
+.admin-app .fidel-row-visits strong { color: var(--bad); font: 400 19px/1.3 var(--display); }
+.admin-app.admin-app .fidel-page .fidel-row-visits small { color: var(--soft) !important; font-size: 10px; font-weight: 900; text-transform: uppercase; }
+.admin-app .fidel-row-reward { display: inline-flex; align-items: center; gap: 4px; min-width: 46px; justify-content: center; padding: 5px 9px; border-radius: 99px; color: #fff; background: var(--ink); font-size: 12px; font-weight: 900; }
+.admin-app .fidel-page :is(.fidel-pagination, .fidel-account-pagination) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 0; padding: 6px 0 0; border: 0; color: var(--soft); font-size: 12.5px; font-weight: 900; }
+.admin-app .fidel-account-pagination > div { display: flex; align-items: center; gap: 10px; }
+.admin-app .fidel-account-pagination b { white-space: nowrap; }
+.admin-app .fidel-page :is(.fidel-pagination, .fidel-account-pagination) button { display: grid; flex: 0 0 44px; place-items: center; width: 44px !important; height: 44px !important; min-height: 0 !important; padding: 0 !important; border: 0; border-radius: 50% !important; color: #fff; background: var(--ink); }
 
-@media (min-width: 768px) and (max-width: 1199px) {
-  .management-workspace.management-workspace--loyalty .fidel-metric-label {
-    white-space: normal;
-    overflow: visible;
-    text-overflow: clip;
-    overflow-wrap: anywhere;
-    line-height: 1.3;
-  }
-}
+/* La tarjeta de sellos */
+.admin-app .fidel-page .loyalty-card, html body .fidel-customer-card-modal-overlay .loyalty-card { position: relative; display: flex; flex-direction: column; gap: 14px; width: 100%; max-width: none; min-height: 0; margin: 0; padding: 0 16px 16px; overflow: hidden; border: 0; border-radius: 24px; color: var(--ink); background: var(--paper); box-shadow: 0 18px 30px -24px #000; transform: none; aspect-ratio: auto; }
+.admin-app .fidel-page :is(.loyalty-card-shine, .loyalty-bg-art), html body .fidel-customer-card-modal-overlay :is(.loyalty-card-shine, .loyalty-bg-art) { display: none; }
+html body .loyalty-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.admin-app .fidel-page .loyalty-head, html body .fidel-customer-card-modal-overlay .loyalty-head { margin: 0 -16px; padding: 18px; color: #fff; background: repeating-linear-gradient(105deg, rgba(255,255,255,.055) 0 22px, transparent 22px 44px), radial-gradient(120% 160% at 0% 0%, #F0242E, #C8111B 55%, #9E0B13); }
+.admin-app .fidel-page .loyalty-head > div:first-child, html body .fidel-customer-card-modal-overlay .loyalty-head > div:first-child { flex: 1; min-width: 0; }
+.admin-app .fidel-page .loyalty-kicker, html body .fidel-customer-card-modal-overlay .loyalty-kicker { color: var(--yellow); font-size: 10.5px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+.admin-app .fidel-page .loyalty-name, html body .fidel-customer-card-modal-overlay .loyalty-name { color: #fff; background: none; font: 400 21px/1.4 var(--display); overflow-wrap: anywhere; -webkit-text-fill-color: #fff; }
+.admin-app .fidel-page .loyalty-meta, html body .fidel-customer-card-modal-overlay .loyalty-meta { display: block; color: #FFE5DA; font-size: 12.5px; font-weight: 800; }
+.admin-app .fidel-page .loyalty-award, html body .fidel-customer-card-modal-overlay .loyalty-award { display: grid; flex: 0 0 66px; place-items: center; width: 66px; height: 66px; padding: 7px; border: 0; border-radius: 50%; background: var(--card); box-shadow: 0 5px 0 rgba(0,0,0,.25); rotate: -6deg; }
+.admin-app .fidel-page .loyalty-award img, html body .fidel-customer-card-modal-overlay .loyalty-award img { width: 100%; height: 100%; object-fit: contain; }
+.admin-app .fidel-page .loyalty-perforation, html body .fidel-customer-card-modal-overlay .loyalty-perforation { display: block; height: 12px; margin: -15px -16px -6px; border: 0; background: radial-gradient(circle at 12px 0, #9E0B13 11px, transparent 12px) 0 0 / 24px 12px repeat-x; }
+.admin-app .fidel-page .loyalty-progress-block, html body .fidel-customer-card-modal-overlay .loyalty-progress-block { display: flex; flex-direction: column; gap: 7px; margin: 0; }
+.admin-app .fidel-page .loyalty-progress-top, html body .fidel-customer-card-modal-overlay .loyalty-progress-top { display: flex; align-items: baseline; justify-content: space-between; color: var(--soft); font-size: 12px; font-weight: 900; text-transform: uppercase; }
+.admin-app .fidel-page .loyalty-progress-top strong, html body .fidel-customer-card-modal-overlay .loyalty-progress-top strong { color: var(--bad); font: 400 19px var(--display); }
+.admin-app .fidel-page .loyalty-progress-bar, html body .fidel-customer-card-modal-overlay .loyalty-progress-bar { height: 12px; overflow: hidden; border-radius: 99px; background: #F0E0CF; }
+.admin-app .fidel-page .loyalty-progress-fill, html body .fidel-customer-card-modal-overlay .loyalty-progress-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--red), var(--yellow)); transition: width .6s var(--spring); }
+.admin-app .fidel-page .loyalty-stamps, html body .fidel-customer-card-modal-overlay .loyalty-stamps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); justify-items: center; gap: 10px; margin: 0; }
+.admin-app .fidel-page .loyalty-stamp, html body .fidel-customer-card-modal-overlay .loyalty-stamp { display: grid; place-items: center; width: 100%; max-width: 58px; height: auto; min-height: 0; aspect-ratio: 1; border: 2px dashed #C9AD93; border-radius: 50%; color: #A08C82; background: #fff; box-shadow: none; font: 400 15px var(--display); }
+.admin-app .fidel-page .loyalty-stamp.on, html body .fidel-customer-card-modal-overlay .loyalty-stamp.on { border: 3px solid var(--yellow); background: var(--card); rotate: -8deg; animation: fid-pop .5s var(--spring) backwards; }
+.admin-app .fidel-page .loyalty-stamp img, html body .fidel-customer-card-modal-overlay .loyalty-stamp img { width: 76%; height: 76%; object-fit: contain; }
+.admin-app .fidel-page .loyalty-reward-box, html body .fidel-customer-card-modal-overlay .loyalty-reward-box { display: flex; flex-direction: column; align-items: stretch; gap: 10px; margin: 0; padding: 13px; border: 0; border-radius: 18px; color: var(--light); background: var(--card); }
+.admin-app .fidel-page .loyalty-reward-info, html body .fidel-customer-card-modal-overlay .loyalty-reward-info { display: flex; flex-direction: column; gap: 3px; }
+.admin-app .fidel-page .loyalty-reward-label, html body .fidel-customer-card-modal-overlay .loyalty-reward-label { color: var(--light); font-size: 10.5px; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; }
+.admin-app .fidel-page .loyalty-reward-value, html body .fidel-customer-card-modal-overlay .loyalty-reward-value { display: flex; align-items: center; gap: 7px; color: var(--yellow); font-size: 13.5px; font-weight: 900; }
+.admin-app .fidel-page .fidel-customer-reward-row, html body .fidel-customer-card-modal-overlay .fidel-customer-reward-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border: 0; border-radius: 14px; color: var(--ink); background: var(--paper); }
+.admin-app .fidel-page .fidel-customer-reward-row > span, html body .fidel-customer-card-modal-overlay .fidel-customer-reward-row > span { display: flex; flex: 1 1 150px; flex-direction: column; min-width: 0; font-size: 13px; }
+.admin-app.admin-app .fidel-page .fidel-customer-reward-row small, html body .fidel-customer-card-modal-overlay .fidel-customer-reward-row small { color: var(--soft) !important; font-size: 11.5px; font-weight: 800; }
+.admin-app .fidel-page :is(.fidel-customer-reward-row > button, .fidel-pending-list button, .fidel-account-table-action, .fidel-account-actions button, .fidel-loyalty-settings > button), html body .fidel-customer-card-modal-overlay .fidel-customer-reward-row > button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; margin: 0; padding: 0 18px; border: 0; border-radius: 99px; color: var(--ink); background: var(--yellow); box-shadow: 0 4px 0 #8A6200; font-size: 13px; font-weight: 900; white-space: nowrap; }
+.admin-app .fidel-page .fidel-reward-choice, html body .fidel-customer-card-modal-overlay .fidel-reward-choice { display: flex; align-items: center; gap: 7px; color: var(--ink); font-size: 12px; font-weight: 900; }
+.admin-app .fidel-page .fidel-reward-choice select, html body .fidel-customer-card-modal-overlay .fidel-reward-choice select { min-height: 42px; padding: 0 10px; border: 2px dashed var(--dash); border-radius: 12px; color: var(--ink); background: #fff; font-size: 16px; font-weight: 800; }
+.admin-app .fidel-page .fidel-customer-redeemed, html body .fidel-customer-card-modal-overlay .fidel-customer-redeemed { color: var(--light); font-size: 12.5px; font-weight: 800; }
+.admin-app .fidel-page .fidel-customer-redeemed summary, html body .fidel-customer-card-modal-overlay .fidel-customer-redeemed summary { min-height: 32px; padding: 6px 0; cursor: pointer; }
+.admin-app .fidel-page .fidel-customer-redeemed > div, html body .fidel-customer-card-modal-overlay .fidel-customer-redeemed > div { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-top: 1px dashed rgba(255,255,255,.18); }
+.admin-app.admin-app .fidel-page .fidel-customer-redeemed small, html body .fidel-customer-card-modal-overlay .fidel-customer-redeemed small { color: var(--light) !important; }
+.admin-app .fidel-page .loyalty-automatic-note, html body .fidel-customer-card-modal-overlay .loyalty-automatic-note { display: flex; align-items: center; gap: 6px; color: var(--light); font-size: clamp(10px, 2.9vw, 12px); font-weight: 800; }
+.admin-app .fidel-page .loyalty-automatic-note svg, html body .fidel-customer-card-modal-overlay .loyalty-automatic-note svg { flex: 0 0 auto; color: #5BD68A; }
 
-/* ─── Layout ─────────────────────────────────────────────────────────── */
-.fidel-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
-@media (min-width: 768px) {
-  .management-workspace--loyalty .fidel-grid { align-items: stretch; }
-  .management-workspace--loyalty .fidel-side { height: 100%; }
-  .management-workspace--loyalty .fidel-accounts-panel { display: flex; flex: 1; flex-direction: column; }
-  .management-workspace--loyalty .fidel-password-note {
-    margin-top: auto;
-    padding-top: 14px;
-    border-top: 1px solid rgba(255,255,255,.08);
-    line-height: 1.45;
-  }
-}
-@media (min-width: 1024px) { .fidel-grid { grid-template-columns: minmax(0, 1fr) 380px; } }
+/* Avisos */
+.admin-app .fidel-page :is(.fidel-admin-notice, .fidel-reward-storage-notice) { margin: 0; padding: 11px 14px; border: 0; border-radius: 14px; color: var(--ink); background: #FFE7A3; font-size: 13px; font-weight: 900; }
 
-.fidel-card {
-  container: fidel-card / inline-size;
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(160deg, #18161a 0%, #131215 55%, #0e0e11 100%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 18px;
-  padding: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  min-width: 0;
-}
-.fidel-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(120% 60% at 0% 0%, rgba(227,27,43,.14), transparent 55%);
-  pointer-events: none;
-}
-.fidel-card-head { position: relative; z-index: 1; display: flex; align-items: center; gap: 12px; }
-.fidel-card-head-icon {
-  width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px;
-  display: grid; place-items: center;
-  background: linear-gradient(135deg, #E31B2B, #8f0f1a); color: #fff;
-  box-shadow: 0 0 18px rgba(227,27,43,.4);
-}
-.fidel-card-title { color: #fff; font-size: 16px; font-weight: 800; margin: 0; }
-.fidel-card-sub { color: #a1a1aa; font-size: 12px; }
-.fidel-card-count {
-  margin-left: auto;
-  flex-shrink: 0;
-  color: #FFC83D;
-  background: rgba(255, 210, 63, 0.1);
-  border: 1px solid rgba(255, 210, 63, 0.28);
-  padding: 5px 11px;
-  border-radius: 999px;
-  font-size: 11px;
-  font-weight: 800;
-  white-space: nowrap;
-}
+/* Premios por entregar */
+.admin-app .fidel-pending-panel > header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0; padding: 0; border: 0; }
+.admin-app .fidel-pending-panel > header > div { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.admin-app .fidel-pending-panel > header > b { display: grid; flex: 0 0 44px; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--ink); background: var(--yellow); font: 400 18px var(--display); }
+.admin-app .fidel-pending-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 10px; }
+.admin-app .fidel-pending-list article { display: flex; flex-direction: column; align-items: stretch; gap: 10px; min-width: 0; padding: 14px; border: 2px dashed var(--dash); border-radius: 20px; background: #fff; animation: fid-deal .4s var(--spring) backwards; }
+.admin-app .fidel-page :is(.fidel-pending-customer, .fidel-pending-prize) { display: flex; flex-direction: column; min-width: 0; }
+.admin-app .fidel-pending-customer strong { color: var(--ink); font: 400 16px/1.4 var(--display); overflow-wrap: anywhere; }
+.admin-app .fidel-pending-prize { padding: 9px 12px; border-radius: 14px; background: #FFF0C2; }
+.admin-app .fidel-pending-prize span { color: var(--ink); font-size: 14px; font-weight: 900; }
+.admin-app.admin-app .fidel-page .fidel-pending-list small { color: var(--soft) !important; font-size: 12px; font-weight: 800; }
+.admin-app .fidel-pending-list button { margin-top: auto; margin-bottom: 4px; }
+.admin-app .fidel-pending-empty { padding: 34px 14px; border: 2px dashed var(--dash); border-radius: 18px; color: var(--ink); background: #fff; font-size: 13.5px; font-weight: 800; text-align: center; }
 
-/* ─── Buscador (mismo diseño que Clientes/Menú) ─────────────────────── */
-.fidel-page .filter-search-box {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 999px;
-  padding: 4px 12px;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-.fidel-page .filter-search-box:focus-within {
-  border-color: #E31B2B;
-  box-shadow: 0 0 0 2px rgba(227, 27, 43, 0.2);
-}
-.fidel-page .filter-search-icon { color: #71717a; flex-shrink: 0; }
-.fidel-page .filter-search-input {
-  appearance: none;
-  -webkit-appearance: none;
-  background: transparent !important;
-  border: none !important;
-  color: #fff;
-  outline: none !important;
-  box-shadow: none !important;
-  padding: 8px 0 !important;
-  font-size: 13px;
-  width: 100%;
-  font-family: inherit;
-}
-.fidel-page .filter-search-input::placeholder { color: #6b6b73; }
-.fidel-search-box {
-  width: 100%;
-  min-height: 44px;
-  flex: 0 0 auto;
-  box-sizing: border-box;
-}
+/* Cuentas */
+.admin-app .fidel-accounts-panel > header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0; padding: 0; border: 0; }
+.admin-app .fidel-accounts-panel > header > div { min-width: 0; }
+.admin-app .fidel-accounts-eyebrow { display: inline-block; margin-bottom: 4px; padding: 2px 10px; border-radius: 99px; color: #fff; background: var(--red); font-size: 10px; font-weight: 900; letter-spacing: .1em; }
+.admin-app .fidel-accounts-total { display: flex; flex: 0 0 auto; flex-direction: column; align-items: center; justify-content: center; width: 66px; height: 66px; border-radius: 50%; color: var(--ink); background: var(--yellow); line-height: 1.15; }
+.admin-app .fidel-accounts-total strong { font: 400 20px var(--display); }
+.admin-app.admin-app .fidel-page .fidel-accounts-total small { color: var(--ink) !important; font-size: 10px; font-weight: 900; }
+.admin-app .fidel-accounts-table-wrap { display: block; overflow-x: auto; border: 2px solid var(--dash); border-radius: 18px; background: #fff; }
+.admin-app .fidel-accounts-table { width: 100%; border-collapse: collapse; color: var(--ink); font-size: 13px; }
+.admin-app .fidel-page .fidel-accounts-table th { padding: 11px 13px; border: 0; color: #fff; background: var(--ink); font-size: 11px; font-weight: 900; text-align: left; text-transform: uppercase; }
+.admin-app .fidel-page .fidel-accounts-table td { padding: 10px 13px; border-bottom: 1px dashed var(--dash); color: var(--ink); background: transparent; font-weight: 800; }
+.admin-app .fidel-accounts-table tr:last-child td { border-bottom: 0; }
+.admin-app .fidel-account-table-customer { display: flex; align-items: center; gap: 10px; }
+.admin-app .fidel-account-table-customer .fidel-account-avatar { flex: 0 0 40px; width: 40px; height: 40px; }
+.admin-app .fidel-account-table-contact { display: flex; flex-direction: column; }
+.admin-app.admin-app .fidel-page :is(.fidel-account-table-contact small, .fidel-table-muted) { color: var(--soft) !important; font-size: 12px; }
+.admin-app .fidel-account-status { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 6px; padding: 4px 11px; border: 0; border-radius: 99px; color: #fff; background: var(--green); font-size: 11px; font-weight: 900; white-space: nowrap; }
+.admin-app .fidel-account-status.disabled { background: var(--bad); }
+.admin-app .fidel-account-status i { width: 7px; height: 7px; border-radius: 50%; background: #fff; }
+.admin-app .fidel-accounts-list { display: none; gap: 10px; }
+.admin-app .fidel-accounts-list:has(.fidel-accounts-empty) { display: grid; }
+.admin-app .fidel-accounts-empty { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 30px 14px; border: 2px dashed var(--dash); border-radius: 18px; color: var(--ink); background: #fff; text-align: center; }
+.admin-app .fidel-accounts-empty svg { color: var(--red); }
+.admin-app .fidel-account-card { display: flex; flex-direction: column; gap: 11px; padding: 13px; border: 2px dashed var(--dash); border-radius: 20px; color: var(--ink); background: #fff; }
+.admin-app .fidel-account-card-head { display: flex; align-items: center; gap: 10px; }
+.admin-app .fidel-account-card-head .fidel-account-avatar { flex: 0 0 46px; }
+.admin-app .fidel-account-identity { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.admin-app .fidel-account-identity strong { color: var(--ink); font-size: 14.5px; font-weight: 900; overflow-wrap: anywhere; }
+.admin-app .fidel-account-identity span { color: var(--soft); font-size: 11.5px; font-weight: 800; }
+.admin-app .fidel-account-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 10px 12px; border: 0; border-radius: 14px; background: var(--paper); }
+.admin-app .fidel-account-details > span { display: flex; flex-direction: column; min-width: 0; padding: 0; border: 0; background: none; }
+.admin-app .fidel-account-details .fidel-account-email { grid-column: 1 / -1; container-type: inline-size; }
+/* Los correos van siempre enteros y en una sola línea. */
+.admin-app .fidel-account-details .fidel-account-email strong { overflow-x: auto; font-size: clamp(9.5px, 4.8cqi, 13px); white-space: nowrap; overflow-wrap: normal; scrollbar-width: none; }
+.admin-app .fidel-account-table-contact small { white-space: nowrap; }
+.admin-app.admin-app .fidel-page .fidel-account-details small { color: var(--soft) !important; font-size: 10px; font-weight: 900; }
+.admin-app .fidel-account-details strong { color: var(--ink); font-size: 13px; overflow-wrap: anywhere; }
+.admin-app .fidel-account-actions { display: flex; margin: 0 0 4px; padding: 0; border: 0; }
+.admin-app .fidel-account-actions button { flex: 1; }
+.admin-app .fidel-password-note { display: flex; align-items: center; justify-content: center; gap: 6px; color: var(--soft); font-size: clamp(10px, 2.9vw, 12px); font-weight: 800; }
+.admin-app .fidel-password-note svg { flex: 0 0 auto; }
 
-/* ─── Lista ranking ──────────────────────────────────────────────────── */
-.fidel-list { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr; align-items: stretch; gap: 10px; }
-@container fidel-card (min-width: 620px) { .fidel-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@container fidel-card (min-width: 940px) { .fidel-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.fidel-list-empty {
-  padding: 28px 14px; text-align: center; color: #8a8a93; font-size: 13px;
-  background: rgba(255,255,255,.02); border: 1px dashed rgba(255,255,255,.1); border-radius: 12px;
-}
+/* Programa */
+.admin-app .fidel-page .fidel-loyalty-settings { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 0; padding: 0; border: 0; background: none; }
+.admin-app .fidel-page .fidel-loyalty-settings > label { display: flex; flex-direction: column; gap: 6px; margin: 0; color: var(--ink); font-size: 13px; font-weight: 900; }
+.admin-app .fidel-page .fidel-loyalty-settings > label > input:not([type='checkbox']) { width: 100%; min-height: 48px; padding: 0 14px; border: 2px dashed var(--dash); border-radius: 14px; outline: 0; color: var(--ink); background: #fff; font-size: 16px; font-weight: 800; }
+.admin-app .fidel-page .fidel-loyalty-settings > label > input:focus { border-style: solid; border-color: var(--yellow); box-shadow: 0 0 0 4px rgba(255,194,26,.25); }
+.admin-app .fidel-page .fidel-loyalty-settings > label.fidel-reward-mode { flex-direction: row; align-items: center; gap: 11px; padding: 12px 14px; border: 2px dashed var(--dash); border-radius: 16px; background: #fff; cursor: pointer; }
+.admin-app .fidel-page .fidel-reward-mode input { flex: 0 0 22px; width: 22px; height: 22px; min-height: 0; margin: 0; accent-color: var(--green); }
+.admin-app .fidel-page .fidel-reward-picker { display: flex; flex-direction: column; gap: 11px; min-width: 0; margin: 0; padding: 14px; border: 2px solid var(--yellow); border-radius: 20px; background: #FFF0C2; }
+.admin-app .fidel-reward-picker-heading { display: flex; flex-direction: column; gap: 3px; }
+.admin-app .fidel-reward-picker-heading strong { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; color: var(--ink); font: 400 16px/1.4 var(--display); }
+.admin-app .fidel-reward-picker-heading strong span { padding: 3px 11px; border-radius: 99px; color: #fff; background: var(--ink); font: 900 11.5px Archivo, sans-serif; }
+.admin-app.admin-app .fidel-page .fidel-reward-picker-heading small { color: var(--ink) !important; font-size: 12.5px; font-weight: 700; }
+.admin-app :is(.fidel-reward-selected-list, .fidel-reward-menu-grid) { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 8px; }
+.admin-app .fidel-reward-menu-grid { max-height: 420px; overflow-y: auto; overscroll-behavior: contain; padding: 2px; }
+.admin-app .fidel-page :is(.fidel-reward-selected-item, .fidel-reward-menu-option) { position: relative; display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 68px; margin: 0; padding: 8px; border: 2px dashed var(--dash); border-radius: 16px; color: var(--ink); background: #fff; text-align: left; box-shadow: none; }
+.admin-app .fidel-page .fidel-reward-selected-item { border-style: solid; border-color: var(--ink); }
+.admin-app .fidel-page .fidel-reward-menu-option { transition: translate .2s var(--spring), border-color .15s; }
+.admin-app .fidel-page .fidel-reward-menu-option:hover:not(:disabled) { translate: 0 -2px; border-style: solid; border-color: var(--ink); }
+.admin-app :is(.fidel-reward-selected-image, .fidel-reward-selected-fallback, .fidel-reward-menu-option-image, .fidel-reward-menu-option-fallback) { display: grid; flex: 0 0 50px; place-items: center; width: 50px; height: 50px; border-radius: 50%; color: var(--yellow); background: var(--card); object-fit: cover; }
+.admin-app .fidel-reward-selected-number { position: absolute; top: 4px; left: 4px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; color: var(--ink); background: var(--yellow); font-size: 11px; font-weight: 900; }
+.admin-app :is(.fidel-reward-selected-name, .fidel-reward-menu-option-copy) { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.admin-app :is(.fidel-reward-selected-name, .fidel-reward-menu-option-copy) strong { color: var(--ink); font-size: 13px; font-weight: 900; line-height: 1.3; }
+.admin-app.admin-app .fidel-page :is(.fidel-reward-selected-name, .fidel-reward-menu-option-copy) small { color: var(--soft) !important; font-size: 11.5px; font-weight: 800; }
+.admin-app .fidel-page .fidel-reward-selected-item > button { display: grid; flex: 0 0 38px; place-items: center; width: 38px !important; height: 38px !important; min-height: 0 !important; padding: 0; border: 2px solid var(--dash); border-radius: 50% !important; color: var(--bad); background: #fff; }
+.admin-app .fidel-reward-menu-option-add { display: grid; flex: 0 0 34px; place-items: center; width: 34px; height: 34px; border-radius: 50%; color: var(--ink); background: var(--yellow); }
+.admin-app .fidel-reward-picker-empty { padding: 20px 10px; color: var(--ink); font-size: 13px; font-weight: 800; text-align: center; }
+.admin-app .fidel-reward-inventory-note { display: flex; align-items: flex-start; gap: 7px; color: var(--ink); font-size: 12px; font-weight: 800; }
+.admin-app .fidel-reward-inventory-note svg { flex: 0 0 auto; color: var(--green); }
+.admin-app .fidel-page .fidel-loyalty-settings > button { justify-self: end; min-width: 230px; min-height: 50px; margin-bottom: 4px; font-size: 14px; }
 
-.fidel-row {
-  display: grid;
-  grid-template-columns: 40px minmax(0, 1fr) auto auto;
-  align-items: center;
-  gap: 11px;
-  width: 100%;
-  min-height: 86px;
-  padding: 11px;
-  text-align: left;
-  color: inherit;
-  font: inherit;
-  background: #1c1c1f;
-  border: 1px solid rgba(255,255,255,.05);
-  border-radius: 13px;
-  cursor: pointer;
-  transition: background 0.15s, border-color 0.15s, transform 0.12s;
+@container fid (max-width: 860px) {
+  .admin-app .fidel-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .admin-app .fidel-accounts-table-wrap { display: none; }
+  .admin-app .fidel-accounts-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
 }
-.fidel-row:hover { background: #232327; transform: translateY(-1px); }
-.fidel-row.selected { background: rgba(227, 27, 43, 0.1); border-color: rgba(227,27,43,.4); }
-.fidel-row-avatar {
-  width: 40px; height: 40px; flex-shrink: 0; border-radius: 11px;
-  display: grid; place-items: center;
-  color: #fff; font-weight: 800; font-size: 13px;
-  box-shadow: 0 3px 10px rgba(0,0,0,.3);
+@container fid (max-width: 760px) {
+  .admin-app .fidel-grid { grid-template-columns: minmax(0, 1fr); }
+  .admin-app .fidel-side { position: static; order: -1; }
 }
+@container fid (max-width: 560px) {
+  .admin-app .fidel-page > .page-header { gap: 8px; padding-inline: 14px; }
+  .admin-app .fidel-page .fidel-art { height: 56px; }
+  .admin-app .fidel-page .fidel-art img + img { display: none; }
+  .admin-app .fidel-metrics { gap: 8px; }
+  .admin-app .fidel-metric { gap: 8px; padding: 11px 9px; }
+  .admin-app .fidel-metric-icon { flex-basis: 38px; width: 38px; height: 38px; }
+  .admin-app .fidel-section-tabs { gap: 3px; padding: 5px; border-radius: 24px; }
+  .admin-app .fidel-section-tabs button { flex-direction: column; gap: 2px; min-height: 62px; padding: 5px 0; border-radius: 19px; font-size: 11.5px; }
+  .admin-app .fidel-section-tabs b { position: absolute; top: 3px; right: 3px; min-width: 20px; height: 18px; padding: 0 5px; font-size: 9.5px; }
+  .admin-app .fidel-page :is(.fidel-card, .fidel-pending-panel, .fidel-accounts-panel) { padding: 14px 11px; }
+  .admin-app .fidel-card-head-icon { display: none; }
+  .admin-app .fidel-page .fidel-row { grid-template-columns: 42px minmax(0, 1fr) auto; gap: 9px; padding: 9px; }
+  .admin-app .fidel-row-avatar { width: 42px; height: 42px; }
+  .admin-app .fidel-row-reward { display: none; }
+  .admin-app .fidel-accounts-total { width: 54px; height: 54px; }
+  .admin-app .fidel-accounts-eyebrow { display: none; }
+  .admin-app .fidel-account-pagination { justify-content: center; }
+  .admin-app .fidel-page .fidel-loyalty-settings > button { justify-self: stretch; }
+}
+@container fid (max-width: 360px) { .admin-app .fidel-page .fidel-art { display: none; } }
+@media (max-width: 640px) { .admin-app .fidel-page .fidel-side { display: none; } }
 
-.fidel-row-body { min-width: 0; display: flex; flex-direction: column; gap: 5px; }
-.fidel-row-name { font-weight: 700; color: #fff; font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.fidel-row-meta {
-  display: flex; align-items: center; gap: 4px;
-  color: #8a8a93; font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-}
-.fidel-row-progress-track { height: 4px; border-radius: 20px; background: rgba(255,255,255,.07); overflow: hidden; max-width: 160px; }
-.fidel-row-progress-fill { height: 100%; background: linear-gradient(90deg, #E31B2B, #FFC83D); border-radius: 20px; }
+/* ═════ Tarjeta en ventana (teléfono, modelo Full China) ═════ */
+html body .fidel-customer-card-modal-overlay { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: var(--safe-modal-top, 16px) 12px var(--safe-modal-bottom, 16px); background: rgba(8,3,2,.82); backdrop-filter: blur(6px); animation: fid-fade .2s ease both; }
+html body .fidel-customer-card-modal-overlay.is-closing { pointer-events: none; animation: fid-fade .2s ease reverse both; }
+html body .fidel-customer-card-modal-overlay > .fidel-customer-card-modal { display: flex; flex-direction: column; width: min(460px, 100%); max-height: 100%; margin: 0; padding: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; border: 0; border-radius: 28px !important; background: var(--paper); box-shadow: 0 40px 90px -30px #000, 0 0 0 1px rgba(255,194,26,.28); animation: fid-in .28s var(--spring) both; }
+html body .fidel-customer-card-modal-overlay.is-closing > .fidel-customer-card-modal { animation: fid-out .2s ease both; }
+html body .fidel-customer-card-modal-overlay .fidel-customer-card-modal > * { flex-shrink: 0; }
+html body .fidel-customer-card-modal-overlay .fidel-customer-card-modal-header { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0; padding: 14px 14px 12px 18px; border: 0; color: var(--ink); background: var(--paper); }
+html body .fidel-customer-card-modal-overlay .fidel-customer-card-modal-header > div { display: flex; align-items: center; gap: 8px; min-width: 0; color: var(--red); }
+html body .fidel-customer-card-modal-overlay .fidel-customer-card-modal-header h2 { color: var(--ink); font: 400 clamp(15px, 4.6vw, 19px)/1.4 var(--display); white-space: nowrap; }
+html body .fidel-customer-card-modal-overlay .fidel-customer-card-modal-header > button { display: grid; flex: 0 0 44px; place-items: center; width: 44px !important; height: 44px !important; min-width: 0 !important; min-height: 0 !important; max-width: 44px !important; max-height: 44px !important; padding: 0 !important; border: 0 !important; border-radius: 50% !important; color: #fff !important; background: var(--ink) !important; box-shadow: 0 4px 0 rgba(0,0,0,.2) !important; }
+html body .fidel-customer-card-modal-overlay .loyalty-card { border-radius: 0; box-shadow: none; }
+html body .fidel-customer-card-modal-overlay .loyalty-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 
-.fidel-row-visits { display: flex; flex-direction: column; align-items: center; line-height: 1.1; }
-.fidel-row-visits strong { color: #FFC83D; font-weight: 900; font-size: 16px; }
-.fidel-row-visits small { color: #71717a; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
-
-.fidel-row-reward {
-  display: inline-flex; align-items: center; gap: 4px;
-  background: rgba(168, 85, 247, 0.15);
-  color: #c084fc; font-weight: 700;
-  padding: 4px 9px; border-radius: 20px; font-size: 11px; white-space: nowrap;
-}
-
-.fidel-row-add {
-  display: grid; place-items: center;
-  width: 32px; height: 32px; flex-shrink: 0;
-  background: rgba(227, 27, 43, 0.12);
-  border: 1px solid rgba(227, 27, 43, 0.4);
-  color: #FF6259;
-  border-radius: 9px;
-  cursor: pointer;
-  transition: all 0.15s;
-}
-.fidel-row-add:hover { background: #E31B2B; color: #fff; }
-
-/* ─── Paginación ─────────────────────────────────────────────────────── */
-.fidel-pagination {
-  position: relative; z-index: 1;
-  display: flex; align-items: center; justify-content: center; gap: 14px;
-  padding-top: 4px;
-}
-.fidel-pagination span { color: #a1a1aa; font-size: 12px; font-weight: 600; }
-.fidel-pagination button {
-  display: grid; place-items: center;
-  width: 32px; height: 32px;
-  background: rgba(255,255,255,.05);
-  border: 1px solid rgba(255,255,255,.1);
-  color: #fff; border-radius: 9px; cursor: pointer;
-  transition: all 0.15s;
-}
-.fidel-pagination button:hover:not(:disabled) { background: #E31B2B; border-color: #E31B2B; }
-.fidel-pagination button:disabled { opacity: .35; cursor: not-allowed; }
-
-@media (max-width: 640px) {
-  .fidel-subtitle-desktop { display: none; }
-  .fidel-subtitle-mobile { display: inline; }
-  .fidel-card-head { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: center; gap: 8px 10px; }
-  .fidel-card-head-icon { grid-column: 1; grid-row: 1; }
-  .fidel-card-head > div:nth-child(2) { grid-column: 2; grid-row: 1; min-width: 0; }
-  .fidel-card-title { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; line-height: 1.25; }
-  .fidel-card-sub { display: block; margin-top: 4px; line-height: 1.4; }
-  .fidel-card-count { grid-column: 2; grid-row: 2; justify-self: start; margin: 0; }
-  .management-workspace.management-workspace--loyalty .fidel-metrics {
-    display: flex;
-    gap: 10px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    padding: 3px 1px 8px;
-    margin: 0;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: 1px;
-    overscroll-behavior-x: contain;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    scrollbar-color: transparent transparent;
-  }
-  .management-workspace.management-workspace--loyalty .fidel-metrics::-webkit-scrollbar { display: none; width: 0; height: 0; }
-  .management-workspace.management-workspace--loyalty .fidel-metric {
-    flex: 0 0 100%;
-    width: 100%;
-    min-width: 0;
-    min-height: 108px;
-    align-items: center;
-    gap: 14px;
-    padding: 16px;
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
-    border-radius: 14px;
-  }
-  .management-workspace.management-workspace--loyalty .fidel-metric:hover { transform: none; }
-  .management-workspace.management-workspace--loyalty .fidel-metric-icon { width: 48px; height: 48px; flex: 0 0 48px; border-radius: 12px; }
-  .management-workspace.management-workspace--loyalty .fidel-metric-icon svg { width: 22px; height: 22px; }
-  .management-workspace.management-workspace--loyalty .fidel-metric-body { flex: 1; min-width: 0; }
-  .management-workspace.management-workspace--loyalty .fidel-metric-label { font-size: 12px; line-height: 1.35; white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
-  .management-workspace.management-workspace--loyalty .fidel-metric-value { font-size: 24px; white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
-  .management-workspace.management-workspace--loyalty .fidel-metric-sub { font-size: 11px; line-height: 1.4; white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
-  .fidel-carousel-hint { display: block; margin: -8px 0 0; color: #85858f; text-align: center; font-size: 11px; line-height: 1.3; }
-  .fidel-row { grid-template-columns: 36px minmax(0, 1fr) auto; row-gap: 6px; }
-  .fidel-row-reward { display: none; }
-}
-
-/* ─── Tarjeta de fidelidad ───────────────────────────────────────────── */
-.fidel-side { display: flex; flex-direction: column; gap: 16px; }
-
-.loyalty-card {
-  position: relative;
-  overflow: hidden;
-  background:
-    radial-gradient(120% 80% at 100% 0%, rgba(227,27,43,.22) 0%, transparent 55%),
-    radial-gradient(140% 90% at -10% 115%, rgba(255,200,61,.1) 0%, transparent 50%),
-    linear-gradient(160deg, #1b1416 0%, #121013 60%);
-  border: 1px solid rgba(227, 27, 43, 0.35);
-  border-radius: 18px;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  box-shadow: 0 14px 40px rgba(0,0,0,.45), 0 0 30px rgba(227,27,43,.08);
-}
-.fidel-customer-card-modal-overlay { position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:14px;animation:fidel-customer-backdrop-in 240ms ease-out both; }
-.fidel-customer-card-modal { width:min(100%,520px);max-height:calc(100dvh - 28px);overflow-y:auto;padding:14px;border:1px solid rgba(255,98,89,.28);border-radius:20px;background:linear-gradient(145deg,#1b181b,#111114 72%);box-shadow:0 24px 70px rgba(0,0,0,.72);overscroll-behavior:contain;animation:fidel-customer-dialog-in 300ms cubic-bezier(.2,.8,.2,1) both; }
-.fidel-customer-card-modal-overlay.is-closing { animation:fidel-customer-backdrop-out 200ms ease-in both; }
-.fidel-customer-card-modal-overlay.is-closing .fidel-customer-card-modal { animation:fidel-customer-dialog-out 200ms cubic-bezier(.4,0,1,1) both; }
-@keyframes fidel-customer-backdrop-in { from { opacity:0; } to { opacity:1; } }
-@keyframes fidel-customer-backdrop-out { from { opacity:1; } to { opacity:0; } }
-@keyframes fidel-customer-dialog-in { from { opacity:0;transform:translateY(18px) scale(.97); } to { opacity:1;transform:translateY(0) scale(1); } }
-@keyframes fidel-customer-dialog-out { from { opacity:1;transform:translateY(0) scale(1); } to { opacity:0;transform:translateY(10px) scale(.98); } }
-.fidel-customer-card-modal-header { display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-2px 0 12px; }
-.fidel-customer-card-modal-header>div { display:flex;align-items:center;gap:9px;min-width:0;color:#ff6259; }
-.fidel-customer-card-modal-header h2 { margin:0;color:#fff;font-size:15px;font-weight:800; }
-.fidel-customer-card-modal-header button { display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid rgba(255,255,255,.1);border-radius:11px;color:#ddd;background:#242328;cursor:pointer; }
-.fidel-customer-card-modal>.loyalty-card { padding:16px;gap:13px;box-shadow:none; }
-.loyalty-card-shine {
-  position: absolute; inset: 0;
-  background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,.05) 50%, transparent 60%);
-  pointer-events: none;
-}
-.loyalty-bg-art {
-  position: absolute;
-  right: -40px;
-  bottom: -30px;
-  width: 220px;
-  height: 260px;
-  background-image: url('/icons/loyalty-flame-bg.jpg');
-  background-position: bottom right;
-  background-size: cover;
-  background-repeat: no-repeat;
-  mix-blend-mode: screen;
-  opacity: .5;
-  pointer-events: none;
-}
-
-.loyalty-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; position: relative; z-index: 1; }
-.loyalty-kicker { font-size: 11px; color: #FF6259; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
-.loyalty-name {
-  color: #fff; font-size: 21px; font-weight: 900; margin: 4px 0 2px;
-  font-family: var(--font-display), 'Inter', sans-serif;
-  letter-spacing: .01em;
-  text-shadow: 0 2px 14px rgba(227,27,43,.35);
-}
-.loyalty-meta { color: #a1a1aa; font-size: 12px; }
-.loyalty-award {
-  width: 64px; height: 64px; flex-shrink: 0;
-  display: grid; place-items: center;
-}
-.loyalty-award > img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 4px 10px rgba(227,27,43,.45)); }
-
-/* ─── Perforación estilo ticket de comida ───────────────────────────── */
-.loyalty-perforation {
-  position: relative;
-  z-index: 1;
-  height: 0;
-  margin: -4px -20px 0;
-  border-top: 2px dashed rgba(255,255,255,.16);
-}
-.loyalty-perforation::before,
-.loyalty-perforation::after {
-  content: '';
-  position: absolute;
-  top: -10px;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 50% 35%, #171316, #0c0a0b 75%);
-  box-shadow: inset 0 1px 2px rgba(0,0,0,.6);
-}
-.loyalty-perforation::before { left: -10px; }
-.loyalty-perforation::after { right: -10px; }
-
-.loyalty-notice {
-  display: flex; align-items: center; gap: 8px;
-  background: rgba(227, 27, 43, 0.15);
-  border: 1px solid rgba(227, 27, 43, 0.35);
-  color: #ffd0cc; padding: 9px 12px; border-radius: 10px; font-size: 12px;
-  position: relative; z-index: 1;
-}
-.loyalty-notice.error { background: rgba(255, 77, 61,.15); border-color: rgba(255, 77, 61,.35); color: #fca5a5; }
-
-.loyalty-progress-block { position: relative; z-index: 1; }
-.loyalty-progress-top { display: flex; justify-content: space-between; font-size: 12px; color: #d4d4d8; margin-bottom: 7px; }
-.loyalty-progress-top strong { color: #FFC83D; }
-.loyalty-progress-bar { height: 8px; background: rgba(255,255,255,.08); border-radius: 20px; overflow: hidden; }
-.loyalty-progress-fill {
-  height: 100%; border-radius: 20px; transition: width 0.4s ease;
-  background: linear-gradient(90deg, #E31B2B, #FF9E1B, #FFC83D);
-  background-size: 200% 100%;
-  animation: loyalty-flame-flicker 2.4s ease-in-out infinite;
-}
-@keyframes loyalty-flame-flicker {
-  0%, 100% { background-position: 0% 50%; filter: brightness(1); }
-  50% { background-position: 100% 50%; filter: brightness(1.18); }
-}
-
-.loyalty-stamps {
-  position: relative; z-index: 1;
-  display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px;
-}
-.loyalty-stamp {
-  aspect-ratio: 1;
-  border-radius: 50%;
-  display: grid; place-items: center;
-  font-weight: 800; font-size: 15px; color: #71717a;
-  background: rgba(255,255,255,.03);
-  border: 2px dashed rgba(255,255,255,.14);
-}
-.loyalty-stamp.on {
-  padding: 5px;
-  background: radial-gradient(circle at 35% 30%, rgba(255,222,122,.22), rgba(227,27,43,.16) 65%);
-  border: 2px solid rgba(255,200,61,.55);
-  box-shadow: 0 0 14px rgba(255,158,27,.4), inset 0 0 0 2px rgba(255,255,255,.03);
-}
-.loyalty-stamp.on > img {
-  width: 100%; height: 100%; object-fit: contain;
-  filter: drop-shadow(0 1px 3px rgba(0,0,0,.5));
-}
-.loyalty-stamp.on:nth-child(3n)   { transform: rotate(-8deg); }
-.loyalty-stamp.on:nth-child(3n+1) { transform: rotate(6deg); }
-.loyalty-stamp.on:nth-child(3n+2) { transform: rotate(-3deg); }
-.loyalty-automatic-note { display:flex;align-items:flex-start;justify-content:flex-start;gap:7px;color:#a6d9b4;font-size:11px;line-height:1.4;text-align:left; }
-.loyalty-automatic-note svg { flex: 0 0 auto; margin-top: 1px; }
-.fidel-accounts-panel { margin-top:20px;padding:20px;border:1px solid rgba(255,255,255,.09);border-radius:18px;background:rgba(20,20,23,.88); }
-.fidel-side .fidel-accounts-panel { margin-top: 0; padding: 16px; }
-.fidel-accounts-panel>header h2 { display:flex;align-items:center;gap:9px;margin:0;color:#fff;font-size:18px; }
-.fidel-accounts-panel>header h2 svg { color:#ffd23f; }
-.fidel-accounts-panel>header p { margin:6px 0 0;color:#96969e;font-size:12px; }
-.fidel-loyalty-settings { display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;align-items:end;gap:12px;margin-top:18px;padding-bottom:17px;border-bottom:1px solid rgba(255,255,255,.08); }
-.fidel-side .fidel-loyalty-settings { grid-template-columns: minmax(0, 1fr); }
-.fidel-loyalty-settings label { display:grid;gap:7px;color:#bbb;font-size:12px;font-weight:700; }
-.fidel-loyalty-settings input,.fidel-loyalty-settings textarea { width:100%;box-sizing:border-box;min-height:39px;padding:10px;border:1px solid #37373e;border-radius:9px;color:#fff;background:#111114;font:inherit; }
-.fidel-loyalty-settings input { height:39px;padding:0 10px; }
-.fidel-loyalty-settings textarea { resize:vertical;line-height:1.45; }
-.fidel-loyalty-settings label small { color:#929099;font-size:11px;font-weight:500;line-height:1.4; }
-.fidel-reward-picker { display:grid;gap:9px;min-width:0; }
-.fidel-reward-picker-heading { display:grid;gap:5px;color:#eee;font-size:13px;font-weight:750; }
-.fidel-reward-picker-heading strong { display:flex;align-items:center;justify-content:space-between;gap:8px; }
-.fidel-reward-picker-heading strong span { padding:3px 8px;border:1px solid rgba(255,200,61,.2);border-radius:999px;color:#ffd65a;background:rgba(255,200,61,.09);font-size:11px; }
-.fidel-reward-picker-heading small { color:#929099;font-size:11px;font-weight:500;line-height:1.4; }
-.fidel-reward-selected-list { display:grid;gap:6px; }
-.fidel-reward-selected-item { display:flex;align-items:center;gap:8px;min-width:0;padding:6px 8px;border:1px solid rgba(255,200,61,.2);border-radius:10px;background:linear-gradient(110deg,rgba(255,200,61,.09),rgba(255,255,255,.025)); }
-.fidel-reward-selected-image,.fidel-reward-selected-fallback { display:grid;place-items:center;flex:0 0 48px;width:48px;height:40px;border-radius:7px;object-fit:cover;color:#f5bf45;background:#28221a; }
-.fidel-reward-selected-number { display:grid;place-items:center;flex:0 0 24px;width:24px;height:24px;border-radius:8px;color:#211600;background:#ffd34f;font-size:11px;font-weight:900; }
-.fidel-reward-selected-name { display:grid;gap:2px;min-width:0;flex:1; }
-.fidel-reward-selected-name strong { overflow:hidden;color:#fff;font-size:11px;text-overflow:ellipsis;white-space:nowrap; }
-.fidel-reward-selected-name small { overflow:hidden;color:#a4a0a5;font-size:11px;text-overflow:ellipsis;white-space:nowrap; }
-.fidel-reward-selected-item>button { display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border:1px solid rgba(255,77,91,.24);border-radius:8px;color:#ff8992;background:rgba(227,27,43,.08);cursor:pointer; }
-.fidel-reward-selected-item>button:hover { color:#fff;background:rgba(227,27,43,.28); }
-.fidel-side .fidel-loyalty-settings .fidel-reward-search { display:flex;align-items:center;gap:8px;min-height:40px;padding:0 11px;border:1px solid #37373e;border-radius:10px;color:#999;background:#111114;font-size:12px;font-weight:400; }
-.fidel-reward-search:focus-within { border-color:#ff4c59;box-shadow:0 0 0 3px rgba(227,27,43,.12); }
-.fidel-side .fidel-loyalty-settings .fidel-reward-search input { width:100%;min-width:0;height:38px;min-height:0;padding:0;border:0;outline:0;color:#fff;background:transparent;font:inherit;font-size:12px; }
-.fidel-reward-search input::placeholder { color:#85828b; }
-.fidel-reward-menu-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-height:260px;overflow:auto;padding:1px 3px 1px 1px;overscroll-behavior:contain; }
-.fidel-reward-menu-option { display:flex;align-items:center;gap:8px;min-width:0;min-height:66px;padding:7px;border:1px solid rgba(255,255,255,.08);border-radius:10px;color:#fff;background:linear-gradient(135deg,#1c1c20,#131316);text-align:left;cursor:pointer;transition:border-color .16s,background .16s,transform .16s; }
-.fidel-reward-menu-option:hover:not(:disabled) { transform:translateY(-1px);border-color:rgba(255,200,61,.52);background:linear-gradient(135deg,rgba(255,200,61,.13),#17171a); }
-.fidel-reward-menu-option:disabled { opacity:.45;cursor:not-allowed; }
-.fidel-reward-menu-option-image,.fidel-reward-menu-option-fallback { display:grid;place-items:center;flex:0 0 62px;width:62px;height:50px;border-radius:7px;object-fit:cover;color:#f5bf45;background:#28221a; }
-.fidel-reward-menu-option-fallback { border:1px solid rgba(255,200,61,.18); }
-.fidel-reward-menu-option-add { display:grid;place-items:center;flex:0 0 24px;width:24px;height:24px;margin-left:auto;border:1px solid rgba(255,77,91,.28);border-radius:50%;color:#ff8992;background:rgba(227,27,43,.1); }
-.fidel-reward-menu-option-copy { display:grid;gap:3px;min-width:0;flex:1; }
-.fidel-reward-menu-option-copy strong { overflow:hidden;font-size:11px;line-height:1.25;text-overflow:ellipsis;white-space:nowrap; }
-.fidel-reward-menu-option-copy small { color:#aaa6ad;font-size:11px;text-transform:capitalize; }
-.fidel-reward-inventory-note { display:flex;align-items:center;gap:6px;margin:0;color:#a6d9b4;font-size:11px;line-height:1.35; }
-.fidel-reward-inventory-note svg { flex:0 0 auto; }
-.fidel-reward-picker-empty { margin:0;padding:10px 11px;border:1px dashed rgba(255,255,255,.12);border-radius:9px;color:#aaa6ad;font-size:11px;line-height:1.45; }
-.fidel-side .fidel-loyalty-settings input,.fidel-side .fidel-loyalty-settings textarea { min-width: 0; }
-.fidel-loyalty-settings > button,.fidel-account-actions button { display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:0 12px;border:1px solid rgba(227,27,43,.42);border-radius:9px;color:#fff;background:rgba(227,27,43,.15);font-size:12px;font-weight:700;cursor:pointer; }
-.fidel-side .fidel-loyalty-settings > button { width: 100%; }
-.fidel-admin-notice { margin:12px 0 0;padding:10px 12px;border-radius:9px;color:#bde8ca;background:rgba(38,132,76,.14);font-size:12px; }
-.fidel-accounts-heading { display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px; }
-.fidel-accounts-heading h3 { margin:0;color:#eee;font-size:15px; }
-.fidel-accounts-heading>span,.fidel-account-status { padding:4px 8px;border-radius:20px;color:#ffd96a;background:rgba(255,200,61,.1);font-size:11px;font-weight:800; }
-.fidel-accounts-list { display:grid;gap:8px;margin-top:10px; }
-.fidel-accounts-list>p { color:#888;font-size:12px; }
-.fidel-accounts-list article { display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:12px;border:1px solid rgba(255,255,255,.07);border-radius:12px;background:rgba(255,255,255,.025); }
-.fidel-side .fidel-accounts-list article { grid-template-columns: minmax(0, 1fr) auto; gap: 9px; }
-.fidel-accounts-list article>div:first-child { display:grid;gap:5px;min-width:0; }
-.fidel-accounts-list article strong { color:#fff;font-size:13px; }
-.fidel-accounts-list article small { overflow-wrap:anywhere;color:#9a989f;font-size:11px; }
-.fidel-account-status.active { color:#a6e7b5;background:rgba(46,153,78,.13); }
-.fidel-account-status.disabled { color:#ff9ba1;background:rgba(227,27,43,.12); }
-.fidel-account-actions { display:flex;gap:7px; }
-.fidel-side .fidel-account-actions { grid-column: 1 / -1; justify-content: flex-end; }
-.fidel-account-actions button { min-height:34px;padding:0 9px;font-size:11px; }
-.fidel-password-note { display:block;margin-top:12px;color:#89878e;font-size:11px; }
-@media(max-width:700px) { .fidel-loyalty-settings { grid-template-columns:1fr; }.fidel-accounts-list article { grid-template-columns:minmax(0,1fr) auto;gap:9px; }.fidel-account-actions { grid-column:1/-1;justify-content:flex-end; }.fidel-account-actions button { flex:1; }.fidel-accounts-panel { padding:15px; } }
-@media(max-width:420px) { .fidel-reward-menu-grid { grid-template-columns:1fr;max-height:230px; }.fidel-reward-picker-heading { font-size:12px; } }
-
-@media(max-width:640px) {
-  .management-workspace--loyalty .fidel-side { display:none; }
-  .fidel-customer-card-modal-overlay { padding:10px; }
-  .fidel-customer-card-modal { max-height:calc(100dvh - 20px);padding:12px;border-radius:18px; }
-  .fidel-customer-card-modal>.loyalty-card { padding:14px;gap:12px;border-radius:14px; }
-}
-@media(prefers-reduced-motion:reduce) {
-  .fidel-customer-card-modal-overlay,.fidel-customer-card-modal,.fidel-customer-card-modal-overlay.is-closing,.fidel-customer-card-modal-overlay.is-closing .fidel-customer-card-modal { animation:none; }
-}
-
-.loyalty-reward-box {
-  position: relative; z-index: 1;
-  display: flex; flex-direction: column; align-items: stretch; gap: 12px;
-  background: rgba(0,0,0,.35);
-  border: 1px solid rgba(255,255,255,.06);
-  border-radius: 12px; padding: 12px 14px;
-}
-.loyalty-reward-info { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.loyalty-reward-label { font-size: 11px; color: #8a8a93; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
-.loyalty-reward-value { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; color: #fff; font-weight: 700; font-size: 13px; line-height: 1.35; }
-.fidel-customer-reward-row { display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;border:1px solid rgba(255,200,61,.24);border-radius:10px;background:rgba(255,200,61,.06); }
-.fidel-customer-reward-row>span { display:grid;gap:4px;min-width:0; }
-.fidel-customer-reward-row strong { color:#ffe6a5;font-size:12px; }
-.fidel-customer-reward-row small,.fidel-customer-redeemed small { color:#98939b;font-size:11px; }
-.fidel-customer-reward-row button { flex:none;min-height:34px;padding:0 10px;border:1px solid rgba(227,27,43,.5);border-radius:9px;color:#fff;background:rgba(227,27,43,.18);font-size:11px;font-weight:750;cursor:pointer; }
-.fidel-customer-reward-row button:disabled { opacity:.55;cursor:wait; }
-.fidel-customer-redeemed { border-top:1px solid rgba(255,255,255,.08);padding-top:9px;color:#bbb;font-size:11px; }
-.fidel-customer-redeemed summary { cursor:pointer; }
-.fidel-customer-redeemed>div { display:flex;justify-content:space-between;gap:10px;margin-top:7px;padding:8px;border-radius:8px;background:#ffffff08;color:#c4bfc7;filter:saturate(.45);opacity:.7; }
-.loyalty-mark-btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  width: 100%;
-  background: linear-gradient(135deg, #E31B2B, #8f0f1a);
-  color: #fff; border: 1px solid #E31B2B;
-  padding: 11px 14px; border-radius: 10px;
-  font-weight: 800; font-size: 12.5px; cursor: pointer;
-  white-space: nowrap; flex-shrink: 0;
-  box-shadow: 0 6px 16px rgba(227,27,43,.35);
-  transition: transform 0.1s;
-}
-.loyalty-mark-btn:hover { transform: scale(1.03); }
-.loyalty-mark-btn:active { transform: scale(0.97); }
-
-/* Programa de fidelización: ajustes en una secuencia clara y equilibrada. */
-.fidel-program-panel { display:grid; gap:20px; padding:clamp(18px,2.4vw,30px); }
-.fidel-program-panel > header { padding-bottom:16px; border-bottom:1px solid rgba(255,255,255,.08); }
-.fidel-program-panel .fidel-loyalty-settings { display:grid; grid-template-columns:minmax(0,1fr); align-items:stretch; gap:16px; margin:0; padding:0; border:0; }
-.fidel-program-panel .fidel-loyalty-settings > label { grid-template-columns:minmax(0,1fr) minmax(140px,220px); align-items:center; gap:16px; min-height:76px; padding:14px 18px; border:1px solid rgba(255,255,255,.09); border-radius:14px; color:#f3f1f4; background:linear-gradient(110deg,rgba(227,27,43,.1),rgba(255,255,255,.025)); font-size:14px; }
-.fidel-program-panel .fidel-loyalty-settings > label input { height:44px; border-color:rgba(255,255,255,.13); border-radius:10px; background:#101013; font-size:15px; }
-.fidel-program-panel .fidel-reward-picker { gap:14px; padding:18px; border:1px solid rgba(255,255,255,.09); border-radius:16px; background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(10,10,12,.4)); }
-.fidel-program-panel .fidel-reward-picker-heading { gap:6px; }
-.fidel-program-panel .fidel-reward-picker-heading strong { justify-content:flex-start; gap:12px; font-size:15px; }
-.fidel-program-panel .fidel-reward-picker-heading small { color:#aaa6ad; font-size:12px; }
-.fidel-program-panel .fidel-reward-search { display:flex; align-items:center; gap:10px; min-height:46px; padding:0 14px; border:1px solid #37373e; border-radius:11px; color:#999; background:#111114; }
-.fidel-program-panel .fidel-reward-search:focus-within { border-color:#ff4c59; box-shadow:0 0 0 3px rgba(227,27,43,.12); }
-.fidel-program-panel .fidel-reward-search input { width:100%; min-width:0; height:44px; min-height:0; padding:0; border:0; outline:0; color:#fff; background:transparent; font:inherit; font-size:13px; }
-.fidel-program-panel .fidel-reward-menu-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; max-height:440px; padding:2px 4px 2px 2px; }
-.fidel-program-panel .fidel-reward-menu-option { min-height:76px !important; height:auto; gap:10px; padding:8px; }
-.fidel-program-panel .fidel-reward-menu-option-image,.fidel-program-panel .fidel-reward-menu-option-fallback { flex-basis:76px; width:76px; height:58px; border-radius:8px; }
-.fidel-program-panel .fidel-reward-menu-option-copy strong { font-size:11px; }
-.fidel-program-panel .fidel-reward-menu-option-copy small { font-size:11px; }
-.fidel-program-panel .fidel-reward-selected-list { grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:8px; }
-.fidel-program-panel .fidel-reward-selected-item { min-height:56px; padding:8px 10px; }
-.fidel-program-panel .fidel-reward-inventory-note { padding-top:2px; font-size:12px; }
-.fidel-program-panel .fidel-loyalty-settings > button { justify-self:end; min-width:190px; min-height:46px; padding:0 20px; border-radius:11px; font-size:13px; }
-@media (max-width:1100px) {
-  .fidel-program-panel .fidel-reward-menu-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-}
-@media (max-width:700px) {
-  .fidel-program-panel { padding:16px; gap:16px; }
-  .fidel-program-panel .fidel-loyalty-settings > label { grid-template-columns:minmax(0,1fr) 110px; gap:10px; padding:12px; font-size:12px; }
-  .fidel-program-panel .fidel-reward-picker { padding:13px; }
-  .fidel-program-panel .fidel-reward-menu-grid { grid-template-columns:1fr; max-height:340px; }
-  .fidel-program-panel .fidel-loyalty-settings > button { width:100%; }
-}
-
-/* Cuentas Mi perfil: directorio visual para búsqueda y gestión frecuente. */
-.fidel-accounts-page { gap:0; padding:clamp(20px,2.5vw,34px); border-color:rgba(255,255,255,.1); background:radial-gradient(ellipse at 0 0,rgba(227,27,43,.11),transparent 38%),linear-gradient(145deg,#171619,#111113 72%); }
-.fidel-accounts-page-head { align-items:center; padding-bottom:22px; border-bottom:1px solid rgba(255,255,255,.08); }
-.fidel-accounts-eyebrow { display:block; margin-bottom:7px; color:#ff7774; font-size:11px; font-weight:850; letter-spacing:.14em; }
-.fidel-accounts-page-head h2 { gap:10px; font-size:22px; }
-.fidel-accounts-page-head h2 svg { width:22px;height:22px;padding:9px;box-sizing:content-box;border:1px solid rgba(255,98,89,.2);border-radius:12px;color:#ff6259;background:rgba(227,27,43,.12); }
-.fidel-accounts-page-head p { margin:7px 0 0 42px;max-width:620px;color:#a4a1a8;font-size:13px;line-height:1.5; }
-.fidel-accounts-total { display:grid;place-items:center;align-content:center;gap:2px;min-width:78px;height:72px;padding:0 12px;border:1px solid rgba(255,200,61,.2);border-radius:16px;color:#ffd65a;background:linear-gradient(145deg,rgba(255,200,61,.12),rgba(255,200,61,.04)); }
-.fidel-accounts-total strong { font-size:23px;line-height:1;font-weight:900; }
-.fidel-accounts-total small { color:#bdb3a0;font-size:11px;font-weight:750; }
-.fidel-account-search { width:min(100%,760px);max-width:none;height:54px;margin-top:22px;border-color:rgba(255,255,255,.09);background:#19191d; }
-.fidel-account-search:focus-within { border-color:rgba(255,98,89,.52);box-shadow:0 0 0 3px rgba(227,27,43,.1); }
-.fidel-account-search input { font-size:14px; }
-.fidel-accounts-page .fidel-accounts-list { grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:14px;margin-top:20px; }
-.fidel-accounts-page .fidel-accounts-list article.fidel-account-card { display:flex;flex-direction:column;align-items:stretch;gap:17px;min-width:0;min-height:0;padding:17px;border-color:rgba(255,255,255,.08);border-radius:16px;background:linear-gradient(145deg,#202023,#17171a);transition:transform .18s,border-color .18s,box-shadow .18s; }
-.fidel-accounts-page .fidel-accounts-list article.fidel-account-card:hover { transform:translateY(-2px);border-color:rgba(255,98,89,.36);box-shadow:0 12px 28px rgba(0,0,0,.2); }
-.fidel-accounts-page .fidel-accounts-list article.fidel-account-card .fidel-account-card-head { display:flex;align-items:center;gap:11px;min-width:0; }
-.fidel-account-card-head { display:flex;align-items:center;gap:11px;min-width:0; }
-.fidel-account-avatar { display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border:1px solid rgba(255,255,255,.12);border-radius:13px;color:#fff;font-size:13px;font-weight:900;box-shadow:0 5px 14px rgba(0,0,0,.2); }
-.fidel-account-identity { display:grid;gap:4px;flex:1;min-width:0; }
-.fidel-accounts-page .fidel-account-identity strong { overflow:hidden;color:#fff;font-size:14px;text-overflow:ellipsis;white-space:nowrap; }
-.fidel-account-identity>span { color:#8e8b94;font-size:11px; }
-.fidel-accounts-page .fidel-account-status { display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;padding:6px 9px;font-size:11px; }
-.fidel-account-status i { width:6px;height:6px;border-radius:50%;background:currentColor; }
-.fidel-account-details { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px; }
-.fidel-account-details>span { display:grid;gap:5px;min-width:0;padding:10px 11px;border:1px solid rgba(255,255,255,.055);border-radius:10px;background:rgba(0,0,0,.16); }
-.fidel-account-details small { color:#77747e;font-size:11px;font-weight:800;letter-spacing:.08em; }
-.fidel-account-details strong { overflow:hidden;color:#d5d2d9;font-size:11px;font-weight:650;text-overflow:ellipsis;white-space:nowrap; }
-.fidel-account-details .fidel-account-email { grid-column:1/-1; }
-.fidel-accounts-page .fidel-account-actions { margin-top:auto; }
-.fidel-accounts-page .fidel-account-actions button { width:100%;min-height:42px;border-color:rgba(255,98,89,.28);border-radius:11px;color:#ffaaa5;background:rgba(227,27,43,.09);font-size:12px;transition:background .15s,border-color .15s,color .15s; }
-.fidel-accounts-page .fidel-account-actions button:hover { border-color:#e31b2b;color:#fff;background:#c91828; }
-.fidel-accounts-page .fidel-account-pagination { margin-top:20px;padding:16px 0 0; }
-.fidel-accounts-page .fidel-password-note { display:flex;align-items:center;gap:7px;margin-top:17px;padding:12px 14px;border:1px solid rgba(255,255,255,.06);border-radius:10px;color:#93909a;background:rgba(255,255,255,.025); }
-.fidel-accounts-page .fidel-password-note svg { flex:0 0 auto;color:#a6d9b4; }
-.fidel-accounts-empty { grid-column:1/-1;display:grid;justify-items:center;gap:8px;padding:44px 20px;border:1px dashed rgba(255,255,255,.14);border-radius:15px;color:#99969f;text-align:center;background:rgba(255,255,255,.02); }
-.fidel-accounts-empty svg { margin-bottom:3px;color:#ff6259; }
-.fidel-accounts-empty strong { color:#eee;font-size:15px; }
-.fidel-accounts-empty span { font-size:12px; }
-@media(max-width:1100px) { .fidel-accounts-page .fidel-accounts-list { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-@media(max-width:700px) {
-  .fidel-accounts-page { padding:16px; }
-  .fidel-accounts-page-head { align-items:flex-start;gap:10px; }
-  .fidel-accounts-page-head h2 { font-size:18px; }
-  .fidel-accounts-page-head p { margin-left:0;font-size:12px; }
-  .fidel-accounts-total { min-width:58px;height:60px;padding:0 8px;border-radius:13px; }
-  .fidel-accounts-total strong { font-size:19px; }
-  .fidel-account-search { height:48px;margin-top:16px; }
-  .fidel-accounts-page .fidel-accounts-list { grid-template-columns:1fr;gap:10px;margin-top:14px; }
-  .fidel-accounts-page .fidel-accounts-list article.fidel-account-card { gap:13px;padding:14px; }
-  .fidel-account-pagination { flex-direction:column;align-items:stretch; }
-  .fidel-account-pagination>div { justify-content:space-between; }
-}
-
-/* En pantallas medianas y grandes, las cuentas se leen como directorio tabular. */
-.fidel-accounts-table-wrap { display:block;width:100%;margin-top:20px;overflow-x:auto;border:1px solid rgba(255,255,255,.08);border-radius:15px;background:rgba(12,12,14,.38); }
-.fidel-accounts-table { width:100%;min-width:720px;border-collapse:separate;border-spacing:0;text-align:left; }
-.fidel-accounts-table th { height:46px;padding:0 17px;border-bottom:1px solid rgba(255,255,255,.08);color:#85828c;background:rgba(255,255,255,.025);font-size:11px;font-weight:850;letter-spacing:.09em;text-transform:uppercase; }
-.fidel-accounts-table td { height:72px;padding:10px 17px;border-bottom:1px solid rgba(255,255,255,.055);color:#cbc8d0;font-size:12px; }
-.fidel-accounts-table tbody tr:last-child td { border-bottom:0; }
-.fidel-accounts-table tbody tr { transition:background .14s; }
-.fidel-accounts-table tbody tr:hover { background:rgba(255,255,255,.025); }
-.fidel-account-table-customer { display:flex;align-items:center;gap:11px;min-width:190px; }
-.fidel-account-table-customer strong { overflow:hidden;color:#fff;font-size:13px;text-overflow:ellipsis;white-space:nowrap; }
-.fidel-account-table-customer .fidel-account-avatar { width:38px;height:38px;flex-basis:38px;border-radius:11px;font-size:11px; }
-.fidel-account-table-contact { display:grid;gap:4px; }
-.fidel-account-table-contact strong { color:#e6e3e8;font-size:12px;font-weight:650; }
-.fidel-account-table-contact small { max-width:240px;overflow:hidden;color:#898690;font-size:11px;text-overflow:ellipsis;white-space:nowrap; }
-.fidel-table-muted { color:#797680; }
-.fidel-accounts-table .fidel-account-status { display:inline-flex;align-items:center;gap:6px;padding:6px 9px;white-space:nowrap; }
-.fidel-account-table-action { display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:0 11px;border:1px solid rgba(255,98,89,.24);border-radius:9px;color:#ffaaa5;background:rgba(227,27,43,.08);font:inherit;font-size:11px;font-weight:750;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s,color .15s; }
-.fidel-account-table-action:hover { border-color:#e31b2b;color:#fff;background:#c91828; }
-.fidel-accounts-page .fidel-accounts-list { display:none; }
-@media(max-width:700px) {
-  .fidel-accounts-table-wrap { display:none; }
-  .fidel-accounts-page .fidel-accounts-list { display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px; }
-}
-
-/* Premio con elección de proteína */
-.fidel-loyalty-settings .fidel-reward-mode { display:flex;align-items:center;gap:10px;grid-column:1 / -1;padding:12px;border:1px solid rgba(255,255,255,.08);border-radius:10px;background:rgba(255,255,255,.03);color:#e5e5e8;font-size:13px;font-weight:700;cursor:pointer; }
-.fidel-loyalty-settings .fidel-reward-mode input { flex:0 0 auto;width:18px;height:18px;min-height:0;padding:0;accent-color:#e31b2b; }
-.fidel-reward-choice { display:grid;gap:4px;color:#bbb;font-size:11px;font-weight:700; }
-.fidel-reward-choice select { min-height:36px;padding:0 8px;border:1px solid #37373e;border-radius:9px;color:#fff;background:#111114;font:inherit;font-size:12px; }
-
-/* Legibilidad en teléfono */
-@media (max-width: 640px) {
-  .fidel-section-tabs { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible; }
-  .fidel-section-tabs { gap:6px; }
-  .fidel-section-tabs button { flex:none;min-width:0;min-height:48px;gap:6px;padding:4px 8px;font-size:12.5px;line-height:1.2;white-space:normal;text-align:left; }
-  .fidel-section-tabs button>b { min-width:20px;height:20px;padding:0 5px; }
-  .fidel-loyalty-settings { grid-template-columns:minmax(0,1fr); }
-  .fidel-loyalty-settings label { font-size:14px;color:#d6d4d9; }
-  .fidel-loyalty-settings input,.fidel-loyalty-settings textarea { font-size:16px;min-height:44px; }
-  .fidel-loyalty-settings input { height:44px; }
-  .fidel-loyalty-settings .fidel-reward-mode { font-size:14px;line-height:1.35; }
-  .fidel-loyalty-settings .fidel-reward-mode input { width:22px;height:22px;min-height:0; }
-  .fidel-loyalty-settings label.fidel-reward-name { grid-template-columns:minmax(0,1fr); }
-  .fidel-program-panel .fidel-reward-picker-heading strong { font-size:16px; }
-  .fidel-program-panel .fidel-reward-picker-heading small { font-size:13px;line-height:1.45; }
-  .fidel-program-panel .fidel-reward-selected-item { gap:7px;padding:8px; }
-  .fidel-program-panel .fidel-reward-selected-image,.fidel-program-panel .fidel-reward-selected-fallback { flex-basis:44px;width:44px;height:44px; }
-  .fidel-program-panel .fidel-reward-selected-number { flex-basis:22px;width:22px;height:22px; }
-  .fidel-program-panel .fidel-reward-selected-name strong { overflow:visible;font-size:13.5px;line-height:1.3;white-space:normal; }
-  .fidel-program-panel .fidel-reward-selected-name small { overflow:visible;font-size:12px;white-space:normal; }
-  .fidel-program-panel .fidel-reward-selected-item>button { flex-basis:36px;width:36px;height:36px; }
-  .fidel-program-panel .fidel-reward-menu-grid { grid-template-columns:minmax(0,1fr);max-height:420px; }
-  .fidel-program-panel .fidel-reward-menu-option { min-height:72px !important;height:auto;gap:10px;padding:10px; }
-  .fidel-program-panel .fidel-reward-menu-option-image,.fidel-program-panel .fidel-reward-menu-option-fallback { align-self:center;flex:0 0 60px;width:60px;height:52px;border-radius:9px;object-fit:cover; }
-  .fidel-program-panel .fidel-reward-menu-option-copy strong { overflow:visible;font-size:14px;line-height:1.3;white-space:normal; }
-  .fidel-program-panel .fidel-reward-menu-option-copy small { font-size:12px; }
-  .fidel-reward-search input { font-size:16px; }
-  .fidel-account-search .filter-search-input { font-size:14px; }
-  .fidel-reward-inventory-note { font-size:12px;line-height:1.45; }
-  .fidel-reward-choice { font-size:13px; }
-  .fidel-reward-choice select { min-height:44px;font-size:16px; }
-  .fidel-pending-customer strong { white-space:normal;font-size:15px; }
-  .fidel-pending-prize span { font-size:15px; }
-  .fidel-pending-customer small,.fidel-pending-prize small { font-size:12px; }
-  .fidel-pending-list article > button { min-height:44px;font-size:13px; }
-  .fidel-customer-reward-row { flex-wrap:wrap;gap:8px; }
-  .fidel-customer-reward-row strong { font-size:14px; }
-  .fidel-customer-reward-row small { font-size:12px; }
-  .fidel-customer-reward-row button { min-height:44px;font-size:13px; }
-}
-
-.fidel-row-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; white-space: normal; overflow-wrap: anywhere; }
-
-@media (min-width: 761px) and (max-width: 1100px) {
-  .admin-app .fidel-section-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; }
-  .admin-app .fidel-section-tabs > button { justify-content: center; min-width: 0; }
-}
-
-/* ===== Resumen visible de una vez y clientes en filas compactas ===== */
-.admin-app .management-workspace.management-workspace--loyalty .fidel-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; overflow: visible; margin: 0; padding: 0; }
-.admin-app .management-workspace.management-workspace--loyalty .fidel-metric { width: auto; min-width: 0; min-height: 0; }
-.admin-app .management-workspace.management-workspace--loyalty .fidel-carousel-hint { display: none; }
-@media (max-width: 1023px) {
-  .admin-app .management-workspace.management-workspace--loyalty .fidel-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .admin-app .management-workspace.management-workspace--loyalty .fidel-metric { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 14px; }
-  .admin-app .management-workspace.management-workspace--loyalty .fidel-metric-icon { width: 34px; height: 34px; flex: 0 0 34px; border-radius: 10px; }
-  .admin-app .management-workspace.management-workspace--loyalty .fidel-metric-icon svg { width: 18px; height: 18px; }
-  .admin-app .management-workspace.management-workspace--loyalty .fidel-metric-body { display: flex; flex-direction: column; flex: 1; min-width: 0; }
-  .admin-app .management-workspace.management-workspace--loyalty .fidel-metric-label { font-size: 12.5px; white-space: normal; }
-  .admin-app .management-workspace.management-workspace--loyalty .fidel-metric-value { font-size: 21px; line-height: 1.2; white-space: nowrap; }
-  .admin-app .management-workspace.management-workspace--loyalty .fidel-metric-sub { display: none; }
-  .admin-app .management-workspace--loyalty .fidel-section-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 5px; }
-  .admin-app .management-workspace--loyalty .fidel-section-tabs > button { flex-direction: column; justify-content: center; gap: 3px; min-height: 66px; padding: 6px 2px; font-size: 12px; text-align: center; }
-}
-.admin-app .management-workspace--loyalty .fidel-row { min-height: 60px; padding: 8px 10px; }
-.admin-app .management-workspace--loyalty .fidel-row-name { font-size: 14.5px; }
-.admin-app .management-workspace--loyalty .fidel-row-meta { font-size: 12.5px; }
+@keyframes fid-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
+@keyframes fid-deal { from { opacity: 0; transform: translateY(12px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes fid-pop { from { scale: .5; } to { scale: 1; } }
+@keyframes fid-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fid-in { from { opacity: 0; transform: translateY(14px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes fid-out { to { opacity: 0; transform: translateY(8px) scale(.98); } }
+@media (prefers-reduced-motion: reduce) { .admin-app .fidel-page *, html body .fidel-customer-card-modal-overlay, html body .fidel-customer-card-modal-overlay * { animation: none !important; transition: none !important; } }
+/* Botones redondos: círculos exactos por encima de los tamaños globales. */
+html body .fidel-customer-card-modal-overlay .fidel-customer-card-modal-header.fidel-customer-card-modal-header.fidel-customer-card-modal-header > button { flex: 0 0 44px !important; width: 44px !important; height: 44px !important; max-width: 44px !important; max-height: 44px !important; }
+.admin-app .fidel-page .fidel-reward-selected-item.fidel-reward-selected-item > button, .admin-app .fidel-page .search-clear-btn.search-clear-btn { min-width: 0 !important; }
+.admin-app .fidel-page .fidel-card-head > div:not(.fidel-card-head-icon) { container-type: inline-size; }
+.admin-app .fidel-page .fidel-card-head .fidel-card-sub { font-size: clamp(10.5px, 4.9cqi, 13px); }
+.admin-app .fidel-page .fidel-password-note { text-align: center; }

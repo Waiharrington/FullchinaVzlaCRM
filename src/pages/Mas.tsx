@@ -36,7 +36,7 @@ import { alertDialog, confirmDialog } from '../components/ConfirmDialog'
 import { EmptyState } from '../components/EmptyState'
 import { PageSkeleton } from '../components/PageSkeleton'
 import { DateField } from '../components/DateField'
-import { Loader2, Users, Award, MessageSquare, Tag, Lock, FileText, Trash2, CreditCard, Settings, ChevronLeft, ChevronRight, Printer, Search, History } from 'lucide-react'
+import { Loader2, Users, Award, MessageSquare, Tag, Lock, FileText, Trash2, CreditCard, Settings, ChevronLeft, ChevronRight, Printer, Search, History, X } from 'lucide-react'
 import { useLiveDataRefresh } from '../lib/liveDataRefresh'
 
 type Tab = 'credits' | 'close' | 'delivery'
@@ -377,18 +377,19 @@ export function Mas() {
   if (loading && isCreditsModule) return <PageSkeleton screen="creditos" />
 
   return (
-    <div className={`page mas-page animate-fade-in management-workspace ${isCreditsModule ? 'management-workspace--credits' : 'management-workspace--settings'}`}>
-      <header className="page-header management-workspace-header">
-        <div>
+    <div className={`page mas-page animate-fade-in ${isCreditsModule ? 'mas-page--credits' : 'mas-page--settings'}`}>
+      <header className="page-header">
+        <div className="mas-title-wrap">
           <h1 className="page-title">
             {isCreditsModule ? <CreditCard size={22} className="page-title-icon" /> : <Settings size={22} className="page-title-icon" />}
             {isCreditsModule ? 'Cuentas por cobrar' : 'Configuración'}
           </h1>
           <p className="page-subtitle">{isCreditsModule ? <>Créditos y pagos pendientes.</> : <>Administra accesos y ajustes.</>}</p>
         </div>
+        <span className="mas-art" aria-hidden="true"><img src={isCreditsModule ? '/optimized/pedir-v2/platos/d82a1cdc.webp' : '/optimized/pedir-v2/wok-mark.webp'} alt="" /></span>
       </header>
 
-      {!isCreditsModule && <div className="module-shortcuts-grid management-workspace-metrics mb-6">
+      {!isCreditsModule && <div className="module-shortcuts-grid">
         <a href="/equipo" className="card shortcut-card"><span className="shortcut-icon"><Users size={28} /></span><div className="shortcut-info"><span className="shortcut-title">Equipo y Usuarios</span><span className="shortcut-desc">Roles y accesos del personal</span></div></a>
         <a href="/fidelizacion" className="card shortcut-card"><span className="shortcut-icon"><Award size={28} /></span><div className="shortcut-info"><span className="shortcut-title">Fidelización</span><span className="shortcut-desc">Clientes frecuentes y beneficios</span></div></a>
         <a href="/marketing" className="card shortcut-card"><span className="shortcut-icon"><MessageSquare size={28} /></span><div className="shortcut-info"><span className="shortcut-title">WhatsApp Bot</span><span className="shortcut-desc">Mensajes y automatizaciones</span></div></a>
@@ -646,8 +647,11 @@ export function Mas() {
         <div className={`modal-overlay mas-credit-overlay ${closingPayment ? 'closing' : ''}`} onClick={() => closePaymentModal()}>
           <div className="modal animate-slide-up mas-modal-glow" onClick={(e) => e.stopPropagation()}>
             <div className="mas-modal-header-glow">
-              <h3 className="modal-title">Abonar a crédito</h3>
-              <p className="modal-subtitle">{paymentModal.customerName}</p>
+              <div>
+                <h3 className="modal-title">Abonar a crédito</h3>
+                <p className="modal-subtitle">{paymentModal.customerName}</p>
+              </div>
+              <button type="button" className="mas-modal-close" aria-label="Cerrar ventana" onClick={() => closePaymentModal()}><X size={20} /></button>
             </div>
             <div className="mas-debt-highlight">
               <span className="modal-remaining">Pendiente</span>

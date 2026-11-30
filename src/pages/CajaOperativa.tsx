@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { ArrowDownLeft, ArrowLeftRight, ArrowUpRight, Banknote, Clock3, LockKeyhole, Plus, RefreshCw, WalletCards } from 'lucide-react'
+import { ArrowDownLeft, ArrowLeftRight, ArrowUpRight, Banknote, Clock3, LockKeyhole, Plus, RefreshCw, WalletCards, X } from 'lucide-react'
 import { useAuth } from '../context/auth-context'
 import { StyledSelect } from '../components/StyledSelect'
 import Toast from '../components/Toast'
@@ -189,12 +189,13 @@ export function CajaOperativa() {
   if (initialLoading) return <PageSkeleton screen="caja-operativa" />
 
   return (
-    <div className="page cash-ops-page animate-fade-in management-workspace management-workspace--cash-ops">
-      <header className="cash-ops-header management-workspace-header">
-        <div>
+    <div className="page cash-ops-page animate-fade-in">
+      <header className="cash-ops-header">
+        <div className="cash-ops-title-wrap">
           <h1 className="page-title"><WalletCards size={22} className="page-title-icon" /><span className="cash-ops-title-desktop">Apertura y cierre de caja</span><span className="cash-ops-title-mobile">Control de caja</span></h1>
           <p>El efectivo que debe haber en la caja.</p>
         </div>
+        <span className="cash-ops-art" aria-hidden="true"><img src="/optimized/pedir-v2/platos/d82a1cdc.webp" alt="" /><img src="/optimized/pedir-v2/caja.webp" alt="" /></span>
         <button className="cash-refresh" onClick={() => void refresh()} disabled={loading} aria-label="Actualizar caja" title="Actualizar caja">
           <RefreshCw size={18} className={loading ? 'is-spinning' : ''} /><span className="cash-refresh-label">Actualizar</span>
         </button>
@@ -228,7 +229,7 @@ export function CajaOperativa() {
             <span><Clock3 size={15} /> Abierto {new Date(session.openedAt).toLocaleString('es-VE')}</span>
           </section>
 
-          <section className="cash-currency-grid management-workspace-metrics">
+          <section className="cash-currency-grid">
             <article className="cash-currency-card usd">
               <div className="cash-currency-heading"><span>Efectivo en dólares</span><strong>{money(session.expectedCashUsd)}</strong><small>Debe haber en la caja</small></div>
               <div className="cash-currency-details"><div><span>Fondo inicial</span><b>{money(session.openingCashUsd)}</b></div><div><span>Ventas en efectivo</span><b>{money(session.cashSalesUsd)}</b></div><div><span>Entradas / salidas</span><b>{money(session.movementInUsd - session.movementOutUsd)}</b></div></div>
@@ -344,9 +345,9 @@ export function CajaOperativa() {
       {showClose && session && createPortal(
         <div className={`cash-modal-backdrop ${closingClose ? 'closing' : ''}`} onClick={() => closeCloseModal()}>
           <form className="cash-close-modal" onSubmit={handleClose} onClick={event => event.stopPropagation()}>
-            <span className="cash-ops-eyebrow">Arqueo del turno #{session.sessionNumber}</span>
+            <header className="cash-modal-head"><div><span className="cash-ops-eyebrow">Arqueo del turno #{session.sessionNumber}</span>
             <h2>Cuenta el efectivo físico</h2>
-            <p>Escribe lo que contaste. Abajo ves si falta o sobra.</p>
+            <p>Abajo ves si falta o sobra.</p></div><button type="button" className="cash-modal-close" aria-label="Cerrar ventana" onClick={() => closeCloseModal()}><X size={20} /></button></header>
             <div className="cash-close-grid">
               <label>Contado USD<NumberStepper min={0} step={0.01} value={countedUsd} onChange={(v) => setCountedUsd(v)} required /><small>Esperado: {money(session.expectedCashUsd)}</small></label>
               <label>Contado Bs.<NumberStepper min={0} step={0.01} value={countedVes} onChange={(v) => setCountedVes(v)} required /><small>Esperado: {money(session.expectedCashVes, 'VES')}</small></label>

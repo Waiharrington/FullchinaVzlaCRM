@@ -5,6 +5,9 @@
     <link rel="icon" type="image/svg+xml" href="/icons/browser-tab-seal.svg?v=1" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#000000" />
+    <!-- El diseño es fijo: el modo oscuro del teléfono o del navegador no lo altera. -->
+    <meta name="color-scheme" content="only light" />
+    <meta name="supported-color-schemes" content="light" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="description" content="Full China - Sistema Operativo de Food Truck" />
@@ -30,6 +33,7 @@
     <link rel="preload" as="image" href="/optimized/root/logo.webp" type="image/webp" fetchpriority="high" />
     <title>Full China</title>
     <style>
+      :root { color-scheme: only light; }
       html, body, #root { background-color: #0a0b0e; }
       .fc-loading {
           position: fixed; inset: 0; z-index: 99999;

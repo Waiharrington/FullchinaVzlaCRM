@@ -207,7 +207,7 @@ export function DeliverySettings() {
         {testEstimate && (
           <div className="ds-test-result">
             Distancia estimada: <strong>{testEstimate.distanceKm.toFixed(1)} km</strong> ·{' '}
-            {testEstimate.fee != null ? <>Delivery: <strong>${testEstimate.fee.toFixed(2)}</strong></> : <strong style={{ color: '#f87171' }}>Fuera de las zonas configuradas</strong>}
+            {testEstimate.fee != null ? <>Delivery: <strong>${testEstimate.fee.toFixed(2)}</strong></> : <strong>Fuera de las zonas configuradas</strong>}
           </div>
         )}
       </div>

@@ -440,10 +440,10 @@ export function Equipo() {
   }
 
   return (
-    <div className="page equipo-page animate-fade-in management-workspace management-workspace--team">
+    <div className="page equipo-page animate-fade-in">
       {/* Encabezado */}
-      <div className="equipo-hero management-workspace-header">
-        <div className="header-title-group">
+      <div className="equipo-hero">
+        <div className="header-title-group equipo-title-wrap">
           <div>
             <h1 className="page-title"><Users size={22} className="page-title-icon" /><span className="equipo-title-desktop">Gestión de Equipo y Personal</span><span className="equipo-title-mobile">Equipo y personal</span></h1>
             <span className="metric-sub-text">
@@ -452,6 +452,7 @@ export function Equipo() {
             </span>
           </div>
         </div>
+        <span className="equipo-art" aria-hidden="true"><img src="/optimized/pedir-v2/wok-mark.webp" alt="" /><img src="/optimized/pedir-v2/caja.webp" alt="" /></span>
         {canManage && (
           <button className="equipo-primary-btn" onClick={() => handleOpenModal()}>
             <UserPlus size={16} /> Crear Miembro
@@ -578,7 +579,7 @@ export function Equipo() {
       {/* ===================== MATRIZ DE PERMISOS ===================== */}
       <div className="almacen-card">
         <h3 className="equipo-section-title" style={{ marginBottom: 12 }}>
-          <Shield size={18} style={{ color: '#dc2626' }} /> Matriz de Permisos por Rol
+          <Shield size={18} /> Matriz de Permisos por Rol
         </h3>
         <div className="perm-table-wrap">
           <table className="perm-table">
@@ -644,10 +645,11 @@ export function Equipo() {
 
       {/* Modal empleado */}
       {showModal && createPortal(
-        <div className={`modal-overlay ${closingModal ? 'closing' : ''}`} onClick={() => closeModal()}>
+        <div className={`modal-overlay eq-overlay ${closingModal ? 'closing' : ''}`} onClick={() => closeModal()}>
           <div className="modal-content-custom" onClick={e => e.stopPropagation()}>
             <div className="modal-header-custom">
-              <h3>{editingId ? 'Editar Miembro' : 'Crear Nuevo Miembro del Equipo'}</h3>
+              <div className="eq-head-title"><h3>{editingId ? 'Editar Miembro' : 'Nuevo miembro'}</h3></div>
+              <button type="button" className="eq-close" aria-label="Cerrar ventana" onClick={() => closeModal()}><X size={20} /></button>
             </div>
             <form onSubmit={handleSave} className="modal-form">
               <div className="form-group">
@@ -689,7 +691,7 @@ export function Equipo() {
 
       {/* Modal usuario de acceso (crear / editar) */}
       {showUserModal && createPortal(
-        <div className={`modal-overlay ${closingUserModal ? 'closing' : ''}`} onClick={() => closeUserModal()}>
+        <div className={`modal-overlay eq-overlay ${closingUserModal ? 'closing' : ''}`} onClick={() => closeUserModal()}>
           <div className="modal-content-custom user-access-modal" onClick={e => e.stopPropagation()}>
             <div className="modal-header-custom user-access-header">
               <div className="user-access-heading">
@@ -702,6 +704,7 @@ export function Equipo() {
                   <p>Datos, rol y accesos.</p>
                 </div>
               </div>
+              <button type="button" className="eq-close" aria-label="Cerrar ventana" onClick={() => closeUserModal()}><X size={20} /></button>
             </div>
 
             <form onSubmit={handleSaveUser} className="modal-form user-access-form">
@@ -857,14 +860,15 @@ export function Equipo() {
 
       {/* Modal cambiar PIN */}
       {showPinModal && pinUser && createPortal(
-        <div className={`modal-overlay ${closingPinModal ? 'closing' : ''}`} onClick={() => closePinModal()}>
+        <div className={`modal-overlay eq-overlay ${closingPinModal ? 'closing' : ''}`} onClick={() => closePinModal()}>
           <div className="modal-content-custom" onClick={e => e.stopPropagation()}>
             <div className="modal-header-custom">
-              <h3>Cambiar PIN de acceso</h3>
+              <div className="eq-head-title"><h3>Cambiar PIN de acceso</h3></div>
+              <button type="button" className="eq-close" aria-label="Cerrar ventana" onClick={() => closePinModal()}><X size={20} /></button>
             </div>
             <form onSubmit={handleSavePin} className="modal-form">
               <p className="equipo-section-hint" style={{ margin: 0 }}>
-                Usuario: <strong style={{ color: '#fff' }}>{pinUser.email}</strong>. El PIN debe tener al menos 4 caracteres
+                Usuario: <strong>{pinUser.email}</strong>. El PIN debe tener al menos 4 caracteres
                 sirve para iniciar sesión rápido desde la caja.
               </p>
               <div className="form-group">
@@ -896,14 +900,15 @@ export function Equipo() {
 
       {/* Modal cambiar contraseña */}
       {showPwModal && pwUser && createPortal(
-        <div className={`modal-overlay ${closingPwModal ? 'closing' : ''}`} onClick={() => closePwModal()}>
+        <div className={`modal-overlay eq-overlay ${closingPwModal ? 'closing' : ''}`} onClick={() => closePwModal()}>
           <div className="modal-content-custom" onClick={e => e.stopPropagation()}>
             <div className="modal-header-custom">
-              <h3>Cambiar contraseña</h3>
+              <div className="eq-head-title"><h3>Cambiar contraseña</h3></div>
+              <button type="button" className="eq-close" aria-label="Cerrar ventana" onClick={() => closePwModal()}><X size={20} /></button>
             </div>
             <form onSubmit={handleSavePw} className="modal-form">
               <p className="equipo-section-hint" style={{ margin: 0 }}>
-                Usuario: <strong style={{ color: '#fff' }}>{pwUser.email}</strong>
+                Usuario: <strong>{pwUser.email}</strong>
               </p>
               <div className="form-group">
                 <label>Nueva contraseña</label>

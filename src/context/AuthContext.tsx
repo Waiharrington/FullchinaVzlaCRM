@@ -2,24 +2,32 @@ import { useState, useEffect, type ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AuthContext } from './auth-context'
 import type { User } from './auth-context'
+import { connectionProblemMessage, isOffline, OFFLINE_MESSAGE, passwordErrorMessage, pinErrorMessage } from '../lib/loginErrors'
 import { startDataChangeFeed, stopDataChangeFeed, subscribeToDataChanges, supabase } from '../lib/supabase'
 
 type Role = 'owner' | 'manager' | 'cashier'
 interface Profile { role: Role; fullName: string; allowedModules: string[] | null }
 
-async function fetchUserProfile(userId: string): Promise<Profile | null> {
-  if (!supabase) return null
+async function queryUserProfile(userId: string): Promise<{ profile: Profile | null; failure: unknown }> {
+  if (!supabase) return { profile: null, failure: null }
   const { data, error } = await supabase
     .from('profiles')
     .select('role,full_name,is_active,allowed_modules')
     .eq('id', userId)
     .maybeSingle()
-  if (error || !data?.is_active || !['owner', 'manager', 'cashier'].includes(data.role)) return null
+  if (error || !data?.is_active || !['owner', 'manager', 'cashier'].includes(data.role)) return { profile: null, failure: error }
   return {
-    role: data.role as Role,
-    fullName: String(data.full_name ?? ''),
-    allowedModules: (data.allowed_modules as string[] | null) ?? null,
+    profile: {
+      role: data.role as Role,
+      fullName: String(data.full_name ?? ''),
+      allowedModules: (data.allowed_modules as string[] | null) ?? null,
+    },
+    failure: null,
   }
+}
+
+async function fetchUserProfile(userId: string): Promise<Profile | null> {
+  return (await queryUserProfile(userId)).profile
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -114,15 +122,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const signIn = async (email: string, password: string) => {
     if (!supabase) return { error: 'Supabase no está configurado (revisa el .env).' }
 
+    if (isOffline()) return { error: OFFLINE_MESSAGE }
+
     // Prepara una nueva transición de entrada. En /login el splash no se
     // renderiza; aparecerá cuando la sesión redirija al área protegida.
     setSplashDone(false)
     const { data, error } = await supabase.auth.signInWithPassword({ email, password })
-    if (error) return { error: error.message }
-    const profile = data.user ? await fetchUserProfile(data.user.id) : null
+    if (error) return { error: passwordErrorMessage(error) }
+    const { profile, failure } = data.user ? await queryUserProfile(data.user.id) : { profile: null, failure: null }
     if (!profile) {
+      const connection = failure ? connectionProblemMessage(failure) : null
       await supabase.auth.signOut({ scope: 'local' })
-      return { error: 'Este usuario no está autorizado para FullChinaVzla.' }
+      return { error: connection ?? 'Este usuario no está autorizado para FullChinaVzla.' }
     }
     setUser({ id: data.user.id, email: data.user.email || email, fullName: profile.fullName, role: profile.role, allowedModules: profile.allowedModules })
     return {}
@@ -131,6 +142,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const signInWithPin = async (pin: string) => {
     if (!supabase) return { error: 'Supabase no está configurado (revisa el .env).' }
 
+    if (isOffline()) return { error: OFFLINE_MESSAGE }
+
     setSplashDone(false)
     const { data: pinData, error: pinError } = await supabase.functions.invoke('pin-login', {
       body: { pin },
@@ -138,25 +151,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     if (pinError || !pinData?.token_hash || !pinData?.email) {
       const context = await pinError?.context?.json?.().catch(() => null)
-      if (context?.error === 'temporarily_locked') {
-        return { error: 'Demasiados intentos. Espera 15 minutos antes de volver a intentar.' }
-      }
-      if (context?.error === 'login_unavailable') {
-        return { error: 'El acceso por PIN no está disponible en este momento.' }
-      }
-      return { error: 'PIN incorrecto.' }
+      return { error: pinErrorMessage(pinError, context?.error) }
     }
 
     const { data, error } = await supabase.auth.verifyOtp({
       token_hash: pinData.token_hash,
       type: 'magiclink',
     })
-    if (error || !data.user) return { error: 'No se pudo iniciar sesión con el PIN.' }
+    if (error || !data.user) return { error: connectionProblemMessage(error) ?? 'No se pudo iniciar sesión con el PIN.' }
 
-    const profile = await fetchUserProfile(data.user.id)
+    const { profile, failure } = await queryUserProfile(data.user.id)
     if (!profile) {
+      const connection = failure ? connectionProblemMessage(failure) : null
       await supabase.auth.signOut({ scope: 'local' })
-      return { error: 'Este usuario no está autorizado para FullChinaVzla.' }
+      return { error: connection ?? 'Este usuario no está autorizado para FullChinaVzla.' }
     }
 
     setUser({ id: data.user.id, email: data.user.email || pinData.email, fullName: profile.fullName, role: profile.role, allowedModules: profile.allowedModules })

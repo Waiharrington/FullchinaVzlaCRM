@@ -292,12 +292,13 @@ export function Gastos() {
   }
 
   return (
-    <div className="page gst-page animate-fade-in management-workspace management-workspace--expenses">
-      <header className="page-header management-workspace-header">
-        <div>
+    <div className="page gst-page animate-fade-in">
+      <header className="page-header">
+        <div className="gst-title-wrap">
           <h1 className="page-title"><Wallet size={22} className="page-title-icon" /> Gastos</h1>
-          <p className="page-subtitle">Control de gastos operativos.</p>
+          <p className="page-subtitle">Gastos del negocio.</p>
         </div>
+        <span className="gst-art" aria-hidden="true"><img src="/optimized/pedir-v2/platos/b8e60734.webp" alt="" /><img src="/optimized/pedir-v2/caja.webp" alt="" /></span>
         <div className="gst-header-actions">
           <button type="button" className="gst-help" aria-label="Ayuda sobre gastos" title="Ayuda sobre gastos" aria-expanded={showExpenseHelp} aria-controls="gst-expense-help" onClick={() => setShowExpenseHelp((visible) => !visible)}>?</button>
           <button type="button" className="gst-ai-launch" onClick={() => setShowAiCapture(true)}><Sparkles size={16} /> Gasto con IA</button>
@@ -316,7 +317,7 @@ export function Gastos() {
       {showAiCapture && <ExpenseAiCapture onClose={() => setShowAiCapture(false)} onDraft={openExpenseAiDraft} />}
 
       {/* Resumen */}
-      <div className="gst-summary management-workspace-metrics">
+      <div className="gst-summary">
         <div className="gst-sum red">
           <span className="gst-sum-ic"><TrendingDown size={22} /></span>
           <div><div className="gst-sum-lbl"><span className="gst-sum-label-desktop">Egresos totales (este mes)</span><span className="gst-sum-label-mobile">Egresos totales</span></div><div className="gst-sum-val">{formatUsd(summary.total)}</div>
@@ -342,7 +343,7 @@ export function Gastos() {
         <div className="gst-card">
           <div className="gst-card-head">
             <div className="gst-card-title">
-              <span className="gst-sum-ic" style={{ width: 34, height: 34, background: 'rgba(225,29,42,0.15)', color: '#e11d2a' }}><Receipt size={16} /></span>
+              <span className="gst-card-ic"><Receipt size={16} /></span>
               <div><h2><span className="gst-copy-desktop">Registro de Egresos y Gastos Operativos</span><span className="gst-copy-mobile">Historial de gastos</span></h2><p><span className="gst-copy-desktop">Desglose por tipo, categoría y establecimiento comercial.</span><span className="gst-copy-mobile">Detalle de cada egreso registrado.</span></p></div>
             </div>
             <div className="gst-tools">
@@ -355,7 +356,7 @@ export function Gastos() {
           {showFilters && (
             <div className="gst-filter-row">
               {(['todos', 'fixed', 'variable', 'other'] as const).map((t) => (
-                <button key={t} className="gst-tool" style={typeFilter === t ? { background: '#e11d2a', borderColor: '#e11d2a', color: '#fff' } : undefined} onClick={() => setTypeFilter(t)}>
+                <button key={t} className={`gst-tool${typeFilter === t ? ' active' : ''}`} onClick={() => setTypeFilter(t)}>
                   {t === 'todos' ? 'Todos' : t === 'fixed' ? 'Fijos' : t === 'variable' ? 'Variables' : 'Otros'}
                 </button>
               ))}
@@ -368,14 +369,14 @@ export function Gastos() {
               <tbody>
                 {pageItems.map((e) => (
                   <tr key={e.id}>
-                    <td style={{ color: '#a1a1aa', fontSize: 12 }}>{formatDateOnly(e.date)}</td>
-                    <td style={{ fontWeight: 600 }}>{e.description}{e.purchaseExpenseItemId && <small style={{ display: 'block', color: '#a1a1aa', fontWeight: 400 }}>Registrado en Compras</small>}</td>
+                    <td className="gst-date">{formatDateOnly(e.date)}</td>
+                    <td className="gst-desc">{e.description}{e.purchaseExpenseItemId && <small>Registrado en Compras</small>}</td>
                     <td><span className={`gst-badge ${e.type === 'fixed' ? 'fijo' : e.type === 'variable' ? 'variable' : 'otro'}`}>{e.type === 'fixed' ? 'Fijo' : e.type === 'variable' ? 'Variable' : 'Otro'}</span></td>
                     <td><span className="gst-cat">{catLabel(e.category)}</span></td>
                     <td>{e.vendor}</td>
                     <td className="gst-usd">{formatUsd(e.amountUsd)}</td>
                     <td className="gst-bs">{formatVes(e.amountUsd * rate)}</td>
-                    <td>{e.purchaseExpenseItemId ? <span style={{ color: '#a1a1aa', fontSize: 11 }}>Editar en Compras</span> : <div className="gst-row-actions"><button type="button" className="gst-icon-btn" title="Editar gasto" aria-label={`Editar gasto ${e.description}`} onClick={() => openEditExpense(e)}><Pencil size={15} /></button><button type="button" className="gst-icon-btn gst-icon-danger" title="Eliminar gasto" aria-label={`Eliminar gasto ${e.description}`} onClick={() => void handleDeleteExpense(e)} disabled={deletingExpenseId === e.id}>{deletingExpenseId === e.id ? <span className="gst-spinner" /> : <Trash2 size={15} />}</button></div>}</td>
+                    <td>{e.purchaseExpenseItemId ? <span className="gst-edit-note">Editar en Compras</span> : <div className="gst-row-actions"><button type="button" className="gst-icon-btn" title="Editar gasto" aria-label={`Editar gasto ${e.description}`} onClick={() => openEditExpense(e)}><Pencil size={15} /></button><button type="button" className="gst-icon-btn gst-icon-danger" title="Eliminar gasto" aria-label={`Eliminar gasto ${e.description}`} onClick={() => void handleDeleteExpense(e)} disabled={deletingExpenseId === e.id}>{deletingExpenseId === e.id ? <span className="gst-spinner" /> : <Trash2 size={15} />}</button></div>}</td>
                   </tr>
                 ))}
                 {pageItems.length === 0 && (
@@ -428,8 +429,8 @@ export function Gastos() {
       {expenseModalOpen && createPortal(
         <div className={`gst-form-col open ${closingExpense ? 'closing' : ''}`} role="presentation" onMouseDown={(ev) => { if (ev.target === ev.currentTarget) closeExpenseForm() }}>
           <form id="expense-form" className="gst-card gst-expense-modal" role="dialog" aria-modal="true" aria-labelledby="expense-modal-title" onSubmit={handleSubmit}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-              <div><h3 id="expense-modal-title" className="gst-form-title">{editingExpenseId ? 'Editar Gasto' : 'Registrar Nuevo Gasto'}</h3><p className="gst-form-sub">Carga egresos desde el teléfono o laptop</p></div>
+            <div className="gst-modal-head">
+              <div><h3 id="expense-modal-title" className="gst-form-title">{editingExpenseId ? 'Editar Gasto' : 'Registrar Nuevo Gasto'}</h3><p className="gst-form-sub">Anota un egreso del negocio.</p></div>
               <button type="button" className="gst-close" aria-label="Cerrar" onClick={closeExpenseForm}><X size={18} /></button>
             </div>
 
@@ -450,7 +451,7 @@ export function Gastos() {
               <datalist id="gst-vendors">{vendors.map((v) => <option key={v} value={v} />)}</datalist>
             </div>
 
-            <label className="gst-field"><span className="gst-field-label-txt">Pago <span className="gst-req">*</span> <small style={{ color: '#71717a', fontWeight: 400 }}>· puedes usar varias cuentas</small></span></label>
+            <label className="gst-field"><span className="gst-field-label-txt">Pago <span className="gst-req">*</span> <small>· puedes usar varias cuentas</small></span></label>
             <div className="gst-src-block">
               {expenseSources.map((row, i) => {
                 const acc = accounts.find((a) => a.id === row.accountId)
@@ -468,7 +469,7 @@ export function Gastos() {
                     {acc && <span className={insufficient ? 'gst-src-warn' : ''}>Disponible: {isVes ? formatVes(acc.currentBalance) : formatUsd(acc.currentBalance)}{amt > 0 ? ` · ${formatUsd(expenseSourceUsd(row))}` : ''}{fee > 0 ? ` · débito con comisión ${formatVes(amt + fee)}` : ''}</span>}
                     <span className="gst-src-actions"><button type="button" className="gst-src-remove" onClick={() => setExpenseSources((prev) => prev.length > 1 ? prev.filter((_, idx) => idx !== i) : prev)} style={{ visibility: expenseSources.length > 1 ? 'visible' : 'hidden' }}>Quitar</button></span>
                   </div>
-                  {isVes && acc?.accountType !== 'cash' && <div className="gst-src-meta"><label style={{ display: 'flex', alignItems: 'center', gap: 8 }}><input type="checkbox" checked={row.mobileFee} onChange={(e) => updateExpenseSource(i, { mobileFee: e.target.checked })} /> Pago móvil · comisión bancaria</label>{row.mobileFee && <><label>Comisión (Bs) <input aria-label="Comisión Pago móvil en bolívares" type="number" min="0" step="any" value={row.feeAmount} onChange={(e) => updateExpenseSource(i, { feeAmount: e.target.value, feeEdited: true })} /></label><span>0,3% del pago, mínimo Bs. 14. Editable.</span></>}</div>}
+                  {isVes && acc?.accountType !== 'cash' && <div className="gst-src-meta"><label><input type="checkbox" checked={row.mobileFee} onChange={(e) => updateExpenseSource(i, { mobileFee: e.target.checked })} /> Pago móvil · comisión bancaria</label>{row.mobileFee && <><label>Comisión (Bs) <input aria-label="Comisión Pago móvil en bolívares" type="number" min="0" step="any" value={row.feeAmount} onChange={(e) => updateExpenseSource(i, { feeAmount: e.target.value, feeEdited: true })} /></label><span>0,3% del pago, mínimo Bs. 14. Editable.</span></>}</div>}
                 </div>
               })}
             <div className="gst-src-foot">
