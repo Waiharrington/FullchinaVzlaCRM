@@ -74,8 +74,8 @@ describe('section carousel', () => {
     expect(keys(completePublicCarousel([group('arroz')], [group('a'), group('arroz'), group('b')]))).toEqual(['arroz', 'a', 'b'])
   })
 
-  it('does not repeat a photo shared by several dishes, but keeps dishes without photo', () => {
-    expect(keys(completePublicCarousel([], [group('a', '/x.webp'), group('b', '/x.webp'), group('c', null), group('d', null)]))).toEqual(['a', 'c', 'd'])
+  it('recommends every dish even when several share a photo', () => {
+    expect(keys(completePublicCarousel([], [group('a', '/x.webp'), group('b', '/x.webp'), group('c', null)]))).toEqual(['a', 'b', 'c'])
   })
 
   it('never adds dishes when there is nothing to complete with and caps at eight', () => {

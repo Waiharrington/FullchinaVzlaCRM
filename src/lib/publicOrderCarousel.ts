@@ -14,17 +14,14 @@ export function preserveEmptyPublicCarousel<T>(sourceGroups: T[], allGroups: T[]
 }
 
 /**
- * Platos del carrusel de una sección: primero los que eligió el negocio y, si
- * son pocos, otros de la misma sección. Nunca repite un plato ni una foto.
+ * Platos del carrusel de una sección: primero los que eligió el negocio y luego
+ * los demás de la misma sección. Cada plato sale una vez, aunque comparta foto.
  */
 export function completePublicCarousel(selectedGroups: MenuProductGroup[], sectionGroups: MenuProductGroup[]): MenuProductGroup[] {
   const keys = new Set<string>()
-  const images = new Set<string>()
   return [...selectedGroups, ...sectionGroups].filter(group => {
-    const image = group.variants[0]?.product.imageUrl
-    if (keys.has(group.key) || (image && images.has(image))) return false
+    if (keys.has(group.key)) return false
     keys.add(group.key)
-    if (image) images.add(image)
     return true
   }).slice(0, MAX_PUBLIC_CAROUSEL_GROUPS)
 }
