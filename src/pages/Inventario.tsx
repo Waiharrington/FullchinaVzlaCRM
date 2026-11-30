@@ -7,7 +7,7 @@ import { exportInventoryWorkbook, previewInventoryWorkbook, type InventoryImport
 import { normalizeForSearch } from '../lib/textFormat'
 import { StyledSelect } from '../components/StyledSelect'
 import { LoadingSkeleton } from '../components/LoadingSkeleton'
-import {
+import { MoreHorizontal,
   Package, Search, Eye, Pencil, TrendingUp, AlertTriangle, ShoppingBag, ArrowDown, ArrowUp, RefreshCw, ChevronLeft, ChevronRight, ShoppingCart, X, Plus, Minus, Save, Loader2, Trash2, Upload, Download, FileSpreadsheet, LayoutGrid, Beef, Soup, Box, CupSoda,
 } from 'lucide-react'
 import { EmptyState } from '../components/EmptyState'
@@ -232,6 +232,17 @@ export function Inventario() {
       setModalError('No se pudo eliminar el artículo.')
     }
   }
+
+  // El menú de Excel se cierra al tocar fuera de él.
+  useEffect(() => {
+    const closeMenu = (event: PointerEvent) => {
+      document.querySelectorAll('.inv-more[open]').forEach(menu => {
+        if (!menu.contains(event.target as Node)) menu.removeAttribute('open')
+      })
+    }
+    document.addEventListener('pointerdown', closeMenu)
+    return () => document.removeEventListener('pointerdown', closeMenu)
+  }, [])
 
   const fullHistoryRef = useRef(false)
   const [historyState, setHistoryState] = useState<'recent' | 'loading' | 'full' | 'error'>('recent')
@@ -543,7 +554,7 @@ export function Inventario() {
   if (loading) return <PageSkeleton screen="inventario" />
 
   return (
-    <div className="inv-page management-workspace management-workspace--inventory">
+    <div className="inv-page inv-clean management-workspace management-workspace--inventory">
       {/* Header */}
       <header className="inv-header management-workspace-header">
         <div className="inv-header-text">
@@ -552,7 +563,6 @@ export function Inventario() {
             Controla inventario y existencias.
           </p>
         </div>
-        <span className="inv-art" aria-hidden="true"><img src="/optimized/pedir-v2/platos/b65fdd1e.webp" alt="" /><img src="/optimized/pedir-v2/caja.webp" alt="" /></span>
       </header>
 
       {/* KPI Cards */}
@@ -638,7 +648,9 @@ export function Inventario() {
             </button>
           ))}
         </div>
-        <div className="inv-import-export-actions">
+        <details className="inv-more">
+          <summary aria-label="Opciones de Excel" title="Importar o exportar Excel"><MoreHorizontal size={22} aria-hidden="true" /></summary>
+        <div className="inv-import-export-actions" onClick={event => { event.currentTarget.closest('details')?.removeAttribute('open') }}>
           {showCosts && <>
             <input ref={inventoryImportInputRef} className="inv-file-input" type="file" accept=".xlsx,.xls" onChange={event => void handleInventoryFile(event)} />
             <button type="button" className="inv-file-action inv-file-action--import" disabled={inventoryImportBusy || inventoryExportBusy} onClick={() => inventoryImportInputRef.current?.click()}>
@@ -651,6 +663,7 @@ export function Inventario() {
             {inventoryExportBusy ? 'Exportando…' : 'Exportar Excel'}
           </button>
         </div>
+        </details>
       </div>
 
       {/* Main Content Grid */}

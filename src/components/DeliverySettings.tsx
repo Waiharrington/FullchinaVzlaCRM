@@ -133,7 +133,7 @@ export function DeliverySettings() {
   if (loading) return <div className="card"><PageSkeleton screen="delivery" bodyOnly /></div>
 
   return (
-    <div className="card">
+    <div className="card ds-card">
       <div className="card-header-row">
         <div>
           <h2 className="card-title"><Bike size={18} style={{ verticalAlign: -3, marginRight: 6 }} />Delivery por distancia</h2>
@@ -149,14 +149,14 @@ export function DeliverySettings() {
       {error && <Toast type="error" message={error} onClose={() => setError('')} />}
       {notice && <Toast type="success" message={notice} onClose={() => setNotice('')} />}
 
-      {(user?.role === 'owner' || user?.role === 'manager') && <div className="ds-section">
+      {(user?.role === 'owner' || user?.role === 'manager') && <div className="ds-section ds-commission">
         <h3 className="ds-h3">Comisión del repartidor</h3>
         <p className="ds-hint">Parte que va a nómina (comandas nuevas).</p>
         <div className="ds-grid"><div className="ds-field"><label htmlFor="delivery-employee-percent">Porcentaje para el repartidor (%)</label><input id="delivery-employee-percent" type="number" min="0" max="100" step="0.01" value={employeePercent} onChange={event => setEmployeePercent(event.target.value)} /></div></div>
         <button type="button" className="ds-btn-primary" onClick={saveEmployeePercent} disabled={savingPercent}>{savingPercent ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />} Guardar porcentaje</button>
       </div>}
 
-      <div className="ds-section">
+      <div className="ds-section ds-location">
         <h3 className="ds-h3"><MapPin size={15} style={{ verticalAlign: -2, marginRight: 5 }} />Ubicación de Full China (origen)</h3>
         <p className="ds-hint">Marca el local en el mapa.</p>
         <div className="ds-origin-map">
@@ -176,7 +176,7 @@ export function DeliverySettings() {
         <button className="ds-btn-primary" onClick={saveConfig} disabled={saving}>{saving ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />} Guardar ubicación</button>
       </div>
 
-      <div className="ds-section">
+      <div className="ds-section ds-zones-section">
         <h3 className="ds-h3">Zonas por distancia</h3>
         <p className="ds-hint">Última zona: deja "hasta" vacío.</p>
         <div className="ds-zones">
@@ -200,7 +200,7 @@ export function DeliverySettings() {
         </div>
       </div>
 
-      <div className="ds-section">
+      <div className="ds-section ds-test">
         <h3 className="ds-h3">Probar cálculo</h3>
         <p className="ds-hint">Pega coordenadas ("lat, lng").</p>
         <input className="ds-test-input" value={testCoords} onChange={(e) => setTestCoords(e.target.value)} placeholder="10.28, -67.60" />

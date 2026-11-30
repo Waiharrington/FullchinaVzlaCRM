@@ -230,3 +230,22 @@ html body .mas-credit-overlay .modal-actions .btn-ghost { flex: 1; min-height: 4
 @keyframes mas-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
 @keyframes mas-deal { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .admin-app .mas-page *, html body .mas-credit-overlay * { animation: none !important; transition: none !important; } }
+
+/* El porcentaje es un número corto: campo angosto con su botón al lado. */
+.admin-app .mas-page .ds-section.ds-commission { flex-direction: row; flex-wrap: wrap; align-items: flex-end; }
+.admin-app .mas-page .ds-commission > :is(.ds-h3, .ds-hint) { flex: 0 0 100%; }
+.admin-app .mas-page .ds-commission > .ds-grid { display: block; flex: 0 0 auto; }
+.admin-app .mas-page .ds-commission .ds-field input { width: 120px; text-align: center; }
+.admin-app .mas-page .ds-commission > .ds-btn-primary { align-self: flex-end; flex: 0 0 auto; }
+@media (max-width: 560px) {
+  .admin-app .mas-page .ds-commission > .ds-grid { flex: 1 1 100%; }
+  .admin-app .mas-page .ds-section.ds-commission > .ds-btn-primary { flex: 1 1 100%; }
+}
+/* En pantallas anchas: ajustes del delivery a un lado y el mapa al otro. */
+@media (min-width: 1100px) {
+  .admin-app .mas-page .card.ds-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-auto-flow: row dense; align-items: start; column-gap: 14px; }
+  .admin-app .mas-page .ds-card > * { grid-column: 1; }
+  .admin-app .mas-page .ds-card > .card-header-row { grid-column: 1 / -1; }
+  .admin-app .mas-page .ds-card > .ds-location { grid-column: 2; grid-row: 2 / span 3; align-self: stretch; }
+  .admin-app .mas-page .ds-card .ds-origin-map .public-address-map { height: 580px; }
+}

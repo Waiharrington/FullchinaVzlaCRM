@@ -1,0 +1,804 @@
+/*
+ * Tema limpio del panel, como /pedir: fondo negro, tarjetas oscuras, un solo
+ * nivel de caja y el color con una función. Las ventanas emergentes no cambian.
+ */
+/* Encabezado: toldo delgado, título, frase y botones. */
+html body .admin-app .app-main :is(.comandas-pulse, .cash-session-strip, .page-header, .pedir-admin-head, .visits-head, .mesas-page-header, .clientes-page-header, .prv-header, .almacen-page-header, .prod-header, .cash-ops-header, .equipo-hero):is(.comandas-pulse, .cash-session-strip, .page-header, .pedir-admin-head, .visits-head, .mesas-page-header, .clientes-page-header, .prv-header, .almacen-page-header, .prod-header, .cash-ops-header, .equipo-hero) { min-height: 0 !important; padding: 28px 4px 4px !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; isolation: isolate; }
+html body .admin-app .app-main :is(.comandas-pulse, .cash-session-strip, .page-header, .pedir-admin-head, .visits-head, .mesas-page-header, .clientes-page-header, .prv-header, .almacen-page-header, .prod-header, .cash-ops-header, .equipo-hero):is(.comandas-pulse, .cash-session-strip, .page-header, .pedir-admin-head, .visits-head, .mesas-page-header, .clientes-page-header, .prv-header, .almacen-page-header, .prod-header, .cash-ops-header, .equipo-hero)::before { content: '' !important; z-index: 0 !important; display: block !important; position: absolute !important; inset: 0 0 auto !important; width: auto !important; height: 16px !important; border-radius: 6px 6px 0 0 !important; filter: none !important; background: radial-gradient(ellipse 25% 8px at 25% 0, #D9141E 94%, transparent 100%) 0 7px / var(--awning-tile) 9px repeat-x, radial-gradient(ellipse 25% 8px at 75% 0, #FFF8EE 94%, transparent 100%) 0 7px / var(--awning-tile) 9px repeat-x, linear-gradient(90deg, #D9141E 50%, #FFF8EE 50%) 0 0 / var(--awning-tile) 8px repeat-x !important; }
+html body .admin-app .app-main :is(.comandas-pulse, .cash-session-strip, .page-header, .pedir-admin-head, .visits-head, .mesas-page-header, .clientes-page-header, .prv-header, .almacen-page-header, .prod-header, .cash-ops-header, .equipo-hero):is(.comandas-pulse, .cash-session-strip, .page-header, .pedir-admin-head, .visits-head, .mesas-page-header, .clientes-page-header, .prv-header, .almacen-page-header, .prod-header, .cash-ops-header, .equipo-hero)::after { display: none !important; }
+html body .admin-app .app-main :is(.comandas-pulse, .cash-session-strip, .page-header, .pedir-admin-head, .visits-head, .mesas-page-header, .clientes-page-header, .prv-header, .almacen-page-header, .prod-header, .cash-ops-header, .equipo-hero):is(.comandas-pulse, .cash-session-strip, .page-header, .pedir-admin-head, .visits-head, .mesas-page-header, .clientes-page-header, .prv-header, .almacen-page-header, .prod-header, .cash-ops-header, .equipo-hero) :is(h1, h2) { text-shadow: none !important; }
+/* Adornos del encabezado. */
+html body .admin-app .app-main :is(.comandas-pulse, .cash-session-strip, .page-header, .pedir-admin-head, .visits-head, .mesas-page-header, .clientes-page-header, .prv-header, .almacen-page-header, .prod-header, .cash-ops-header, .equipo-hero):is(.comandas-pulse, .cash-session-strip, .page-header, .pedir-admin-head, .visits-head, .mesas-page-header, .clientes-page-header, .prv-header, .almacen-page-header, .prod-header, .cash-ops-header, .equipo-hero) img, html body .admin-app .app-main :is(.comandas-pulse, .cash-session-strip, .page-header, .pedir-admin-head, .visits-head, .mesas-page-header, .clientes-page-header, .prv-header, .almacen-page-header, .prod-header, .cash-ops-header, .equipo-hero):is(.comandas-pulse, .cash-session-strip, .page-header, .pedir-admin-head, .visits-head, .mesas-page-header, .clientes-page-header, .prv-header, .almacen-page-header, .prod-header, .cash-ops-header, .equipo-hero) [aria-hidden='true']:has(> img) { display: none !important; }
+
+/* ClientesV2 */
+html body .admin-app .management-workspace.management-workspace--customers .clientes-kpi-grid .kpi-card-dark.kpi-card-dark { color: #fff; background: #1A1210; box-shadow: none; }
+html body .admin-app .management-workspace--customers .clientes-kpi-grid .kpi-label-sm { color: #B9A69C; }
+html body .admin-app .management-workspace--customers .clientes-kpi-grid .kpi-value-lg.kpi-value-lg { color: #fff; }
+html body .admin-app .management-workspace--customers .clientes-kpi-grid .kpi-sub-tag.kpi-sub-tag { color: #B9A69C; }
+html body .admin-app .management-workspace--customers .clientes-custom-table .client-name-text { color: #fff; }
+html body .admin-app .management-workspace--customers :is(.status-badge-pill, .identity-badge).identity-badge, html body .admin-app .management-workspace--customers .status-badge-pill.status-badge-pill { color: #fff; }
+html body .admin-app .management-workspace--customers .clientes-custom-table .icon-action-btn.icon-action-btn { border: 2px solid #35241F; color: #fff; background: rgba(255,255,255,.045); }
+@media (min-width: 768px) {
+  html body .admin-app .management-workspace--customers .clientes-table-card .table-responsive-wrapper { background: #1A1210; }
+  html body .admin-app .management-workspace--customers .clientes-custom-table th { border-bottom: 2px solid #35241F; }
+  html body .admin-app .management-workspace--customers .clientes-custom-table td { color: #fff; }
+}
+@media (max-width: 767px) {
+  html body .admin-app .management-workspace--customers:not(.management-workspace--customer-profile) .clientes-custom-table tbody tr.clickable-row.clickable-row { background: #1A1210; box-shadow: none; }
+  html body .admin-app .management-workspace--customers:not(.management-workspace--customer-profile) .clientes-custom-table tbody tr.clickable-row.clickable-row > td:nth-child(1) { border-bottom: 2px solid #35241F; }
+}
+html body .admin-app .management-workspace--customer-profile .btn-back-square.btn-back-square { color: #fff; background: rgba(255,255,255,.045); box-shadow: none; }
+html body .admin-app .management-workspace--customer-profile .profile-card-title { color: #fff; }
+html body .admin-app .management-workspace--customer-profile :is(.profile-data-caption, .date-sub-text, .credit-label, .lp-label, .lp-date, .act-time, .progress-label-total, .progress-label-paid, .favorite-chip-qty, .profile-empty-state, .products-more, .lp-badge) { color: #B9A69C; }
+html body .admin-app .management-workspace--customer-profile .profile-history-table th { background: #1A1210; border-bottom: 2px solid #35241F; }
+html body .admin-app .management-workspace--customer-profile .profile-history-table td { color: #fff; }
+html body .admin-app .management-workspace--customer-profile .profile-history-table td :is(.money-with-bcv > *) { color: #fff; }
+html body .admin-app .management-workspace--customer-profile .profile-history-table .money-with-bcv > * + * { color: #B9A69C; }
+html body .admin-app .management-workspace--customer-profile .profile-history-table :is(.text-white, .products-cell) { color: #fff !important; }
+html body .admin-app .management-workspace--customer-profile .act-title { color: #fff; }
+html body .admin-app .management-workspace--customer-profile .favorite-chip { border: 2px solid #35241F; color: #fff; background: rgba(255,255,255,.045); }
+html body .admin-app .management-workspace--customer-profile :is(.favorite-chip-name, .favorite-chip-rank) { color: #fff; }
+html body .admin-app .management-workspace--customer-profile .address-line-main { color: #fff; }
+html body .admin-app .management-workspace.management-workspace--customers .clientes-kpi-grid .kpi-card-dark .kpi-label-sm.kpi-label-sm { color: #B9A69C !important; }
+html body .admin-app .management-workspace.management-workspace--customers .clientes-kpi-grid .kpi-card-dark .kpi-sub-tag.kpi-sub-tag { color: #B9A69C !important; }
+@media (min-width: 768px) and (max-width: 1100px) {
+  html body .admin-app .management-workspace--customers:not(.management-workspace--customer-profile) .clientes-custom-table tbody tr.clickable-row.clickable-row { border: 2px solid #35241F; background: rgba(255,255,255,.045); box-shadow: none; }
+}
+
+/* ComandasV2 */
+html body .admin-app .comandas-page .comandas-flow-step strong { color: #fff; background: #1A1210; }
+html body .admin-app .comandas-page .filter-dropdown-menu { background: #1A1210; box-shadow: none; }
+html body .admin-app .comandas-page .filter-dropdown-menu button { color: #fff; }
+html body .admin-app .comandas-page .empty-col-text { color: #B9A69C; }
+html body .admin-app .comandas-page .comanda-card-item { background: #1A1210; box-shadow: none; }
+html body .admin-app .comandas-page .card-order-no { color: #fff; }
+html body .admin-app .comandas-page .card-time-text { color: #B9A69C; }
+html body .admin-app .comandas-page .customer-name { color: #fff; }
+html body .admin-app .comandas-page .order-type-tag { color: #FF8A8D; }
+html body .admin-app .comandas-page .card-items-list { border-block: 2px solid #35241F; }
+html body .admin-app .comandas-page .item-qty-text { color: #fff; }
+html body .admin-app .comandas-page .card-total-amounts .money-usd { color: #FF8A8D; }
+html body .admin-app .comandas-page .card-total-amounts .money-ves { color: #B9A69C; }
+html body .admin-app .comandas-page .comanda-card-item .timer-mins.text-green { color: #5DE08F; }
+html body .admin-app .comandas-page .comanda-card-item .timer-mins.text-red-urgent { color: #FF8A8D; }
+html body .admin-app .comandas-page .comanda-card-item .quick-advance-btn:hover:not(:disabled) { color: #fff; }
+html body .admin-app .comandas-page .comanda-card-item .quick-print-btn { border: 1.5px solid #35241F; }
+html body .admin-app .comandas-page .comanda-card-item .quick-print-btn:hover { background: rgba(255,255,255,.045); }
+
+/* InicioV2 */
+html body .admin-app .db-section-label { color: #B9A69C; }
+html body .admin-app .kpi-card.kpi-card { color: #fff; background: #1A1210; box-shadow: none; }
+html body .admin-app .kpi-card .kpi-label { color: #B9A69C; }
+html body .admin-app .kpi-card .kpi-value { color: #fff; }
+html body .admin-app .kpi-card .money-with-bcv > :first-child { color: #fff; }
+html body .admin-app .db-page .kpi-card .money-with-bcv > :not(:first-child) { color: #B9A69C; }
+html body .admin-app .db-card-support { color: #B9A69C; }
+html body .admin-app .db-donut-center span { color: #B9A69C; }
+html body .admin-app .pago-pct, html body .admin-app .db-payment-special-note { color: #B9A69C; }
+html body .admin-app .db-payment-special-title { color: #B9A69C; }
+html body .admin-app .db-page .money-with-bcv > :not(:first-child) { color: #B9A69C; }
+html body .admin-app .db-pago-empty, html body .admin-app .db-empty-state, html body .admin-app .db-credit-empty { color: #B9A69C; }
+html body .admin-app .ord-time { color: #B9A69C; }
+html body .admin-app .st-idx { color: #B9A69C; }
+html body .admin-app .st-qty { color: #B9A69C; }
+html body .admin-app .inv-row-qty { color: #B9A69C; }
+html body .admin-app .db-prod-recent-meta, html body .admin-app .db-prod-recent-note { color: #B9A69C; }
+html body .admin-app .cobrar-customer small { color: #B9A69C; }
+
+/* MenuV2 */
+html body .menu-v2 .mnu-summary.mnu-summary { background: #1A1210; }
+html body .menu-v2 .mnu-sum .mnu-sum-ic { color: #fff; background: #1A1210; box-shadow: none; }
+html body .menu-v2 .mnu-bulk-check, html body .menu-v2 .mnu-bulk-count { color: #fff; }
+html body .menu-v2 .mnu-card { color: #fff; background: #1A1210; box-shadow: none; }
+html body .menu-v2 .mnu-card .mnu-card-name { color: #fff; }
+html body .menu-v2 .mnu-card .mnu-card-row { border-top: 2px solid #35241F; }
+html body .menu-v2 .mnu-price { color: #FF8A8D; }
+html body .menu-v2 .mnu-card-actions .mnu-act { border: 2px solid #35241F; color: #fff; background: rgba(255,255,255,.045); }
+html body .menu-v2 .mnu-card-actions .mnu-act:hover { color: #fff; }
+html body .menu-v2 .mnu-card-actions .mnu-act.mnu-act-danger { color: #FF8A8D; background: rgba(255,255,255,.045); }
+html body .menu-v2 .mnu-check { color: #fff; background: #1A1210; }
+html body .menu-v2 .mnu-table-wrap { color: #fff; background: #1A1210; }
+html body .menu-v2 .mnu-table th { border-bottom: 2px solid #35241F; }
+html body .menu-v2 .mnu-table td { color: #fff; }
+html body .menu-v2 .mnu-table td[style] { color: #B9A69C !important; }
+html body .menu-v2 .mnu-table small { color: #B9A69C !important; }
+html body .menu-v2 .mnu-table td.mnu-price { color: #FF8A8D; }
+html body .menu-v2 .mnu-table .mnu-icon-btn { color: #fff; }
+html body .menu-v2 .mnu-table .mnu-icon-danger { color: #FF8A8D; }
+html body .menu-v2 .mnu-table .mnu-check-cell { color: #fff; }
+
+/* ProveedoresV2 */
+html body .admin-app .page.prv-page .prv-kpis > .prv-kpi-card.prv-kpi-card { color: #fff; background: #1A1210 !important; box-shadow: none !important; }
+html body .admin-app .page.prv-page .prv-kpis > .prv-kpi-card.prv-kpi-card small { color: #B9A69C !important; }
+html body .admin-app .page.prv-page .prv-kpis > .prv-kpi-card.prv-kpi-card strong { color: #fff !important; }
+@container prv-directory (min-width: 1000px) {
+  html body .admin-app .page.prv-page .prv-table-card .table-responsive-wrapper { background: #1A1210; box-shadow: none; }
+  html body .admin-app .page.prv-page .prv-custom-table thead th { border-bottom: 2px solid #35241F; }
+  html body .admin-app .page.prv-page .prv-custom-table tbody td { color: #fff; }
+}
+@container prv-directory (max-width: 999px) {
+  html body .admin-app .page.prv-page .prv-custom-table tbody tr.prv-table-row.prv-table-row { background: #1A1210; box-shadow: none; }
+}
+html body .admin-app .page.prv-page .prv-custom-table tbody tr:not(.prv-table-row) > td { color: #fff; background: #1A1210; }
+html body .admin-app .page.prv-page .prv-custom-table tbody tr:not(.prv-table-row) :is(h2, h3, h4, p, strong, span) { color: #fff; }
+html body .admin-app .page.prv-page .prv-custom-table .prv-supplier-name { color: #fff; }
+html body .admin-app .page.prv-page .prv-custom-table .prv-purchases-badge.zero { color: #B9A69C; }
+html body .admin-app .page.prv-page .prv-custom-table .amount-td .money-with-bcv > * + * { color: #B9A69C !important; }
+html body .admin-app .page.prv-page .prv-custom-table .prv-wsap-pill { color: #5DE08F; }
+html body .admin-app .page.prv-page .prv-custom-table .prv-icon-action-btn.prv-icon-action-btn { border: 2px solid #35241F; color: #fff; background: rgba(255,255,255,.045); }
+html body .admin-app .page.prv-page .prv-pagination-controls button { color: #fff; background: #1A1210; box-shadow: none; }
+html body .admin-app .page.prv-page .prv-kpis .prv-kpi-money > :first-child { color: #fff !important; }
+
+/* VentasV2 */
+html body .page.caja-v2 .cash-session-actions .bcv-refresh-btn.bcv-refresh-btn { color: #fff; background: rgba(255,255,255,.045); }
+html body .page.caja-v2 .product-card:not(.product-card-skeleton) { color: #fff; background: #1A1210; box-shadow: none; }
+html body .page.caja-v2 .product-card-title { color: #fff; }
+html body .page.caja-v2 .product-variant-preview { color: #B9A69C; }
+html body .page.caja-v2 .product-card-meta { border-top: 2px solid #35241F; }
+html body .page.caja-v2 .product-family-price > small { color: #B9A69C; }
+html body .page.caja-v2 .product-card-price .money-usd { color: #FF8A8D; }
+html body .page.caja-v2 .product-card-price .money-ves { color: #B9A69C; }
+@media (max-width: 767px) {
+  html body .page.caja-v2 .category-picker-btn > svg { color: #fff; }
+}
+html body .page.caja-v2 .check-icon-glow { color: #fff; }
+html body .page.caja-v2 .metric-box { background: #1A1210; }
+html body .page.caja-v2 .metric-box-label { color: #B9A69C; }
+html body .page.caja-v2 .metric-box-val, html body .page.caja-v2 .metric-box-val .money-usd { color: #fff; }
+html body .page.caja-v2 .metric-box-val.text-red { color: #FF8A8D; }
+html body .page.caja-v2 .metric-box .money-ves { color: #B9A69C; }
+html body .page.caja-v2 .btn-success-secondary { color: #fff; background: #1A1210; box-shadow: none; }
+html body .page.caja-v2 .ticket-receipt-card { color: #fff; background: #1A1210; box-shadow: none; }
+html body .page.caja-v2 .ticket-receipt-card :is(.ticket-logo-text, .ticket-item-name, .ticket-total-line, .ticket-total-line *, .ticket-meta-row strong, .ticket-final-label, .ticket-payment-method, .ticket-payment-method *, .money-usd) { color: #fff; }
+html body .page.caja-v2 .ticket-receipt-card :is(.ticket-sub-title, .ticket-meta-row, .ticket-meta-row span, .ticket-item-sub, .ticket-footer-text, .money-ves) { color: #B9A69C; }
+html body .page.caja-v2 .ticket-receipt-card .text-red, html body .page.caja-v2 .ticket-receipt-card .ticket-final-val .money-usd { color: #FF8A8D; }
+html body .page.caja-v2 .ticket-dashed-line { border-color: #35241F; }
+
+/* PaginaPedirV2 */
+html body .page.pv2 .pedir-back-button { color: #fff; background: rgba(255,255,255,.045); box-shadow: none; }
+html body .page.pv2 .pedir-back-button:hover { color: #fff; }
+html body .page.pv2 .pedir-task-card { color: #fff; background: #1A1210; box-shadow: none; }
+html body .page.pv2 .pedir-task-card:hover { background: #1A1210; box-shadow: none; }
+html body .page.pv2 .pedir-task-card > strong { color: #fff; }
+html body .page.pv2 .pedir-task-card > small { color: #B9A69C; }
+html body .page.pv2 :is(.pedir-cover-settings, .pedir-contact-settings) { color: #fff; background: #1A1210; }
+html body .page.pv2 :is(.pedir-cover-heading, .pedir-contact-heading) { border-bottom: 2px solid #35241F; }
+html body .page.pv2 :is(.pedir-cover-heading, .pedir-contact-heading) h2 { color: #fff; }
+html body .page.pv2 :is(.pedir-cover-heading, .pedir-contact-heading) p { color: #B9A69C; }
+html body .page.pv2 :is(.pedir-contact-fields > label > span, .pedir-schedule-times > label > span) svg { color: #FF8A8D; }
+html body .page.pv2 :is(.pedir-cover-fields small, .pedir-contact-fields > label > small, .pedir-banner-upload-control > div small) { color: #B9A69C; }
+html body .page.pv2 .pedir-banner-upload-control { background: rgba(255,255,255,.045); }
+html body .page.pv2 .pedir-banner-upload-control > div strong { color: #fff; }
+html body .page.pv2 .pedir-schedule-heading h3 { color: #fff; }
+html body .page.pv2 .pedir-schedule-heading p { color: #B9A69C; }
+html body .page.pv2 .pedir-schedule-day { border: 2px solid #35241F; color: #fff; background: rgba(255,255,255,.045); }
+html body .page.pv2 .pedir-schedule-time-select .fc-select-trigger { border: 2px solid #35241F; color: #fff; background: rgba(255,255,255,.045); }
+html body .page.pv2 .pedir-schedule-time-select .fc-select-trigger svg { color: #FF8A8D; }
+html body .page.pv2 .pedir-store-status-control > div:first-child strong { color: #fff; }
+html body .page.pv2 .pedir-store-status-control > div:first-child small { color: #B9A69C; }
+html body .page.pv2 .pedir-error { background: #1A1210; }
+html body .page.pv2 .pedir-summary { background: #1A1210; }
+html body .page.pv2 .pedir-featured-tools strong, html body .page.pv2 .pedir-featured-tools span { color: #fff; }
+html body .page.pv2 .pedir-product-row { color: #fff; background: #1A1210; box-shadow: none; }
+html body .page.pv2 .pedir-product-main > strong { color: #fff; }
+html body .page.pv2 .pedir-protein-extra > span { color: #B9A69C; }
+html body .page.pv2 .pedir-protein-extra > a { color: #FF8A8D; }
+html body .page.pv2 .pedir-protein-extra > a:hover { color: #fff; }
+html body .page.pv2 .pedir-product-label { color: #B9A69C; }
+html body .page.pv2 .pedir-product-label .pedir-label-select .fc-select-trigger { border: 2px solid #35241F; color: #fff; background: rgba(255,255,255,.045); }
+html body .page.pv2 .pedir-product-actions { border-top: 2px solid #35241F; }
+html body .page.pv2 .pedir-toggle { border: 2px solid #35241F; color: #fff; background: rgba(255,255,255,.045); }
+html body .page.pv2 .pedir-order > label { color: #fff; }
+html body .page.pv2 .pedir-order > small { color: #B9A69C; }
+html body .page.pv2 .pedir-order .fc-select-trigger { border: 2px solid #35241F; color: #fff; background: rgba(255,255,255,.045); }
+html body .page.pv2 .pedir-pagination button:hover:not(:disabled, .active) { background: #1A1210; }
+html body .page.pv2 .pedir-preview-actions > span { color: #B9A69C; background: rgba(255,255,255,.045); }
+html body .page.pv2 .pedir-cover-mobile-preview > div { color: #B9A69C; background: rgba(255,255,255,.045); }
+html body .page.pv2 .pv2-card-photo > em.new { color: #fff; background: rgba(255,255,255,.045); }
+
+/* Almacen */
+html body .almacen-page .alm-summary > * { color: #fff; background: #1A1210; box-shadow: none; }
+html body .almacen-page .alm-summary strong em { color: #B9A69C; }
+html body .almacen-page .alm-summary span { color: #B9A69C; }
+html body .almacen-page .alm-summary > button :is(strong, span) { color: #FF8A8D; }
+html body .almacen-page .alm-card { color: #fff; background: #1A1210; box-shadow: none; }
+html body .almacen-page .alm-card h3 { color: #fff; }
+html body .almacen-page .alm-stocks > div { border: 2px solid #35241F; background: rgba(255,255,255,.045); }
+html body .almacen-page .alm-stocks > div.main { background: rgba(255,194,26,.1); }
+html body .almacen-page .alm-stocks span { color: #B9A69C; }
+html body .almacen-page .alm-stocks strong { color: #fff; }
+html body .almacen-page .alm-stocks small { color: #B9A69C; }
+html body .almacen-page .alm-cost { color: #B9A69C; }
+html body .almacen-page .alm-cost b { color: #fff; }
+html body .almacen-page .alm-actions button { border: 2px solid #35241F; color: #fff; background: rgba(255,255,255,.045); }
+
+/* Auditoria */
+html body .admin-app .audit-page > .activity-history-card { color: #fff; background: #1A1210; box-shadow: none; }
+html body .admin-app .audit-page .activity-history-module { color: #fff; }
+html body .admin-app .audit-page .activity-history-module .fc-select-trigger { border: 2px solid #35241F !important; color: #fff !important; background: rgba(255,255,255,.045) !important; }
+html body .admin-app .audit-page .activity-history-module .fc-select-trigger * { color: #fff !important; }
+html body .admin-app.admin-app .audit-page .activity-history-count { color: #B9A69C !important; }
+html body .admin-app .audit-page .activity-history-row { border: 2px solid #35241F; background: rgba(255,255,255,.045); }
+html body .admin-app .audit-page .activity-history-title strong { color: #fff; }
+html body .admin-app .audit-page .activity-history-title strong span { color: #fff; }
+html body .admin-app .audit-page .activity-history-title time { color: #fff; background: rgba(255,194,26,.1); }
+html body .admin-app .audit-page .activity-history-meta { color: #B9A69C; }
+html body .admin-app .audit-page .activity-history-meta b { color: #fff; }
+html body .admin-app .audit-page .activity-history-details summary { border: 2px solid #35241F; color: #FF8A8D; background: rgba(255,255,255,.045); }
+html body .admin-app .audit-page .activity-history-details > div { color: #fff; }
+html body .admin-app.admin-app .audit-page .activity-history-details p { color: #fff !important; }
+html body .admin-app .audit-page .activity-history-empty { border: 2px solid #35241F; color: #fff; background: rgba(255,255,255,.045); }
+html body .admin-app.admin-app .audit-page .activity-history-footnote { color: #B9A69C !important; }
+html body .admin-app .audit-page .audit-pending { color: #fff; background: #1A1210; }
+html body .admin-app.admin-app .audit-page .audit-pending p { color: #fff !important; }
+html body .admin-app .audit-page .activity-history-pager span { color: #B9A69C; }
+
+/* CajaOperativa */
+html body .admin-app .cash-ops-page .cash-open-panel { color: #fff; background: #1A1210; box-shadow: none; }
+html body .admin-app .cash-ops-page :is(.cash-form, .cash-inline-form) label { color: #fff; }
+html body .admin-app .cash-ops-page .num-stepper { border: 2px solid #35241F; background: rgba(255,255,255,.045); }
+html body .admin-app .cash-ops-page .cash-inline-form .fc-select-trigger { border: 2px solid #35241F !important; color: #fff !important; background: rgba(255,255,255,.045) !important; box-shadow: none !important; }
+html body .admin-app .cash-ops-page .cash-live-dot { background: rgba(255,255,255,.045); }
+html body .admin-app .cash-ops-page .cash-currency-details { color: #fff; background: #1A1210; }
+html body .admin-app .cash-ops-page .cash-currency-details > div + div { border-top: 2px solid #35241F; }
+html body .admin-app .cash-ops-page .cash-currency-details span { color: #B9A69C; }
+html body .admin-app .cash-ops-page .cash-card { color: #fff; background: #1A1210; box-shadow: none; }
+html body .admin-app .cash-ops-page .cash-card-heading > div:first-child > span { color: #FF8A8D; }
+html body .admin-app .cash-ops-page .cash-card-heading h2 { color: #fff; }
+html body .admin-app .cash-ops-page .cash-inline-form { border: 2px solid #35241F; }
+html body .admin-app .cash-ops-page :is(.cash-movement-row, .cash-tx-row) { border: 2px solid #35241F; background: rgba(255,255,255,.045); }
+html body .admin-app .cash-ops-page .cash-movement-row > div span { color: #B9A69C; }
+html body .admin-app .cash-ops-page :is(.cash-movement-row, .cash-tx-row) > b { color: #5DE08F; }
+html body .admin-app .cash-ops-page :is(.cash-movement-row, .cash-tx-row) > b.out { color: #FF8A8D; }
+html body .admin-app .cash-ops-page .cash-empty-state { border: 2px solid #35241F; background: rgba(255,255,255,.045); }
+html body .admin-app .cash-ops-page .cash-empty-state p { color: #B9A69C; }
+html body .admin-app .cash-ops-page .cash-payment-list > div { border-bottom: 2px solid #35241F; color: #B9A69C; }
+html body .admin-app .cash-ops-page .cash-payment-list > div strong { color: #fff; }
+html body .admin-app .cash-ops-page .cash-payment-note { color: #B9A69C; }
+html body .admin-app .cash-ops-page .cash-close-help { color: #B9A69C; }
+html body .admin-app .cash-ops-page .cash-tx-meta { color: #B9A69C; }
+html body .admin-app .cash-ops-page .cash-tx-badge { color: #fff; }
+html body .admin-app .cash-ops-page .cash-tx-items { color: #B9A69C; }
+html body .admin-app .cash-ops-page .cash-tx-list .empty-state :is(h3, p) { color: #fff; }
+html body .admin-app .cash-ops-page .cash-tx-pagination { color: #B9A69C; }
+html body .admin-app .cash-ops-page .cash-history-row { color: #fff; background: #1A1210; }
+html body .admin-app .cash-ops-page .cash-history-session time { color: #B9A69C; }
+html body .admin-app .cash-ops-page .cash-history-metric { border: 2px solid #35241F; background: rgba(255,255,255,.045); }
+html body .admin-app .cash-ops-page .cash-history-metric > span, html body .admin-app .cash-ops-page .cash-history-difference-heading > span { color: #B9A69C; }
+html body .admin-app .cash-ops-page .cash-history-amounts b { color: #fff; }
+html body .admin-app .cash-ops-page .cash-history-amounts b.is-zero { color: #B9A69C; }
+html body .admin-app .cash-ops-page .cash-history-difference.shortage b:not(.is-zero) { color: #FF8A8D; }
+html body .admin-app .cash-ops-page .cash-history-difference.surplus b:not(.is-zero) { color: #5DE08F; }
+
+/* ComprasReal */
+html body .admin-app .cmp-page .cmp-sum { color: #fff; background: #1A1210; box-shadow: none; }
+html body .admin-app .cmp-page .cmp-sum-lbl { color: #B9A69C; }
+html body .admin-app .cmp-page .cmp-sum-val { color: #fff; }
+html body .admin-app .cmp-page .cmp-sum-sub { color: #B9A69C !important; }
+html body .admin-app .cmp-page > .cmp-card { color: #fff; background: #1A1210; box-shadow: none; }
+html body .admin-app .cmp-page .cmp-card-title { color: #fff; }
+html body .admin-app .cmp-page .cmp-table-wrap { border: 2px solid #35241F; background: rgba(255,255,255,.045); }
+html body .admin-app .cmp-page .cmp-table td { border-bottom: 2px solid #35241F; color: #fff; }
+html body .admin-app .cmp-page .cmp-table td:nth-child(3) { color: #B9A69C !important; }
+html body .admin-app .cmp-page .cmp-table td strong { color: #fff; }
+html body .admin-app .cmp-page .cmp-table .empty-state :is(h3, p), html body .admin-app .cmp-page .cmp-mobile-purchases .empty-state :is(h3, p) { color: #fff; }
+html body .admin-app .cmp-page .money-usd { color: #fff; }
+html body .admin-app .cmp-page .money-ves { color: #B9A69C; }
+html body .admin-app .cmp-page .cmp-payment-info small { color: #B9A69C; }
+html body .admin-app .cmp-page .cmp-icon-btn { border: 2px solid #35241F; color: #fff; background: rgba(255,255,255,.045); }
+html body .admin-app .cmp-page .cmp-icon-btn.cmp-icon-danger { color: #FF8A8D; }
+html body .admin-app .cmp-page .cmp-mobile-purchase { border: 2px solid #35241F; background: rgba(255,255,255,.045); }
+html body .admin-app .cmp-page .cmp-mobile-purchase-who time { color: #B9A69C; }
+html body .admin-app .cmp-page .cmp-mobile-purchase-meta { background: #1A1210; }
+html body .admin-app .cmp-page .cmp-mobile-purchase-meta small { color: #B9A69C; }
+html body .admin-app .cmp-page .cmp-pagination .cnt { color: #B9A69C !important; }
+html body .admin-app .cmp-page .cmp-pagination button { border: 2px solid #35241F; color: #fff; background: rgba(255,255,255,.045); }
+
+/* Equipo */
+html body .admin-app .equipo-page > .almacen-card { color: #fff; background: #1A1210; box-shadow: none; }
+html body .admin-app .equipo-page .equipo-section-title { color: #fff; }
+html body .admin-app.admin-app .equipo-page .equipo-section-hint { color: #B9A69C !important; }
+html body .admin-app .equipo-page .user-card { border: 2px solid #35241F; color: #fff; background: rgba(255,255,255,.045); box-shadow: none; }
+html body .admin-app .equipo-page .user-name { color: #fff; }
+html body .admin-app.admin-app .equipo-page .user-email { color: #B9A69C !important; }
+html body .admin-app .equipo-page .team-badge { color: #fff; background: rgba(255,194,26,.1); }
+html body .admin-app .equipo-page .user-meta-row { background: #1A1210; }
+html body .admin-app.admin-app .equipo-page .user-meta { color: #B9A69C !important; }
+html body .admin-app .equipo-page .user-status-dot { color: #5DE08F; }
+html body .admin-app .equipo-page .user-status-dot.off { color: #FF8A8D; }
+html body .admin-app .equipo-page .user-menu-trigger { border: 2px solid #35241F; color: #fff; background: rgba(255,255,255,.045); }
+html body .admin-app .equipo-page .users-empty { border: 2px solid #35241F; color: #fff; }
+html body .admin-app .equipo-page .team-table tr { border: 2px solid #35241F; background: rgba(255,255,255,.045); }
+html body .admin-app .equipo-page .team-table td { color: #fff; }
+html body .admin-app .equipo-page .team-table td:nth-child(2) { background: #1A1210; color: #FF8A8D; }
+html body .admin-app .equipo-page .team-row-id strong { color: #fff; }
+html body .admin-app .equipo-page .team-row-actions .icon-action-btn.danger { border: 2px solid #35241F; color: #FF8A8D; background: rgba(255,255,255,.045); }
+html body .admin-app .equipo-page .empty-state { border: 2px solid #35241F; color: #fff; background: rgba(255,255,255,.045); }
+html body .admin-app .equipo-page .empty-state h3 { color: #fff; }
+html body .admin-app.admin-app .equipo-page .empty-state p { color: #B9A69C !important; }
+html body .admin-app .equipo-page .perm-table-wrap { border: 2px solid #35241F; background: rgba(255,255,255,.045); }
+html body .admin-app .equipo-page .perm-table td { border-top: 2px solid #35241F; color: #fff; }
+@container eq (max-width: 700px) {
+  html body .admin-app .equipo-page .perm-mobile-card { border: 2px solid #35241F; background: rgba(255,255,255,.045); }
+  html body .admin-app .equipo-page .perm-mobile-card h4 { color: #fff; }
+  html body .admin-app .equipo-page .perm-mobile-role { background: #1A1210; }
+  html body .admin-app .equipo-page .perm-mobile-role > span:first-child { color: #fff; }
+}
+
+/* Fidelizacion */
+html body .admin-app .fidel-metric { color: #fff; background: #1A1210; box-shadow: none; }
+html body .admin-app .fidel-metric-label { color: #B9A69C; }
+html body .admin-app .fidel-metric-sub { color: #B9A69C; }
+html body .admin-app .fidel-section-tabs b { color: #fff; background: #1A1210; }
+html body .admin-app .fidel-page :is(.fidel-card, .fidel-pending-panel, .fidel-accounts-panel) { color: #fff; background: #1A1210; box-shadow: none; }
+html body .admin-app .fidel-page :is(.fidel-card-title, .fidel-pending-panel h2, .fidel-accounts-panel h2) { color: #fff; }
+html body .admin-app .fidel-list-empty { border: 2px solid #35241F; color: #fff; background: rgba(255,255,255,.045); }
+html body .admin-app .fidel-page .fidel-row { border: 2px solid #35241F; color: #fff; background: rgba(255,255,255,.045); box-shadow: none; }
+html body .admin-app .fidel-row-name { color: #fff; }
+html body .admin-app.admin-app .fidel-page .fidel-row-meta { color: #B9A69C !important; }
+html body .admin-app .fidel-row-visits strong { color: #FF8A8D; }
+html body .admin-app.admin-app .fidel-page .fidel-row-visits small { color: #B9A69C !important; }
+html body .admin-app .fidel-page :is(.fidel-pagination, .fidel-account-pagination) { color: #B9A69C; }
+html body .admin-app .fidel-page .loyalty-card { color: #fff; background: #1A1210; box-shadow: none; }
+html body .admin-app .fidel-page .loyalty-progress-top { color: #B9A69C; }
+html body .admin-app .fidel-page .loyalty-progress-top strong { color: #FF8A8D; }
+html body .admin-app .fidel-page .loyalty-stamp { background: rgba(255,255,255,.045); box-shadow: none; }
+html body .admin-app .fidel-page .fidel-customer-reward-row { color: #fff; background: #1A1210; }
+html body .admin-app.admin-app .fidel-page .fidel-customer-reward-row small { color: #B9A69C !important; }
+html body .admin-app .fidel-page .fidel-reward-choice { color: #fff; }
+html body .admin-app .fidel-page .fidel-reward-choice select { border: 2px solid #35241F; color: #fff; background: rgba(255,255,255,.045); }
+html body .admin-app .fidel-page :is(.fidel-admin-notice, .fidel-reward-storage-notice) { color: #fff; }
+html body .admin-app .fidel-pending-list article { border: 2px solid #35241F; background: rgba(255,255,255,.045); }
+html body .admin-app .fidel-pending-customer strong { color: #fff; }
+html body .admin-app .fidel-pending-prize span { color: #fff; }
+html body .admin-app.admin-app .fidel-page .fidel-pending-list small { color: #B9A69C !important; }
+html body .admin-app .fidel-pending-empty { border: 2px solid #35241F; color: #fff; background: rgba(255,255,255,.045); }
+html body .admin-app.admin-app .fidel-page .fidel-accounts-total small { color: #fff !important; }
+html body .admin-app .fidel-accounts-table-wrap { border: 2px solid #35241F; background: rgba(255,255,255,.045); }
+html body .admin-app .fidel-accounts-table { color: #fff; }
+html body .admin-app .fidel-page .fidel-accounts-table td { border-bottom: 1px solid #35241F; color: #fff; }
+html body .admin-app.admin-app .fidel-page :is(.fidel-account-table-contact small, .fidel-table-muted) { color: #B9A69C !important; }
+html body .admin-app .fidel-account-status i { background: rgba(255,255,255,.045); }
+html body .admin-app .fidel-accounts-empty { border: 2px solid #35241F; color: #fff; background: rgba(255,255,255,.045); }
+html body .admin-app .fidel-account-card { border: 2px solid #35241F; color: #fff; background: rgba(255,255,255,.045); }
+html body .admin-app .fidel-account-identity strong { color: #fff; }
+html body .admin-app .fidel-account-identity span { color: #B9A69C; }
+html body .admin-app .fidel-account-details { background: #1A1210; }
+html body .admin-app.admin-app .fidel-page .fidel-account-details small { color: #B9A69C !important; }
+html body .admin-app .fidel-account-details strong { color: #fff; }
+html body .admin-app .fidel-password-note { color: #B9A69C; }
+html body .admin-app .fidel-page .fidel-loyalty-settings > label { color: #fff; }
+html body .admin-app .fidel-page .fidel-loyalty-settings > label.fidel-reward-mode { border: 2px solid #35241F; background: rgba(255,255,255,.045); }
+html body .admin-app .fidel-reward-picker-heading strong { color: #fff; }
+html body .admin-app.admin-app .fidel-page .fidel-reward-picker-heading small { color: #fff !important; }
+html body .admin-app .fidel-page :is(.fidel-reward-selected-item, .fidel-reward-menu-option) { border: 2px solid #35241F; background: rgba(255,255,255,.045); box-shadow: none; }
+html body .admin-app .fidel-page .fidel-reward-selected-item > button { border: 2px solid #35241F; background: rgba(255,255,255,.045); }
+html body .admin-app .fidel-reward-picker-empty { color: #fff; }
+html body .admin-app .fidel-reward-inventory-note { color: #fff; }
+html body .admin-app .fidel-reward-inventory-note svg { color: #5DE08F; }
+
+/* Finanzas */
+html body .admin-app .fin-page .fin-period { background: #1A1210; box-shadow: none; }
+html body .admin-app .fin-page .fin-period .fc-select .fc-select-trigger { color: #fff !important; }
+html body .admin-app .fin-page .fin-history-window button { color: #fff; background: #1A1210; }
+html body .admin-app .fin-page .fin-kpi { color: #fff; background: #1A1210; box-shadow: none; }
+html body .admin-app .fin-page .fin-kpi-help { color: #B9A69C; }
+html body .admin-app .fin-page .fin-kpi-sub { border-top: 2px solid #35241F; color: #B9A69C !important; }
+html body .admin-app .fin-page .fin-up { color: #5DE08F; }
+html body .admin-app .fin-page .fin-down { color: #FF8A8D; }
+html body .admin-app .fin-page .fin-account-box { color: #fff; background: #1A1210; box-shadow: none; }
+html body .admin-app .fin-page .fin-account-box > span { color: #fff; }
+html body .admin-app .fin-page .fin-account-box > strong { color: #fff; }
+html body .admin-app .fin-page .fin-account-box > small { color: #B9A69C !important; }
+html body .admin-app .fin-page .fin-account-activity { border: 2px solid #35241F; background: rgba(255,255,255,.045); }
+html body .admin-app .fin-page .fin-account-activity > span { color: #B9A69C; }
+html body .admin-app .fin-page .fin-account-activity > span + span { border-top: 1px solid #35241F; }
+html body .admin-app .fin-page .fin-account-activity b { color: #fff; }
+html body .admin-app .fin-page .fin-account-activity > .positive { color: #5DE08F; }
+html body .admin-app .fin-page .fin-account-activity > .negative { color: #FF8A8D; }
+html body .admin-app .fin-page .fin-opening-edit-label { color: #B9A69C; }
+html body .admin-app .fin-page .fin-opening-error { color: #FF8A8D !important; }
+html body .admin-app .fin-page .fin-personal-account-card { color: #fff; background: rgba(255,194,26,.1); }
+html body .admin-app .fin-page .fin-personal-account-heading small { color: #B9A69C !important; }
+html body .admin-app .fin-page .fin-personal-account-list .fin-account-empty { color: #B9A69C; }
+html body .admin-app .fin-page .fin-personal-account-row { background: rgba(255,255,255,.045); }
+html body .admin-app .fin-page .fin-personal-account-open { color: #fff; }
+html body .admin-app .fin-page .fin-personal-account-open small { color: #B9A69C !important; }
+html body .admin-app .fin-page .fin-personal-account-error { color: #FF8A8D !important; }
+html body .admin-app .fin-page .fin-daily-table-wrap { background: #1A1210; }
+html body .admin-app .fin-page .fin-daily-table { color: #fff; }
+html body .admin-app .fin-page .fin-daily-table td { border-bottom: 1px solid #35241F; color: #fff; }
+html body .admin-app .fin-page .fin-daily-table td:first-child { background: #1A1210; }
+html body .admin-app .fin-page .fin-daily-table td button { color: #fff; }
+html body .admin-app .fin-page .fin-daily-table tbody tr:hover td, html body .admin-app .fin-page .fin-daily-table tbody tr.selected td { background: rgba(255,194,26,.1); }
+html body .admin-app .fin-page .fin-daily-table td:is(.sales, .positive) { color: #5DE08F; }
+html body .admin-app .fin-page .fin-daily-table td:is(.outflow, .negative) { color: #FF8A8D; }
+html body .admin-app .fin-page .fin-week-summary { color: #fff; background: #1A1210; box-shadow: none; }
+html body .admin-app .fin-page .fin-week-primary { border-bottom: 2px solid #35241F; }
+html body .admin-app .fin-page .fin-week-summary dt { color: #B9A69C; }
+html body .admin-app .fin-page .fin-daily-mobile-month > div { background: rgba(255,255,255,.045); }
+html body .admin-app .fin-page .fin-daily-mobile-month span, html body .admin-app .fin-page .fin-daily-mobile-stats span { color: #B9A69C; }
+html body .admin-app .fin-page .fin-daily-mobile-pagination button { color: #fff; background: #1A1210; }
+html body .admin-app .fin-page .fin-daily-mobile-card { color: #fff; background: #1A1210; }
+html body .admin-app .fin-page .fin-daily-mobile-select { border-bottom: 2px solid #35241F; color: #fff; }
+html body .admin-app .fin-page .fin-daily-mobile-select > span { color: #fff; }
+html body .admin-app .fin-page .fin-daily-mobile-stats > div { border: 2px solid #35241F; background: rgba(255,255,255,.045); }
+html body .admin-app .fin-page .fin-daily-mobile-month b:is(.sales, .positive), html body .admin-app .fin-page .fin-daily-mobile-stats b:is(.sales, .positive) { color: #5DE08F; }
+html body .admin-app .fin-page .fin-daily-mobile-month b:is(.outflow, .negative), html body .admin-app .fin-page .fin-daily-mobile-stats b:is(.outflow, .negative) { color: #FF8A8D; }
+html body .admin-app .fin-page .fin-daily-mobile-breakdown summary { color: #FF8A8D; }
+html body .admin-app .fin-page .fin-daily-mobile-breakdown dl > div { border-bottom: 1px solid #35241F; }
+html body .admin-app .fin-page .fin-daily-mobile-breakdown dt { color: #B9A69C; }
+html body .admin-app .fin-page .fin-daily-income-breakdown li { background: rgba(255,255,255,.045); }
+html body .admin-app .fin-page .fin-daily-income-breakdown li small { color: #B9A69C !important; }
+html body .admin-app .fin-page .fin-daily-income-empty { color: #B9A69C; }
+html body .admin-app .fin-page :is(.fin-data-status, .fin-be) { color: #fff; background: #1A1210; box-shadow: none; }
+html body .admin-app .fin-page .fin-data-status.ready .fin-check-head { color: #5DE08F; }
+html body .admin-app .fin-page .fin-check-head strong { color: #fff; }
+html body .admin-app .fin-page .fin-check-list li { border: 2px solid #35241F; background: rgba(255,255,255,.045); }
+html body .admin-app .fin-page .fin-check-list li small { color: #B9A69C !important; }
+html body .admin-app .fin-page .fin-be-head p { color: #B9A69C; }
+html body .admin-app .fin-page .fin-be-ring-center strong { color: #FF8A8D; }
+html body .admin-app .fin-page .fin-be-ring-center small { color: #B9A69C !important; }
+html body .admin-app .fin-page .fin-be-stats .l { color: #B9A69C; }
+html body .admin-app .fin-page .fin-be-stats > .fin-be-result { border-top: 2px solid #35241F; }
+html body .admin-app .fin-page .fin-be-result .positive { color: #5DE08F; }
+html body .admin-app .fin-page .fin-pay-ops-row > .fin-card { color: #fff; background: #1A1210; }
+html body .admin-app .fin-page .fin-pay-ops-row > .fin-card .sub { color: #B9A69C; }
+html body .admin-app .fin-page .fin-pay-row { border-bottom: 2px solid #35241F; }
+html body .admin-app .fin-page .fin-pay-name small { color: #B9A69C !important; }
+html body .admin-app .fin-page .fin-pay-amt small { color: #B9A69C !important; }
+html body .admin-app .fin-page .fin-pay-empty { border: 2px solid #35241F; color: #B9A69C; }
+html body .admin-app .fin-page .fin-op { border: 2px solid #35241F; background: rgba(255,255,255,.045); }
+html body .admin-app .fin-page .fin-op small { color: #B9A69C !important; }
+html body .admin-app .fin-page .fin-op-route { color: #FF8A8D; }
+html body .admin-app .fin-page .fin-op-pill { color: #fff; }
+html body .admin-app .fin-page .fin-op-amount small.fin-down { color: #FF8A8D !important; }
+html body .admin-app .fin-page .fin-pay-ops-row .empty-state :is(h3, p), html body .admin-app .fin-page .fin-history-table-wrap .empty-state :is(h3, p) { color: #fff; }
+html body .admin-app .fin-page .fin-history-total { color: #fff; background: #1A1210; box-shadow: none; }
+html body .admin-app .fin-page .fin-history-total span { color: #B9A69C; }
+html body .admin-app .fin-page .fin-history-total.income strong { color: #5DE08F; }
+html body .admin-app .fin-page .fin-history-total.expense strong { color: #FF8A8D; }
+html body .admin-app .fin-page .fin-history-total:last-child span { color: #fff; }
+html body .admin-app .fin-page .fin-history-filter .fc-select-trigger { color: #fff !important; background: #1A1210 !important; box-shadow: none !important; }
+html body .admin-app .fin-page .fin-history-table-wrap { background: #1A1210; }
+html body .admin-app .fin-page .fin-history-table { color: #fff; }
+html body .admin-app .fin-page .fin-history-table td { border-bottom: 1px solid #35241F; color: #fff; }
+html body .admin-app .fin-page .fin-history-table tbody tr:hover { background: rgba(255,194,26,.1); }
+html body .admin-app .fin-page .fin-history-table td small { color: #B9A69C !important; }
+html body .admin-app .fin-page .fin-history-amount.in { color: #5DE08F; }
+html body .admin-app .fin-page .fin-history-amount.out { color: #FF8A8D; }
+html body .admin-app .fin-page .fin-history-mobile-entry { color: #fff; background: #1A1210; }
+html body .admin-app .fin-page .fin-history-mobile-copy > small { color: #B9A69C !important; }
+html body .admin-app .fin-page .fin-history-mobile-value > small { color: #B9A69C !important; }
+html body .admin-app .fin-page .fin-history-pagination button { color: #fff; background: #1A1210; }
+
+/* Gastos */
+html body .admin-app .gst-page .gst-help-purchase { color: #fff; }
+html body .admin-app .gst-page .gst-sum { color: #fff; background: #1A1210; box-shadow: none; }
+html body .admin-app .gst-page .gst-sum-lbl { color: #B9A69C; }
+html body .admin-app .gst-page .gst-sum-val { color: #fff; }
+html body .admin-app .gst-page .gst-sum-sub { color: #B9A69C !important; }
+html body .admin-app .gst-page .gst-layout > .gst-card { color: #fff; background: #1A1210; box-shadow: none; }
+html body .admin-app .gst-page .gst-card-title h2 { color: #fff; }
+html body .admin-app .gst-page .gst-card-title p { color: #B9A69C !important; }
+html body .admin-app .gst-page .gst-table-wrap { border: 2px solid #35241F; background: rgba(255,255,255,.045); }
+html body .admin-app .gst-page .gst-table td { border-bottom: 2px solid #35241F; color: #fff; }
+html body .admin-app .gst-page .gst-table td.gst-date { color: #B9A69C; }
+html body .admin-app .gst-page .gst-table td small, html body .admin-app .gst-page .gst-table .gst-edit-note { color: #B9A69C; }
+html body .admin-app .gst-page .gst-table .empty-state :is(h3, p) { color: #fff; }
+html body .admin-app .gst-page .gst-usd { color: #fff; }
+html body .admin-app .gst-page .gst-table td.gst-bs { color: #B9A69C; }
+html body .admin-app .gst-page .gst-badge { color: #fff; }
+html body .admin-app .gst-page .gst-cat { border: 2px solid #35241F; color: #fff; }
+html body .admin-app .gst-page .gst-icon-btn { border: 2px solid #35241F; color: #fff; background: rgba(255,255,255,.045); }
+html body .admin-app .gst-page .gst-icon-btn.gst-icon-danger { color: #FF8A8D; }
+html body .admin-app .gst-page .gst-spinner { border: 2px solid #35241F; }
+html body .admin-app .gst-page .gst-mobile-expense { border: 2px solid #35241F; color: #fff; background: rgba(255,255,255,.045); }
+html body .admin-app .gst-page .gst-mobile-expense time { color: #B9A69C; }
+html body .admin-app .gst-page .gst-mobile-purchase-note { color: #FF8A8D; }
+html body .admin-app .gst-page .gst-mobile-expense dl { background: #1A1210; }
+html body .admin-app .gst-page .gst-mobile-expense dt { color: #B9A69C; }
+html body .admin-app .gst-page .gst-mobile-expense dd { color: #fff; }
+html body .admin-app .gst-page .gst-mobile-expense-amount small, html body .admin-app .gst-page .gst-mobile-edit-note { color: #B9A69C; }
+html body .admin-app .gst-page .gst-empty { border: 2px solid #35241F; color: #B9A69C; background: rgba(255,255,255,.045); }
+html body .admin-app .gst-page .gst-pagination .cnt { color: #B9A69C !important; }
+html body .admin-app .gst-page .gst-pagination button { border: 2px solid #35241F; color: #fff; background: rgba(255,255,255,.045); }
+
+/* MarketingWhatsApp */
+html body .admin-app .wa-provider-state--disconnected > span { background: rgba(255,255,255,.045); }
+html body .admin-app .wa-bot-connection { color: #fff; background: #1A1210; box-shadow: none; }
+html body .admin-app .wa-bot-connection-copy strong { color: #fff; }
+html body .admin-app.admin-app .whatsapp-page .wa-bot-connection-copy small { color: #B9A69C !important; }
+html body .admin-app .wa-bot-qr { background: rgba(255,255,255,.045); }
+html body .admin-app .wa-bot-qr span { color: #fff; }
+html body .admin-app .whatsapp-page .wa-eyebrow { color: #FF8A8D; }
+html body .admin-app .whatsapp-page .wa-metric { color: #fff; background: #1A1210; box-shadow: none; }
+html body .admin-app.admin-app .whatsapp-page .wa-metric small { color: #B9A69C !important; }
+html body .admin-app .wa-metric > div > span { color: #B9A69C; }
+html body .admin-app .wa-metric button, html body .admin-app button.wa-metric > div > span { color: #FF8A8D; }
+html body .admin-app .whatsapp-page .wa-panel { color: #fff; background: #1A1210; box-shadow: none; }
+html body .admin-app .wa-lists-empty { border: 2px solid #35241F; color: #fff; background: rgba(255,255,255,.045); }
+html body .admin-app .wa-list-card { border: 2px solid #35241F; background: rgba(255,255,255,.045); }
+html body .admin-app .wa-list-card h3 { color: #fff; }
+html body .admin-app.admin-app .whatsapp-page .wa-list-card p { color: #B9A69C !important; }
+html body .admin-app .wa-list-card-meta { background: #1A1210; }
+html body .admin-app .wa-list-card-meta strong { color: #FF8A8D; }
+html body .admin-app .wa-list-card-meta span { color: #B9A69C; }
+html body .admin-app .whatsapp-page .wa-list-card-actions button[aria-label] { border: 2px solid #35241F; color: #fff; background: rgba(255,255,255,.045); }
+html body .admin-app .whatsapp-page .wa-list-card-actions button[aria-label^='Eliminar'] { color: #FF8A8D; }
+html body .admin-app .wa-template { border: 2px solid #35241F; color: #fff; background: rgba(255,255,255,.045); box-shadow: none; }
+html body .admin-app.admin-app .whatsapp-page .wa-template > div > small { color: #FF8A8D !important; }
+html body .admin-app .wa-template h3 { color: #fff; }
+html body .admin-app.admin-app .whatsapp-page .wa-template > div > p { color: #B9A69C !important; }
+html body .admin-app .whatsapp-page .wa-template-action--delete { border: 2px solid #35241F; color: #FF8A8D; background: rgba(255,255,255,.045); }
+html body .admin-app .wa-empty { border: 2px solid #35241F; color: #fff; background: rgba(255,255,255,.045); }
+html body .admin-app.admin-app .whatsapp-page .wa-empty p { color: #B9A69C !important; }
+html body .admin-app .whatsapp-page .wa-table tr { border: 2px solid #35241F; background: rgba(255,255,255,.045); }
+html body .admin-app .whatsapp-page .wa-table td { color: #fff; }
+html body .admin-app .wa-table td[data-label='Teléfono'] { color: #B9A69C; }
+html body .admin-app .whatsapp-page .wa-table td[data-label='Fecha'] { color: #B9A69C; }
+html body .admin-app .whatsapp-page .wa-type { color: #fff; background: rgba(255,194,26,.1); }
+html body .admin-app .wa-compose-form label { color: #fff; }
+html body .admin-app .whatsapp-page .wa-compose-form label > span { color: #fff; }
+html body .admin-app.admin-app .whatsapp-page .wa-compose-form label small { color: #B9A69C !important; }
+html body .admin-app.admin-app .whatsapp-page .wa-compose-hint { color: #B9A69C !important; }
+html body .admin-app .whatsapp-page .wa-detail-error { color: #fff; background: rgba(255,194,26,.1); }
+html body .admin-app .whatsapp-page .wa-detail-error svg { color: #FF8A8D; }
+html body .admin-app.admin-app .whatsapp-page .wa-detail-error p { color: #fff !important; }
+
+/* Mas */
+html body .admin-app .mas-page > .card { color: #fff; background: #1A1210; box-shadow: none; }
+html body .admin-app .mas-page .card-title { color: #fff; }
+html body .admin-app .mas-page .card-subtitle { color: #B9A69C !important; }
+html body .admin-app .mas-page .btn-ghost, html body .admin-app .mas-page .ds-btn-ghost { border: 2px solid #35241F; color: #fff; background: rgba(255,255,255,.045); }
+html body .admin-app .mas-page .num-stepper-prefix { color: #FF8A8D; }
+html body .admin-app .mas-page .credit-customer-options { background: rgba(255,255,255,.045); box-shadow: none; }
+html body .admin-app .mas-page .credit-customer-options button { color: #fff; }
+html body .admin-app .mas-page .credit-customer-options small { color: #B9A69C; }
+html body .admin-app .mas-page .credit-indefinite-toggle { color: #fff; }
+html body .admin-app .mas-page .credit-checkbox { background: rgba(255,255,255,.045); }
+html body .admin-app .mas-page .credits-list .empty-state :is(h3, p) { color: #fff; }
+html body .admin-app .mas-page .credit-item { border: 2px solid #35241F; color: #fff; background: rgba(255,255,255,.045); box-shadow: none; }
+html body .admin-app .mas-page .credit-date { color: #B9A69C; }
+html body .admin-app .mas-page .credit-list-metrics { background: #1A1210; }
+html body .admin-app .mas-page .credit-list-metrics > div + div { border-left: 2px solid #35241F; }
+html body .admin-app .mas-page .credit-amount-label { color: #B9A69C; }
+html body .admin-app .mas-page .credit-amount-value { color: #fff; }
+html body .admin-app .mas-page .text-success { color: #5DE08F !important; }
+html body .admin-app .mas-page .text-danger { color: #FF8A8D !important; }
+html body .admin-app .mas-page .credit-list-actions > .credit-delete-btn { border: 2px solid #35241F; color: #FF8A8D; }
+html body .admin-app .mas-page .credit-history-row { color: #fff; background: #1A1210; }
+html body .admin-app .mas-page .credit-unpaid-pagination { color: #B9A69C; }
+html body .admin-app .mas-page .shortcut-card { color: #fff; background: #1A1210; box-shadow: none; }
+html body .admin-app .mas-page .shortcut-title { color: #fff; }
+html body .admin-app .mas-page .shortcut-desc { color: #B9A69C; }
+html body .admin-app .mas-page .settings-printer-copy p { color: #B9A69C; }
+html body .admin-app .mas-page .settings-printer-copy small { color: #5DE08F; }
+html body .admin-app .mas-page .ds-toggle i::after { background: rgba(255,255,255,.045); }
+html body .admin-app .mas-page .ds-section { border: 2px solid #35241F; }
+html body .admin-app .mas-page .ds-h3 { color: #fff; }
+html body .admin-app .mas-page .ds-hint { color: #B9A69C !important; }
+html body .admin-app .mas-page .ds-field label { color: #fff !important; }
+html body .admin-app .mas-page .ds-sub { color: #B9A69C !important; }
+html body .admin-app .mas-page .ds-zone-head > span { color: #B9A69C !important; }
+html body .admin-app .mas-page .ds-icon-btn { border: 2px solid #35241F; color: #FF8A8D; background: rgba(255,255,255,.045); }
+
+/* Nomina */
+html body .admin-app .nom-page .nom-help-trigger { color: #fff; background: rgba(255,255,255,.045); box-shadow: none; }
+html body .admin-app .nom-page .nom-employee-card { color: #fff; background: #1A1210; box-shadow: none; }
+html body .admin-app .nom-page .nom-employee-name-wrap span { color: #FF8A8D; }
+html body .admin-app .nom-page .nom-employee-totals { color: #fff; background: #1A1210; }
+html body .admin-app .nom-page .nom-employee-totals > div + div { border-top: 2px solid #35241F; }
+html body .admin-app .nom-page .nom-employee-total-label { color: #B9A69C; }
+html body .admin-app .nom-page .nom-trend { color: #5DE08F; }
+html body .admin-app .nom-page .nom-trend--down { color: #FF8A8D; }
+html body .admin-app .nom-page .nom-employee-totals strong { color: #fff; }
+html body .admin-app .nom-page .nom-employee-totals strong.nom-employee-deduction { color: #FF8A8D; }
+html body .admin-app .nom-page .nom-employee-meta { color: #B9A69C; }
+html body .admin-app .nom-page .nom-employee-payment-methods > .nom-employee-eyebrow { color: #B9A69C; }
+html body .admin-app .nom-page .nom-employee-payment-methods > div { border: 2px solid #35241F; background: rgba(255,255,255,.045); }
+html body .admin-app .nom-page .nom-employee-payment-chip + .nom-employee-payment-chip { border-top: 2px solid #35241F; }
+html body .admin-app .nom-page .nom-employee-payment-chip strong { color: #5DE08F; }
+html body .admin-app .nom-page .nom-employee-actions button { border: 2px solid #35241F; color: #fff; background: rgba(255,255,255,.045); }
+html body .admin-app .nom-page .nom-employee-actions .nom-employee-action--discount { color: #FF8A8D; }
+
+/* ProduccionReal */
+html body .admin-app .prod-page .prod-stat-card { color: #fff; background: #1A1210; box-shadow: none; }
+html body .admin-app .prod-page .prod-stat-lbl { color: #B9A69C; }
+html body .admin-app .prod-page .prod-batch-card { color: #fff; background: #1A1210; box-shadow: none; }
+html body .admin-app .prod-page .prod-batch-card-top time { color: #B9A69C; }
+html body .admin-app .prod-page .prod-batch-card h3 { color: #fff; }
+html body .admin-app .prod-page .prod-batch-card-operator { color: #B9A69C; }
+html body .admin-app .prod-page .prod-batch-card-metrics > div { border: 2px solid #35241F; background: rgba(255,255,255,.045); }
+html body .admin-app .prod-page .prod-batch-card-metrics > .main { background: rgba(255,194,26,.1); }
+html body .admin-app .prod-page .prod-batch-card-metrics span { color: #B9A69C; }
+html body .admin-app .prod-page .prod-batch-card-metrics strong { color: #fff; }
+html body .admin-app .prod-page .prod-batch-card-metrics small { color: #B9A69C; }
+html body .admin-app .prod-page .prod-batch-card-metrics .prod-batch-yield.yield-high { color: #5DE08F; }
+html body .admin-app .prod-page .prod-batch-card-metrics .prod-batch-yield.yield-low, html body .admin-app .prod-page .prod-batch-card-metrics .prod-batch-cost { color: #FF8A8D; }
+
+/* ../components/ReportExplorer */
+html body .admin-app .report-explorer { color: #fff; background: #1A1210; box-shadow: none; }
+html body .admin-app .report-explorer .report-explorer-heading h2 { color: #fff; }
+html body .admin-app .report-explorer .report-explorer-heading p { color: #B9A69C !important; }
+html body .admin-app .report-explorer .report-group h3 { border-bottom: 3px dotted #35241F; color: #FF8A8D; }
+html body .admin-app .report-link-row { border: 2px solid #35241F; background: rgba(255,255,255,.045); }
+html body .admin-app .report-explorer .report-link { color: #fff; }
+html body .admin-app .report-link small { color: #B9A69C; }
+html body .admin-app .report-link span { color: #FF8A8D; }
+html body .admin-app .report-explorer .report-favorite { background: #1A1210; }
+html body .admin-app .report-explorer .report-favorite:hover { color: #fff; }
+html body .admin-app .report-explorer .report-empty { color: #B9A69C; }
+html body .admin-app .report-filters > label { color: #fff; }
+html body .admin-app .report-filters .report-date-picker { border: 2px solid #35241F; background: rgba(255,255,255,.045); }
+html body .admin-app .report-explorer .report-time-wheel-trigger { border: 2px solid #35241F; color: #fff; background: rgba(255,255,255,.045); }
+html body .admin-app .report-time-wheel-heading small { color: #B9A69C; }
+html body .admin-app .report-explorer .report-time-wheel-column > button { color: #B9A69C; }
+html body .admin-app .report-time-wheel-actions { border-top: 2px solid #35241F; }
+html body .admin-app .report-explorer .report-time-wheel-actions > button { border: 2px solid #35241F; color: #fff; background: rgba(255,255,255,.045); }
+html body .admin-app .report-result-heading { color: #B9A69C; }
+html body .admin-app .report-result-total { color: #fff; }
+html body .admin-app .report-explorer :is(.report-note, .report-error) { color: #fff; }
+html body .admin-app .report-table-wrap { border: 2px solid #35241F; background: rgba(255,255,255,.045); }
+html body .admin-app .report-table-wrap table { color: #fff; }
+html body .admin-app .report-explorer .report-table-wrap :is(th, td) { border-bottom: 1px solid #35241F; color: #fff; }
+html body .admin-app .report-table-wrap tbody tr:nth-child(even) td { background: #1A1210; }
+html body .admin-app .report-page-total small { color: #B9A69C; }
+html body .admin-app .report-explorer .report-empty-state h3 { color: #fff; }
+html body .admin-app .report-explorer .report-empty-state p { color: #fff; }
+html body .admin-app .report-empty-state-hint { color: #B9A69C; }
+html body .admin-app .report-pagination { color: #B9A69C; }
+html body .admin-app .report-catalog-pagination { border-top: 3px dotted #35241F; }
+html body .admin-app .report-explorer .report-pagination .fc-select-trigger { border: 2px solid #35241F !important; color: #fff !important; background: rgba(255,255,255,.045) !important; box-shadow: none !important; }
+html body .admin-app .report-skeleton-table { border: 2px solid #35241F; background: rgba(255,255,255,.045); }
+html body .admin-app .report-skeleton-row { border-bottom: 1px solid #35241F; }
+@container reports (max-width: 640px) {
+  html body .admin-app .report-table-wrap.is-empty { border: 2px solid #35241F; background: rgba(255,255,255,.045); }
+  html body .admin-app .report-table-wrap .report-screen-rows tr { border: 2px solid #35241F; background: rgba(255,255,255,.045); }
+  html body .admin-app .report-table-wrap .report-screen-rows td::before { color: #B9A69C; }
+  html body .admin-app .report-table-wrap .report-screen-rows td:first-child::before { color: #FF8A8D; }
+}
+@media print {
+  html body .admin-app .report-explorer { background: rgba(255,255,255,.045) !important; }
+}
+html body .admin-app .report-explorer .report-filters .report-date-picker, html body .admin-app .report-explorer .report-filters .report-date-picker * { color: #fff !important; }
+
+/* Promociones */
+html body .admin-app .promo-empty { color: #fff; background: #1A1210; }
+html body .admin-app .promo-page .promo-item { color: #fff; background: #1A1210; box-shadow: none; }
+html body .admin-app .promo-item-title { color: #fff; }
+html body .admin-app.admin-app .promo-page .promo-subtitle { color: #B9A69C !important; }
+html body .admin-app .promo-price-main { color: #FF8A8D; }
+html body .admin-app .promo-price-old { color: #B9A69C; }
+html body .admin-app .promo-note-badge { color: #fff; }
+html body .admin-app .promo-page .promo-move { color: #fff; background: rgba(255,255,255,.045); box-shadow: none; }
+html body .admin-app .promo-item-actions { border-top: 3px dotted #35241F; }
+html body .admin-app .promo-page .promo-item-actions button.promo-btn-delete { border: 2px solid #35241F; color: #FF8A8D; background: rgba(255,255,255,.045); }
+
+/* RecetasReal */
+html body .admin-app .rec-page .rec-tab.active { background: #1A1210; }
+html body .admin-app .rec-page .rec-card { color: #fff; background: #1A1210; }
+html body .admin-app .rec-page .rec-card-meta { color: #B9A69C; }
+html body .admin-app .rec-page .rec-card-price { color: #FF8A8D; }
+html body .admin-app .rec-page .rec-price-box { color: #fff; background: #1A1210; }
+html body .admin-app .rec-page .rec-price-box > .lbl { color: #B9A69C; }
+html body .admin-app .rec-page .rec-price-box > .price { color: #FF8A8D; }
+html body .admin-app .rec-page .rec-price-box > :is(.cost, .gain) { border-left: 2px solid #35241F; color: #fff; }
+html body .admin-app .rec-page .rec-price-box > :is(.cost, .gain)::first-line { color: #B9A69C; }
+html body .admin-app .rec-page .rec-price-box > .gain { color: #5DE08F; }
+html body .admin-app .rec-page .rec-ing-row { color: #fff; background: #1A1210; }
+html body .admin-app .rec-page .rec-ing-name { color: #fff; }
+html body .admin-app .rec-page .rec-ing-qty { color: #fff; }
+html body .admin-app .rec-page .rec-ing-cost { color: #FF8A8D; }
+html body .admin-app .rec-page .rec-ing-row > :is(.rec-ing-action, .rec-ing-del) { border: 2px solid #35241F; color: #fff; background: rgba(255,255,255,.045); }
+html body .admin-app .rec-page .rec-ing-row > .rec-ing-del { color: #FF8A8D; }
+html body .admin-app .rec-page .rec-ing-edit-actions button { border: 2px solid #35241F; color: #fff; background: rgba(255,255,255,.045); }
+html body .admin-app .rec-page .rec-add-form { color: #fff; background: #1A1210; }
+html body .admin-app .rec-page .rec-add-field > span { color: #fff; }
+html body .admin-app .rec-page .rec-add-form > :is(.cancel, .save) { border: 2px solid #35241F; color: #fff; background: rgba(255,255,255,.045); }
+html body .admin-app .rec-page .rec-stat { color: #fff; background: #1A1210; box-shadow: none; }
+html body .admin-app .rec-page .rec-stat-lbl { color: #B9A69C; }
+html body .admin-app .rec-page .rec-stat-val { color: #fff; }
+html body .admin-app .rec-page .rec-stat-sub { color: #B9A69C; }
+html body .admin-app .rec-page .rec-portion-row { color: #fff; background: #1A1210; }
+html body .admin-app .rec-page .rec-portion-row > span:not(.rec-origin) { color: #B9A69C; }
+html body .admin-app .rec-page .rec-portion-row > b { color: #FF8A8D; }
+html body .admin-app .rec-page .rec-portion-actions button, html body .admin-app .rec-page .rec-staff-remove-btn { border: 2px solid #35241F; color: #fff; background: rgba(255,255,255,.045); }
+html body .admin-app .rec-page .rec-portion-actions button:last-child, html body .admin-app .rec-page .rec-staff-remove-btn { color: #FF8A8D; }
+html body .admin-app .rec-page .rec-staff-card { color: #fff; background: #1A1210; box-shadow: none; }
+html body .admin-app .rec-page .rec-staff-card h3 { color: #fff; }
+html body .admin-app .rec-page .rec-staff-card small { color: #B9A69C; }
+html body .admin-app .rec-page .rec-staff-ing-row { border: 2px solid #35241F; background: rgba(255,255,255,.045); }
+html body .admin-app .rec-page .rec-staff-ing-info strong { color: #fff; }
+html body .admin-app .rec-page .rec-staff-ing-info span, html body .admin-app .rec-page .rec-staff-card .rec-staff-empty-msg { color: #B9A69C; }
+html body .admin-app .rec-page .rec-staff-card-actions button { border: 2px solid #35241F; color: #fff; background: rgba(255,255,255,.045); }
+
+/* Reportes */
+html body .admin-app .rep-page > .restricted-card { color: #fff; background: #1A1210; }
+
+/* VisitasWeb */
+html body .visits-page .visits-ranges button[aria-label] { color: #fff; background: rgba(255,255,255,.045); }
+html body .visits-error { background: #1A1210; }
+html body .visits-kpis article { color: #fff; background: #1A1210; box-shadow: none; }
+html body .visits-kpis span { color: #B9A69C; }
+html body .visits-kpis strong { color: #fff; }
+html body .visits-kpis small { color: #B9A69C; }
+html body .visits-card { color: #fff; background: #1A1210; }
+html body .visits-card h2 { border-bottom: 2px solid #35241F; color: #fff; }
+html body .visits-card h2 small { color: #B9A69C; }
+html body .visits-empty { color: #B9A69C; }
+html body .visits-highlight { color: #fff; }
+html body .visits-bars li strong { color: #fff; }
+html body .visits-bars li small { color: #B9A69C; }
+html body .visits-bars li:hover b { background: #1A1210; }
+html body .visits-bars.is-columns i { border-bottom: 2px solid #35241F; }
+html body .visits-bars.is-columns span { color: #B9A69C; }
+html body .visits-table th, html body .visits-table td { color: #fff; }
+html body .visits-table th { border-bottom: 2px solid #35241F; background: #1A1210; }
+html body .visits-table td small { color: #B9A69C; }
+@media (max-width: 760px) {
+  html body .visits-table tr { border: 2px solid #35241F; background: rgba(255,255,255,.045); }
+  html body .visits-table tbody tr:hover { background: rgba(255,255,255,.045); }
+}
+
+/* ═════ Ajustes de contraste (a mano) ═════ */
+/* El resumen ya no cuelga de un encabezado rojo. */
+html body .menu-v2 .mnu-summary.mnu-summary, html body .page.pv2 .pedir-summary.pedir-summary { margin-top: 0; padding-top: 12px; border-radius: 18px; }
+html body .menu-v2 .mnu-card .mnu-card-cat { color: #FF8A8D !important; }
+html body .menu-v2 .mnu-card-actions .mnu-act.mnu-act:first-child { color: #17100E !important; }
+html body .app-main .fin-page .fin-history-window .fin-dialog-secondary { border: 1px solid #FFC21A !important; color: #FFC21A !important; background: transparent !important; }
+
+html body .app-main .visits-card .visits-highlight, html body .app-main .visits-card .visits-highlight strong { color: #fff !important; }
+html body .app-main .visits-card .visits-highlight { background: rgba(255,194,26,.14) !important; }
+
+/* Iniciales sobre círculos de color. */
+html body .app-main .client-avatar-badge, html body .app-main .fidel-row .fidel-row-avatar { color: #17100E !important; }
+html body .app-main :is(.phone-td, .prv-date-main, .prv-contact-person span, .prv-phone-text) { color: #E8DAD2 !important; }
+html body .app-main .prv-table-row .text-green :is(.money-usd, span) { color: #5DE08F !important; }
+html body .app-main .prv-kpi-money .money-usd.prv-kpi-strong, html body .app-main .prv-icon-action-btn .prv-action-label { color: #17100E !important; }
+html body .app-main .rec-tabs .rec-tab.active, html body .app-main .rec-tabs .rec-tab.active * { color: #17100E !important; background-color: #FFC21A; }
+html body .app-main .gst-page .gst-badge.variable { color: #17100E !important; }
+
+html body .app-main .fidel-row.selected { background: rgba(255,194,26,.14) !important; }
+html body .app-main .fidel-card-sub { color: #B9A69C !important; }
+html body .app-main .promo-note-badge { color: #17100E !important; }
+html body .app-main .activity-history-details > div { background: rgba(255,194,26,.1) !important; }
+html body .app-main .activity-history-details > div * { color: #F4E7E0 !important; }
+
+html body .app-main .whatsapp-page .wa-panel :is(h2, h2 + p, .wa-history-pagination span, .wa-history-pagination strong) { color: #fff !important; }
+html body .app-main .whatsapp-page .wa-panel :is(h2 + p, .wa-history-pagination span) { color: #B9A69C !important; }
+
+html body .app-main .mas-page .ds-section { background: rgba(255,255,255,.045) !important; border-color: #35241F !important; }
+html body .app-main .mas-page .ds-section .ds-btn-ghost { color: #FFC21A !important; background: transparent !important; border-color: #FFC21A !important; }
+/* Reglas que necesitan más fuerza que las de su pantalla. */
+html body .app-main:not(#_) .money-with-bcv.text-green .money-usd { color: #5DE08F !important; }
+html body .app-main:not(#_) .prv-icon-action-btn:not(:first-child) .prv-action-label { color: #F4E7E0 !important; }
+html body .app-main:not(#_) .fidel-card-sub { color: #B9A69C !important; }
+
+/* ═════ Al pasar el cursor: nada del diseño crema anterior ═════ */
+html body .app-main:not(#_):not(#__) :is(.clientes-custom-table, .profile-history-table, .prv-custom-table, .cmp-table, .gst-table, .fin-daily-table, .fin-history-table, .inv-table, .mnu-table, .visits-table, .report-table-wrap table) tbody tr:not(:has(td[colspan])):hover { background: #2A1D17 !important; }
+html body .app-main:not(#_):not(#__) :is(.clientes-custom-table, .profile-history-table, .prv-custom-table, .cmp-table, .gst-table, .fin-daily-table, .fin-history-table, .inv-table, .mnu-table, .visits-table, .report-table-wrap table) tbody tr:not(:has(td[colspan])):hover td { background: transparent !important; }
+html body .app-main:not(#_):not(#__) .fin-daily-table tbody tr.selected td { background: rgba(255,194,26,.14) !important; }
+html body .app-main:not(#_) .inv-page :is(.inv-movement-item, .inv-alert-item):hover { background: #2A1D17 !important; }
+html body .app-main:not(#_):not(#__) :is(.report-favorite, .db-link-btn, .mnu-card-actions .mnu-act:not(:first-child)):hover { color: #FFC21A !important; }
+html body .app-main:not(#_):not(#__) .filter-dropdown-menu button:not(.active):hover { color: #fff !important; background: #2A1D17 !important; }
+html body .app-main:not(#_) .credit-customer-options { background: #231815 !important; }
+html body .app-main:not(#_):not(#__) .credit-customer-options button:hover { color: #17100E !important; background: #FFC21A !important; }
+html body .app-main:not(#_):not(#__) .credit-customer-options button:hover small { color: #17100E !important; }
+html body .app-main:not(#_):not(#__):not(#___) .db-link-btn:hover, html body .app-main:not(#_):not(#__):not(#___) .db-link-btn:hover * { color: #17100E !important; }
+html body .app-main:not(#_):not(#__):not(#___) .prv-icon-action-btn:not(:first-child):hover .prv-action-label { color: #17100E !important; }
+html body .app-main:not(#_):not(#__) .clientes-custom-table td.date-td, html body .app-main:not(#_):not(#__) .clientes-custom-table td.date-td * { color: #B9A69C !important; }
+html body .app-main:not(#_):not(#__) .clientes-custom-table .money-ves { color: #5DE08F !important; }
+
+/* ═════ Computadora ═════ */
+html body .app-main:not(#_):not(#__) .clientes-custom-table th { color: #B9A69C !important; }
+html body .app-main:not(#_):not(#__) .clientes-custom-table :is(.phone-td, .date-td, .identity-cell, .identity-cell > span) { color: #E8DAD2 !important; }
+html body .app-main:not(#_):not(#__) .clientes-custom-table .identity-badge, html body .app-main:not(#_):not(#__) .clientes-custom-table .client-avatar-badge { color: #17100E !important; }
+html body .app-main:not(#_):not(#__):not(#___) .prv-kpi-money .money-usd.prv-kpi-strong { color: #17100E !important; background: none !important; }
+html body .app-main:not(#_):not(#__) .prv-custom-table .prv-purchases-badge.zero { color: #6B5B55 !important; }
+html body .app-main:not(#_):not(#__) .prv-custom-table .money-with-bcv .money-usd.text-muted-zero, html body .app-main:not(#_):not(#__) .prv-custom-table .money-with-bcv [class*="text-mu"] { color: #B9A69C !important; }
+html body .app-main:not(#_):not(#__) .visits-bars li b, html body .app-main:not(#_):not(#__) .visits-page li strong:only-child { text-shadow: none; }
+html body .app-main:not(#_):not(#__) .visits-kpis article:first-child :is(strong, span, small, p) { color: #17100E !important; }
+/* Iniciales: blancas con sombra, se leen sobre cualquier color de círculo. */
+html body .app-main:not(#_):not(#__):not(#___) .client-avatar-badge { color: #fff !important; text-shadow: 0 1px 2px #000, 0 0 3px #000; }
+html body .app-main:not(#_):not(#__):not(#___) .prv-custom-table .money-with-bcv .money-usd.font-bold { color: #5DE08F !important; }
