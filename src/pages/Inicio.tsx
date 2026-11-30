@@ -15,7 +15,9 @@ import { formatProductTitle, formatSpanishText } from '../lib/textFormat'
 import { getTodayStats, getOrdersWithItems, getDailySales, getDailySalesFromOrders, getProductRanking, getCredits, getPaymentMethodSales, getRecentProductionBatches, getIngredients, getPersonalAccountOptions, getActiveCashSession, getRecentCashSessionDiscrepancy, getTodayProductionYieldAlerts, syncDashboardAlertEvents, getCreditIdsPaidSince, isCreditAuthorizedOrder, isPersonalAccountOrder, type TodayStats, type FullOrder, type DailySales, type ProductRanking, type Credit, type PaymentMethodSales, type RecentProductionBatch, type Ingredient, type PersonalAccountOption, type DashboardAlertEvent, type DashboardAlertInput } from '../lib/dataService'
 import { useLiveDataRefresh } from '../lib/liveDataRefresh'
 import { getPendingWebOrders } from '../lib/publicOrders'
-import { buildLocalAlerts, IDLE_CREDIT_DAYS, UNPAID_LOOKBACK_DAYS, UNPAID_STATUSES, type LocalAlertData, type LocalAlertKey } from '../lib/dashboardAlerts'
+import { AlertDetail } from '../components/AlertDetail'
+import { buildAlertDetail, delayedActiveOrders, overdueCreditList, type AlertDetailSources } from '../lib/alertDetails'
+import { buildLocalAlerts, outOfStockIngredients, lowStockIngredients, IDLE_CREDIT_DAYS, UNPAID_LOOKBACK_DAYS, UNPAID_STATUSES, type LocalAlertData, type LocalAlertKey } from '../lib/dashboardAlerts'
 import { Chart as ChartJS, CategoryScale, LinearScale, PointElement, LineElement, BarElement, ArcElement, Title, Tooltip, Legend, Filler } from 'chart.js'
 import { Line, Doughnut } from 'react-chartjs-2'
 import {
@@ -128,7 +130,9 @@ function readSavedAlertState(userId: string, field: 'read' | 'dismissed'): Set<s
   }
 }
 
-type DashboardNotification = Omit<DashboardAlertEvent, 'key'> & { key: DashboardAlertEvent['key'] | LocalAlertKey }
+/** `ids`: una fila puede reunir dos avisos del mismo tema, como los de inventario. */
+type DashboardNotification = Omit<DashboardAlertEvent, 'key'> & { key: DashboardAlertEvent['key'] | LocalAlertKey; ids?: string[] }
+const notificationIds = (notification: DashboardNotification) => notification.ids ?? [notification.id]
 
 function compactAlertDetail(notification: DashboardNotification) {
   const count = Number(notification.detail.match(/^\s*(\d+)/)?.[1] ?? 0)
@@ -285,6 +289,8 @@ export function Inicio() {
   const [readNotificationIds, setReadNotificationIds] = useState<Set<string>>(() => readSavedAlertState(user?.id ?? 'anonymous', 'read'))
   const [dismissedNotificationIds, setDismissedNotificationIds] = useState<Set<string>>(() => readSavedAlertState(user?.id ?? 'anonymous', 'dismissed'))
   const [showResolvedAlerts, setShowResolvedAlerts] = useState(false)
+  const [openAlert, setOpenAlert] = useState<DashboardNotification | null>(null)
+  const [loadedAlertSources, setLoadedAlertSources] = useState<Pick<AlertDetailSources, 'delayedOrders' | 'yieldBatches'>>({ delayedOrders: [], yieldBatches: [] })
   const [resolvedAlertsPage, setResolvedAlertsPage] = useState(0)
   const [selectedPaymentMethod, setSelectedPaymentMethod] = useState<string | null>(null)
   const [todayOrdersOpen, setTodayOrdersOpen] = useState(false)
@@ -298,6 +304,7 @@ export function Inicio() {
     setNotificationsClosing(false)
     setShowResolvedAlerts(false)
     setResolvedAlertsPage(0)
+    setOpenAlert(null)
     setNotificationsOpen(true)
   }, [])
 
@@ -442,17 +449,18 @@ export function Inicio() {
         const todayDate = dateKeyInTimeZone()
         if (ingredientsResult.status === 'fulfilled') {
           observedKeys.push('inventory')
-          const unavailableIngredients = ingredientsResult.value.filter(item => item.isActive && item.currentStock <= 0)
+          const unavailableIngredients = outOfStockIngredients(ingredientsResult.value)
           if (unavailableIngredients.length) alertInputs.push({ key: 'inventory', title: 'Inventario requiere atención', detail: `${unavailableIngredients.length} producto${unavailableIngredients.length === 1 ? '' : 's'} agotado${unavailableIngredients.length === 1 ? '' : 's'} o con saldo negativo`, path: '/inventario', tone: 'critical' })
         }
         if (creditsResult.status === 'fulfilled') {
           observedKeys.push('credits')
-          const overdueCredits = creditsResult.value.filter(credit => credit.balancePending > 0 && credit.dueDate && credit.dueDate < todayDate)
+          const overdueCredits = overdueCreditList(creditsResult.value, todayDate)
           if (overdueCredits.length) alertInputs.push({ key: 'credits', title: 'Créditos vencidos', detail: `${overdueCredits.length} crédito${overdueCredits.length === 1 ? '' : 's'} con saldo pendiente y fecha vencida`, path: '/clientes', tone: 'warning' })
         }
         if (ordersResult.status === 'fulfilled') {
           observedKeys.push('orders_delayed')
-          const delayedOrders = ordersResult.value.filter(order => order.status !== 'cancelled' && order.fulfillmentStatus !== 'ready' && order.fulfillmentStatus !== 'delivered' && Date.now() - new Date(order.createdAt).getTime() >= 20 * 60 * 1000)
+          const delayedOrders = delayedActiveOrders(ordersResult.value, Date.now())
+          setLoadedAlertSources(previous => ({ ...previous, delayedOrders: ordersResult.value }))
           if (delayedOrders.length) alertInputs.push({ key: 'orders_delayed', title: 'Comandas demoradas', detail: `${delayedOrders.length} comanda${delayedOrders.length === 1 ? '' : 's'} activa${delayedOrders.length === 1 ? '' : 's'} sin avanzar por 20 minutos o más`, path: '/comandas', tone: 'warning' })
         }
         if (activeCashResult.status === 'fulfilled') {
@@ -469,6 +477,7 @@ export function Inicio() {
         if (productionAlertsResult.status === 'fulfilled') {
           observedKeys.push('production_yield')
           const highWasteBatches = productionAlertsResult.value
+          setLoadedAlertSources(previous => ({ ...previous, yieldBatches: highWasteBatches }))
           if (highWasteBatches.length) alertInputs.push({ key: 'production_yield', title: 'Merma de producción elevada', detail: `${highWasteBatches.length} lote${highWasteBatches.length === 1 ? '' : 's'} de hoy ${highWasteBatches.length === 1 ? 'superó' : 'superaron'} el 10% de merma`, path: '/produccion', tone: 'warning' })
         }
         setLocalNotificationDetectedAt(previous => {
@@ -663,7 +672,7 @@ export function Inicio() {
   const closeQuickAccess = useCallback(() => setActiveQuickAccess(null), [])
   const currentNotifications = useMemo(() => {
     const items: Array<{ id: string; title: string; detail: string; path: string; tone: 'critical' | 'warning' }> = []
-    const unavailableItems = ingredients.filter(item => item.currentStock <= 0)
+    const unavailableItems = outOfStockIngredients(ingredients)
     if (unavailableItems.length > 0 && hasAccess('/inventario')) {
       items.push({
         id: 'inventory',
@@ -747,7 +756,22 @@ export function Inicio() {
     () => notifications.filter(notification => hasAccess(notification.path) && !dismissedNotificationIds.has(notification.id)),
     [hasAccess, notifications, dismissedNotificationIds]
   )
-  const pendingNotifications = visibleNotifications.filter(notification => !notification.resolvedAt)
+  /* Agotados y "quedan pocos" son un solo tema: se muestran como una sola alerta. */
+  const pendingNotifications = useMemo(() => {
+    const pending = visibleNotifications.filter(notification => !notification.resolvedAt)
+    const stock = pending.filter(notification => notification.key === 'inventory' || notification.key === 'low_stock')
+    if (!stock.length) return pending
+    const out = outOfStockIngredients(ingredients).length
+    const low = lowStockIngredients(ingredients).length
+    const main = stock.find(notification => notification.key === 'inventory') ?? stock[0]
+    const merged: DashboardNotification = {
+      ...main,
+      ids: stock.map(notification => notification.id),
+      title: 'Inventario',
+      detail: [out ? `${out} agotado${out === 1 ? '' : 's'}` : '', low ? `${low} con poca existencia` : ''].filter(Boolean).join(' · ') || main.detail,
+    }
+    return pending.flatMap(notification => notification === main ? [merged] : stock.includes(notification) ? [] : [notification])
+  }, [visibleNotifications, ingredients])
   const resolvedNotifications = visibleNotifications.filter(notification => notification.resolvedAt)
   const resolvedPageCount = Math.max(1, Math.ceil(resolvedNotifications.length / RESOLVED_ALERTS_PER_PAGE))
   const resolvedPage = Math.min(resolvedAlertsPage, resolvedPageCount - 1)
@@ -756,7 +780,7 @@ export function Inicio() {
     ? resolvedNotifications.slice(resolvedPage * RESOLVED_ALERTS_PER_PAGE, (resolvedPage + 1) * RESOLVED_ALERTS_PER_PAGE)
     : pendingNotifications
   const activeNotificationCount = pendingNotifications.length
-  const unreadNotificationCount = visibleNotifications.filter(notification => !notification.resolvedAt && !readNotificationIds.has(notification.id)).length
+  const unreadNotificationCount = pendingNotifications.filter(notification => !notificationIds(notification).every(id => readNotificationIds.has(id))).length
 
   // Se guardan los avisos del historial y los "local:", cuyo id cambia con los
   // afectados. Los de respaldo usan siempre el mismo id y, si se guardaran, no
@@ -784,17 +808,17 @@ export function Inicio() {
     setReadNotificationIds(previous => new Set([...previous, ...visibleNotifications.map(notification => notification.id)]))
   }
 
-  const markNotificationAsRead = (id: string) => {
-    setReadNotificationIds(previous => new Set(previous).add(id))
+  const markNotificationAsRead = (notification: DashboardNotification) => {
+    setReadNotificationIds(previous => new Set([...previous, ...notificationIds(notification)]))
   }
 
-  const dismissNotification = (id: string) => {
-    setDismissedNotificationIds(previous => new Set(previous).add(id))
+  const dismissNotification = (notification: DashboardNotification) => {
+    setDismissedNotificationIds(previous => new Set([...previous, ...notificationIds(notification)]))
   }
 
   const dismissAllNotifications = () => {
     const shown = viewingResolved ? resolvedNotifications : pendingNotifications
-    setDismissedNotificationIds(previous => new Set([...previous, ...shown.map(notification => notification.id)]))
+    setDismissedNotificationIds(previous => new Set([...previous, ...shown.flatMap(notificationIds)]))
   }
 
   const paymentMethodDetails = useMemo(() => {
@@ -896,47 +920,76 @@ export function Inicio() {
 
   const paymentDoughnutOptions = { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { enabled: false } }, cutout: '72%' }
 
+  const renderAlertRow = (notification: DashboardNotification) => {
+    const isRead = Boolean(notification.resolvedAt) || notificationIds(notification).every(id => readNotificationIds.has(id))
+    return (
+      <div key={notification.id} className="db-notification-row">
+        <button type="button" className={`db-notification-item ${notification.tone}${isRead ? ' is-read' : ''}`} aria-label={`Abrir alerta: ${notification.title}`} onClick={() => { if (!notification.resolvedAt) markNotificationAsRead(notification); setOpenAlert(notification) }}>
+          <span className="db-notification-dot" />
+          <span className="db-notification-copy">
+            <span className="db-notification-heading">
+              <strong>{notification.title}</strong>
+              {notification.resolvedAt && <em className="db-notification-status resolved">Resuelta</em>}
+            </span>
+            <span className="db-notification-meta">
+              <small>{notification.ids ? notification.detail : compactAlertDetail(notification)}</small>
+              {notification.detectedAt && <time dateTime={notification.detectedAt}>{formatCompactAlertDateTime(notification.detectedAt)}</time>}
+            </span>
+            {notification.resolvedAt && <time className="db-notification-resolved-time" dateTime={notification.resolvedAt}>Cerrada {formatCompactAlertDateTime(notification.resolvedAt)}</time>}
+          </span>
+        </button>
+        <button type="button" className="db-notification-dismiss" onClick={() => dismissNotification(notification)} aria-label={`Borrar alerta: ${notification.title}`} title="Borrar alerta"><X size={14} /></button>
+      </div>
+    )
+  }
+  const alertGroups = [
+    { title: 'Urgente', items: listedNotifications.filter(notification => notification.tone === 'critical') },
+    { title: 'Por revisar', items: listedNotifications.filter(notification => notification.tone !== 'critical') },
+  ].filter(group => group.items.length > 0)
+  const openAlertDetail = openAlert ? buildAlertDetail(openAlert.key, {
+    ...loadedAlertSources,
+    ingredients,
+    credits,
+    recentlyPaidIds: localAlertSources.recentlyPaidIds,
+    webOrders: localAlertSources.webOrders,
+    unpaidOrders: localAlertSources.unpaidOrders,
+  }, alertClock, dateKeyInTimeZone(new Date(alertClock))) : null
+
   const notificationsPanel = notificationsOpen ? (
-    <div className={`db-notifications${notificationsClosing ? ' closing' : ''}`} id="dashboard-notifications" role="region" aria-label="Alertas operativas" aria-hidden={notificationsClosing}>
+    <div className={`db-notifications${notificationsClosing ? ' closing' : ''}${openAlert ? ' has-detail' : ''}`} id="dashboard-notifications" role="region" aria-label="Alertas operativas" aria-hidden={notificationsClosing}>
       <div className="db-notifications-head">
-        <button className="db-notifications-back" type="button" onClick={closeNotifications} aria-label="Volver al inicio"><ArrowLeft size={20} /></button>
-        <strong>Alertas operativas</strong>
-        <div className="db-notifications-tools">
+        <button className="db-notifications-back" type="button" onClick={openAlert ? () => setOpenAlert(null) : closeNotifications} aria-label={openAlert ? 'Volver a las alertas' : 'Volver al inicio'}><ArrowLeft size={20} /></button>
+        <strong>{openAlert ? openAlert.title : 'Alertas operativas'}</strong>
+        {!openAlert && <div className="db-notifications-tools">
           <span aria-label={`${unreadNotificationCount} sin leer`}>{unreadNotificationCount}</span>
-          {visibleNotifications.some(notification => !notification.resolvedAt && !readNotificationIds.has(notification.id)) ? (
+          {unreadNotificationCount > 0 ? (
             <button type="button" onClick={markNotificationsAsRead} aria-label="Marcar todas como leídas" title="Marcar todas como leídas"><CheckCheck size={14} /></button>
           ) : null}
           {listedNotifications.length > 0 ? (
             <button type="button" onClick={dismissAllNotifications} aria-label="Borrar todas las notificaciones" title="Borrar todas"><Trash2 size={14} /></button>
           ) : null}
-        </div>
+        </div>}
       </div>
+      {openAlert && openAlertDetail ? (
+        <AlertDetail
+          key={openAlert.id}
+          summary={openAlert.ids ? openAlert.detail : compactAlertDetail(openAlert)}
+          detail={openAlertDetail}
+          resolved={Boolean(openAlert.resolvedAt)}
+          canOpen={hasAccess}
+          onOpen={(path, state) => { setNotificationsOpen(false); openQuickAccess(path, state) }}
+        />
+      ) : <>
       {user ? <DashboardPushSettings role={user.role} isDrawerOpen /> : null}
       {viewingResolved && <h3 className="db-notifications-section">Alertas resueltas</h3>}
       {listedNotifications.length === 0 ? (
         <div className="db-notifications-empty"><Bell size={22} /><span>No hay alertas pendientes</span></div>
-      ) : listedNotifications.map(notification => {
-        const isRead = Boolean(notification.resolvedAt) || readNotificationIds.has(notification.id)
-        return (
-          <div key={notification.id} className="db-notification-row">
-            <button type="button" className={`db-notification-item ${notification.tone}${isRead ? ' is-read' : ''}`} aria-label={`Abrir alerta: ${notification.title}`} onClick={() => { if (!notification.resolvedAt) markNotificationAsRead(notification.id); setNotificationsOpen(false); openQuickAccess(notification.path) }}>
-              <span className="db-notification-dot" />
-              <span className="db-notification-copy">
-                <span className="db-notification-heading">
-                  <strong>{notification.title}</strong>
-                  {notification.resolvedAt && <em className="db-notification-status resolved">Resuelta</em>}
-                </span>
-                <span className="db-notification-meta">
-                  <small>{compactAlertDetail(notification)}</small>
-                  {notification.detectedAt && <time dateTime={notification.detectedAt}>{formatCompactAlertDateTime(notification.detectedAt)}</time>}
-                </span>
-                {notification.resolvedAt && <time className="db-notification-resolved-time" dateTime={notification.resolvedAt}>Cerrada {formatCompactAlertDateTime(notification.resolvedAt)}</time>}
-              </span>
-            </button>
-            <button type="button" className="db-notification-dismiss" onClick={() => dismissNotification(notification.id)} aria-label={`Borrar alerta: ${notification.title}`} title="Borrar alerta"><X size={14} /></button>
-          </div>
-        )
-      })}
+      ) : viewingResolved ? listedNotifications.map(renderAlertRow) : alertGroups.map(group => (
+        <section key={group.title} aria-label={group.title}>
+          <h3 className="db-alert-group">{group.title}</h3>
+          {group.items.map(renderAlertRow)}
+        </section>
+      ))}
       {viewingResolved && resolvedPageCount > 1 && (
         <nav className="db-notifications-pager" aria-label="Páginas de alertas resueltas">
           <button type="button" onClick={() => setResolvedAlertsPage(resolvedPage - 1)} disabled={resolvedPage === 0}>Anterior</button>
@@ -949,6 +1002,7 @@ export function Inicio() {
           {viewingResolved ? 'Volver a pendientes' : `Ver resueltas (${resolvedNotifications.length})`}
         </button>
       )}
+      </>}
     </div>
   ) : null
 

@@ -42,6 +42,36 @@ function alertId(key: LocalAlertKey, ids: string[]) {
 
 const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`
 
+export function waitingWebOrders<T extends { createdAt: string }>(orders: T[], now: Date) {
+  return orders.filter(order => now.getTime() - new Date(order.createdAt).getTime() >= WEB_ORDER_WAIT_MINUTES * 60 * 1000)
+}
+
+const stocked = (item: Ingredient) => item.isActive && item.inventoryClass !== 'non_inventory'
+
+export function outOfStockIngredients(ingredients: Ingredient[]) {
+  return ingredients.filter(item => stocked(item) && item.currentStock <= 0).sort((a, b) => a.currentStock - b.currentStock)
+}
+
+export function lowStockIngredients(ingredients: Ingredient[]) {
+  return ingredients.filter(item => stocked(item) && item.currentStock > 0 && item.currentStock <= LOW_STOCK_LIMIT)
+    .sort((a, b) => a.currentStock - b.currentStock)
+}
+
+export function unpaidReadyOrders(orders: FullOrder[]) {
+  return orders.filter(order => order.status !== 'paid' && order.status !== 'cancelled'
+    && (order.fulfillmentStatus === 'ready' || order.fulfillmentStatus === 'delivered')
+    && order.totalAmount > 0 && !isCreditAuthorizedOrder(order) && !isPersonalAccountOrder(order))
+}
+
+export function idleCredits(data: NonNullable<LocalAlertData['idleCredits']>, now: Date, todayDate: string) {
+  const paid = new Set(data.recentlyPaidIds)
+  const limit = now.getTime() - IDLE_CREDIT_DAYS * DAY_MS
+  // Los vencidos ya tienen su propia alerta.
+  return data.credits.filter(credit => credit.status !== 'paid' && credit.balancePending > 0
+    && new Date(credit.createdAt).getTime() < limit && !paid.has(credit.id)
+    && !(credit.dueDate && credit.dueDate < todayDate))
+}
+
 /** `null`: se revisó y no hay nada. Clave ausente: no se pudo revisar. */
 export function buildLocalAlerts(data: LocalAlertData, now: Date, todayDate: string) {
   const result: Partial<Record<LocalAlertKey, LocalAlert | null>> = {}
@@ -50,35 +80,26 @@ export function buildLocalAlerts(data: LocalAlertData, now: Date, todayDate: str
   }
 
   if (data.webOrders) {
-    const waiting = data.webOrders.filter(order => now.getTime() - new Date(order.createdAt).getTime() >= WEB_ORDER_WAIT_MINUTES * 60 * 1000)
+    const waiting = waitingWebOrders(data.webOrders, now)
     add('web_orders', waiting.map(order => order.id), { title: 'Pedido web sin confirmar', path: '/comandas', tone: 'critical' },
       `${plural(waiting.length, 'pedido espera', 'pedidos esperan')} hace ${WEB_ORDER_WAIT_MINUTES} min o más`)
   }
 
   if (data.ingredients) {
-    const low = data.ingredients
-      .filter(item => item.isActive && item.inventoryClass !== 'non_inventory' && item.currentStock > 0 && item.currentStock <= LOW_STOCK_LIMIT)
-      .sort((a, b) => a.currentStock - b.currentStock)
+    const low = lowStockIngredients(data.ingredients)
     const names = low.slice(0, 3).map(item => `${item.name} (${Number(item.currentStock.toFixed(2))} ${item.unitSymbol})`).join(', ')
     add('low_stock', low.map(item => item.id), { title: 'Productos por agotarse', path: '/inventario', tone: 'warning' },
       `${names}${low.length > 3 ? ` y ${low.length - 3} más` : ''}`)
   }
 
   if (data.unpaidOrders) {
-    const unpaid = data.unpaidOrders.filter(order => order.status !== 'paid' && order.status !== 'cancelled'
-      && (order.fulfillmentStatus === 'ready' || order.fulfillmentStatus === 'delivered')
-      && order.totalAmount > 0 && !isCreditAuthorizedOrder(order) && !isPersonalAccountOrder(order))
+    const unpaid = unpaidReadyOrders(data.unpaidOrders)
     add('unpaid_orders', unpaid.map(order => order.id), { title: 'Comandas sin cobrar', path: '/comandas', tone: 'warning' },
       `${plural(unpaid.length, 'comanda lista o entregada', 'comandas listas o entregadas')} sin cobrar`)
   }
 
   if (data.idleCredits) {
-    const paid = new Set(data.idleCredits.recentlyPaidIds)
-    const limit = now.getTime() - IDLE_CREDIT_DAYS * DAY_MS
-    // Los vencidos ya tienen su propia alerta.
-    const idle = data.idleCredits.credits.filter(credit => credit.status !== 'paid' && credit.balancePending > 0
-      && new Date(credit.createdAt).getTime() < limit && !paid.has(credit.id)
-      && !(credit.dueDate && credit.dueDate < todayDate))
+    const idle = idleCredits(data.idleCredits, now, todayDate)
     add('idle_credits', idle.map(credit => credit.id), { title: 'Créditos sin abonos', path: '/clientes', tone: 'warning' },
       `${plural(idle.length, 'crédito', 'créditos')} sin abonos hace más de ${IDLE_CREDIT_DAYS} días`)
   }

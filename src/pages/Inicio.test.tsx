@@ -266,7 +266,7 @@ describe('Dashboard Inicio', () => {
     await waitFor(() => expect(mocks.getDailySales).toHaveBeenLastCalledWith(30))
   })
 
-  it('muestra alertas operativas y abre su módulo en una ventana', async () => {
+  it('muestra el detalle de la alerta y desde ahí abre el módulo en una ventana', async () => {
     render(<Inicio />)
 
     await waitFor(() => expect(mocks.syncDashboardAlertEvents).toHaveBeenCalled())
@@ -275,9 +275,12 @@ describe('Dashboard Inicio', () => {
     const bell = await screen.findByRole('button', { name: /notificaciones: 2 pendientes/i })
     fireEvent.click(bell)
 
-    expect(screen.getByText('Inventario requiere atención')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Abrir alerta: Inventario' })).toBeInTheDocument()
     expect(screen.getByText('Créditos vencidos')).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: 'Abrir alerta: Inventario requiere atención' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Abrir alerta: Inventario' }))
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Volver a las alertas' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Ver inventario' }))
     expect(screen.getByRole('dialog', { name: 'Acceso directo: /inventario' })).toBeInTheDocument()
     expect(mocks.navigate).not.toHaveBeenCalled()
   })

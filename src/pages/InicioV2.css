@@ -424,3 +424,9 @@
 .admin-app .dv-street .pd-street-photo img { filter: brightness(1.45) saturate(1.1); }
 .admin-app .dv-street .pd-truck.pd-truck { left: 31%; bottom: 7px; width: min(48%, 180px); }
 .admin-app .dv-street .pd-street.is-drivable { cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+
+/* En computadora la flecha de volver aparece solo al ver una alerta. */
+.db-notifications.db-notifications.has-detail .db-notifications-back { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; }
+.db-notifications.has-detail .db-notifications-head { justify-content: flex-start; }
+.db-notifications > section { flex: 0 0 auto; min-width: 0; margin: 0 !important; }
+.db-notifications > .db-alert-detail { margin: 12px 10px 0; }
