@@ -589,6 +589,14 @@ export function Comandas({ embeddedOrderId, onEmbeddedClose }: ComandasProps = {
     setPaymentError('')
   }, [bcvRate, setAmountReceived, setCashCurrency, setChangeAccountId, setCreditAuthorizationPin, setExtraRefs, setPaymentError, setPaymentNote, setPaymentPersonalAccountId, setPersonalAccounts, setRefNumber, setSelectedPaymentTab, setSplitPrimaryMethod, setSplitPrimaryReference, setSplitSecondaryMethod, setSplitSecondaryReference])
 
+  /* La apertura no se cancela si la pantalla vuelve a calcularse (p. ej. al llegar la tasa),
+     solo si se sale de ella. */
+  const pageMounted = useRef(true)
+  useEffect(() => {
+    pageMounted.current = true
+    return () => { pageMounted.current = false }
+  }, [])
+
   useEffect(() => {
     if (embeddedOrderId) return
     const navigation = location.state as { openOrderId?: unknown; openOrderAction?: unknown } | null
@@ -596,11 +604,10 @@ export function Comandas({ embeddedOrderId, onEmbeddedClose }: ComandasProps = {
     if (!orderId || handledOrderNavigationKey.current === location.key) return
 
     handledOrderNavigationKey.current = location.key
-    let active = true
     const openRequestedOrder = async () => {
       try {
         const fullOrder = await getOrderById(orderId)
-        if (!active) return
+        if (!pageMounted.current) return
         if (!fullOrder) throw new Error('No se encontró la comanda seleccionada')
 
         const order = mapFullOrderToComanda(fullOrder)
@@ -610,14 +617,13 @@ export function Comandas({ embeddedOrderId, onEmbeddedClose }: ComandasProps = {
           setSelectedOrder(order)
         }
       } catch (error) {
-        if (active) void alertDialog({ message: error instanceof Error ? error.message : 'No se pudo abrir la comanda seleccionada' })
+        if (pageMounted.current) void alertDialog({ message: error instanceof Error ? error.message : 'No se pudo abrir la comanda seleccionada' })
       } finally {
-        if (active) navigate(location.pathname, { replace: true, state: null })
+        if (pageMounted.current) navigate(location.pathname, { replace: true, state: null })
       }
     }
 
     void openRequestedOrder()
-    return () => { active = false }
   }, [embeddedOrderId, handleOpenPaymentForOrder, location.key, location.pathname, location.state, navigate])
 
   const handleSelectPaymentTab = (method: ActivePaymentMethod | 'split') => {

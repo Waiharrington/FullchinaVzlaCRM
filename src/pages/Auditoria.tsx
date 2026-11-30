@@ -1,22 +1,45 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { Activity, AlertTriangle, Pencil, Plus, RefreshCw, Search, Trash2 } from 'lucide-react'
 import { getSystemActivityLogs, type SystemActivityLog } from '../lib/dataService'
 import { useLiveDataRefresh } from '../lib/liveDataRefresh'
 import { PageSkeleton } from '../components/PageSkeleton'
 import { LoadingSkeleton } from '../components/LoadingSkeleton'
 import { StyledSelect } from '../components/StyledSelect'
+import { DateField } from '../components/DateField'
+import { describeLog, displayValue, fieldLabel, groupActivity } from '../lib/activityHistory'
 import Toast from '../components/Toast'
 import './Auditoria.css'
 
-const PAGE_SIZE = 100
+const PAGE_SIZE = 200
 const ROWS_PER_PAGE = 10
 
-const ACTION_FILTERS = [
-  { value: '', label: 'Todo' },
-  { value: 'INSERT', label: 'Creados' },
-  { value: 'UPDATE', label: 'Editados' },
-  { value: 'DELETE', label: 'Eliminados' },
+const PERIODS = [
+  { value: 'all', label: 'Siempre' },
+  { value: 'today', label: 'Hoy' },
+  { value: 'yesterday', label: 'Ayer' },
+  { value: 'week', label: '7 días' },
+  { value: 'custom', label: 'Rango' },
 ] as const
+
+type Period = (typeof PERIODS)[number]['value']
+
+/** Límites del período, desde la medianoche del teléfono o la computadora. */
+function periodRange(period: Period, fromDay: string, toDay: string) {
+  const midnight = (daysAgo: number) => {
+    const date = new Date()
+    date.setHours(0, 0, 0, 0)
+    date.setDate(date.getDate() - daysAgo)
+    return date.toISOString()
+  }
+  if (period === 'today') return { from: midnight(0) }
+  if (period === 'yesterday') return { from: midnight(1), to: midnight(0) }
+  if (period === 'week') return { from: midnight(6) }
+  if (period !== 'custom') return {}
+  const end = toDay ? new Date(`${toDay}T00:00:00`) : null
+  end?.setDate(end.getDate() + 1)
+  return { from: fromDay ? new Date(`${fromDay}T00:00:00`).toISOString() : undefined, to: end?.toISOString() }
+}
 
 export function Auditoria() {
   const [logs, setLogs] = useState<SystemActivityLog[]>([])
@@ -28,7 +51,18 @@ export function Auditoria() {
   const [search, setSearch] = useState('')
   const [moduleFilter, setModuleFilter] = useState('')
   const [actionFilter, setActionFilter] = useState('')
+  const [personFilter, setPersonFilter] = useState('')
+  const [onlyImportant, setOnlyImportant] = useState(false)
+  const [period, setPeriod] = useState<Period>('all')
+  const [fromDay, setFromDay] = useState('')
+  const [toDay, setToDay] = useState('')
+  const [reloading, setReloading] = useState(false)
   const [page, setPage] = useState(0)
+  const navigate = useNavigate()
+  const range = useMemo(() => periodRange(period, fromDay, toDay), [period, fromDay, toDay])
+  /* Una respuesta de un período anterior no debe mezclarse con el actual. */
+  const rangeRef = useRef(range)
+  rangeRef.current = range
   const listRef = useRef<HTMLDivElement>(null)
 
   const load = useCallback(async (silent = false) => {
@@ -36,7 +70,8 @@ export function Auditoria() {
       if (!silent) setLoading(true)
       setError('')
       setMigrationNeeded(false)
-      const recent = await getSystemActivityLogs(0, PAGE_SIZE)
+      const recent = await getSystemActivityLogs(0, PAGE_SIZE, range)
+      if (rangeRef.current !== range) return
       setHasMore(recent.length === PAGE_SIZE)
       setLogs(previous => silent
         ? [...recent, ...previous.filter(old => !recent.some(item => item.id === old.id))]
@@ -51,14 +86,16 @@ export function Auditoria() {
       }
     } finally {
       if (!silent) setLoading(false)
+      if (rangeRef.current === range) setReloading(false)
     }
-  }, [])
+  }, [range])
 
   const loadMore = async (size = PAGE_SIZE) => {
     if (loadingMore || !hasMore) return
     setLoadingMore(true)
     try {
-      const nextPage = await getSystemActivityLogs(logs.length, size)
+      const nextPage = await getSystemActivityLogs(logs.length, size, range)
+      if (rangeRef.current !== range) return
       setLogs(previous => [...previous, ...nextPage.filter(item => !previous.some(old => old.id === item.id))])
       setHasMore(nextPage.length === size)
       return true
@@ -69,33 +106,51 @@ export function Auditoria() {
     }
   }
 
-  useEffect(() => { void load() }, [load])
+  /* Solo la primera carga ocupa toda la pantalla; al cambiar de fecha los filtros siguen a la vista. */
+  const firstLoad = useRef(true)
+  useEffect(() => {
+    if (firstLoad.current) {
+      firstLoad.current = false
+      void load()
+      return
+    }
+    setReloading(true)
+    setLogs([])
+    setHasMore(false)
+    void load(true)
+  }, [load])
   useLiveDataRefresh('auditoria', () => load(true))
 
-  /* Al buscar o filtrar se traen los cambios antiguos hasta revisar todo el historial. */
-  const searchingOlder = Boolean(search.trim() || moduleFilter || actionFilter) && hasMore && !error
+  /* Al buscar o filtrar se traen los cambios antiguos hasta revisar todo el período. */
+  const filtering = Boolean(search.trim() || moduleFilter || actionFilter || personFilter || onlyImportant)
+  const searchingOlder = (filtering || period !== 'all') && hasMore && !error
   useEffect(() => {
     if (searchingOlder && !loading && !loadingMore) void loadMore(500)
     // loadMore cambia en cada render; bastan estas señales para encadenar las cargas.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchingOlder, loading, loadingMore, logs.length])
 
-  const modules = useMemo(() => [...new Set(logs.map(log => log.module))].sort((a, b) => a.localeCompare(b, 'es')), [logs])
-  const filteredLogs = useMemo(() => {
+  const operations = useMemo(() => groupActivity(logs), [logs])
+  const modules = useMemo(() => [...new Set(operations.map(item => item.module))].sort((a, b) => a.localeCompare(b, 'es')), [operations])
+  const people = useMemo(() => [...new Set(operations.map(item => item.actorName))].sort((a, b) => a.localeCompare(b, 'es')), [operations])
+  const filtered = useMemo(() => {
     const normalizedSearch = search.trim().toLocaleLowerCase('es')
-    return logs.filter(log => {
-      if (moduleFilter && log.module !== moduleFilter) return false
-      if (actionFilter && log.action !== actionFilter) return false
+    return operations.filter(operation => {
+      if (onlyImportant && !operation.important) return false
+      if (moduleFilter && operation.module !== moduleFilter) return false
+      if (personFilter && operation.actorName !== personFilter) return false
+      if (actionFilter && operation.action !== actionFilter) return false
       if (!normalizedSearch) return true
-      const searchable = [log.actorName, log.module, log.action, log.entityTable, log.entityLabel, ...log.changedFields, ...Object.values(log.context), ...Object.entries(log.changes).flatMap(([key, values]) => [key, values.before, values.after])]
+      const searchable = [operation.actorName, operation.module, operation.title, operation.summary,
+        ...operation.logs.flatMap(log => [describeLog(log), log.entityLabel, ...Object.values(log.context)])]
         .join(' ').toLocaleLowerCase('es')
       return searchable.includes(normalizedSearch)
     })
-  }, [logs, moduleFilter, actionFilter, search])
+  }, [operations, onlyImportant, moduleFilter, personFilter, actionFilter, search])
 
-  const pageCount = Math.max(1, Math.ceil(filteredLogs.length / ROWS_PER_PAGE))
+  const pageCount = Math.max(1, Math.ceil(filtered.length / ROWS_PER_PAGE))
   const currentPage = Math.min(page, pageCount - 1)
-  const pageLogs = useMemo(() => filteredLogs.slice(currentPage * ROWS_PER_PAGE, (currentPage + 1) * ROWS_PER_PAGE), [filteredLogs, currentPage])
+  const pageItems = useMemo(() => filtered.slice(currentPage * ROWS_PER_PAGE, (currentPage + 1) * ROWS_PER_PAGE), [filtered, currentPage])
   const onLastPage = currentPage >= pageCount - 1
 
   const showPage = (next: number) => {
@@ -105,20 +160,21 @@ export function Auditoria() {
   /* En la última página cargada, "Siguiente" primero trae los cambios más antiguos. */
   const goForward = async () => {
     if (!onLastPage) return showPage(currentPage + 1)
-    const pageIsFull = pageLogs.length === ROWS_PER_PAGE
+    const pageIsFull = pageItems.length === ROWS_PER_PAGE
     if (await loadMore()) showPage(pageIsFull ? currentPage + 1 : currentPage)
   }
+  const apply = <T,>(setter: (value: T) => void, value: T) => { setter(value); setPage(0) }
 
   const days = useMemo(() => {
-    const groups: { label: string; logs: SystemActivityLog[] }[] = []
-    for (const log of pageLogs) {
-      const label = dayLabel(log.occurredAt)
+    const groups: { label: string; items: typeof pageItems }[] = []
+    for (const item of pageItems) {
+      const label = dayLabel(item.occurredAt)
       const last = groups[groups.length - 1]
-      if (last?.label === label) last.logs.push(log)
-      else groups.push({ label, logs: [log] })
+      if (last?.label === label) last.items.push(item)
+      else groups.push({ label, items: [item] })
     }
     return groups
-  }, [pageLogs])
+  }, [pageItems])
 
   if (loading) return <PageSkeleton screen="auditoria" />
 
@@ -154,39 +210,57 @@ export function Auditoria() {
 
       <section className="card activity-history-card">
         <div className="activity-history-toolbar">
-          <label className="activity-history-search"><Search size={16} /><input value={search} onChange={event => { setSearch(event.target.value); setPage(0) }} placeholder="Buscar persona, acción o registro" /></label>
-          <div className="activity-history-module"><span>Módulo</span><StyledSelect className="activity-history-module-select" value={moduleFilter} onChange={event => { setModuleFilter(event.target.value); setPage(0) }} aria-label="Filtrar historial por módulo"><option value="">Todos</option>{modules.map(module => <option key={module} value={module}>{module}</option>)}</StyledSelect></div>
-          <div className="activity-history-actions" role="group" aria-label="Filtrar por tipo de cambio">
-            {ACTION_FILTERS.map(option => <button type="button" key={option.label} aria-pressed={actionFilter === option.value} onClick={() => { setActionFilter(option.value); setPage(0) }}>{option.label}</button>)}
+          <label className="activity-history-search"><Search size={16} /><input value={search} onChange={event => apply(setSearch, event.target.value)} placeholder="Buscar persona, acción o registro" /></label>
+          <div className="activity-history-actions activity-history-view" role="group" aria-label="Qué cambios ver">
+            <button type="button" aria-pressed={!onlyImportant} onClick={() => apply(setOnlyImportant, false)}>Todo</button>
+            <button type="button" aria-pressed={onlyImportant} onClick={() => apply(setOnlyImportant, true)}>Importantes</button>
           </div>
-          <span className="activity-history-count">{searchingOlder ? 'Revisando cambios antiguos…' : `Mostrando ${filteredLogs.length} de ${logs.length} cambios`}</span>
+          <div className="activity-history-actions activity-history-periods" role="group" aria-label="Filtrar por fecha">
+            {PERIODS.map(option => <button type="button" key={option.value} aria-pressed={period === option.value} onClick={() => apply(setPeriod, option.value)}>{option.label}</button>)}
+          </div>
+          {period === 'custom' && (
+            <div className="activity-history-range">
+              <label><span>Desde</span><DateField value={fromDay} onChange={value => apply(setFromDay, value)} /></label>
+              <label><span>Hasta</span><DateField value={toDay} onChange={value => apply(setToDay, value)} /></label>
+            </div>
+          )}
+          <div className="activity-history-selects">
+            <div className="activity-history-module"><span>Persona</span><StyledSelect className="activity-history-module-select" value={personFilter} onChange={event => apply(setPersonFilter, event.target.value)} aria-label="Filtrar historial por persona"><option value="">Todas</option>{people.map(person => <option key={person} value={person}>{person}</option>)}</StyledSelect></div>
+            <div className="activity-history-module"><span>Módulo</span><StyledSelect className="activity-history-module-select" value={moduleFilter} onChange={event => apply(setModuleFilter, event.target.value)} aria-label="Filtrar historial por módulo"><option value="">Todos</option>{modules.map(module => <option key={module} value={module}>{module}</option>)}</StyledSelect></div>
+            <div className="activity-history-module"><span>Tipo</span><StyledSelect className="activity-history-module-select" value={actionFilter} onChange={event => apply(setActionFilter, event.target.value)} aria-label="Filtrar historial por tipo de cambio"><option value="">Todos</option><option value="INSERT">Creados</option><option value="UPDATE">Editados</option><option value="DELETE">Eliminados</option></StyledSelect></div>
+          </div>
+          <span className="activity-history-count" aria-live="polite">{reloading ? 'Cargando cambios…' : searchingOlder ? 'Revisando cambios antiguos…' : `Mostrando ${filtered.length} de ${operations.length} operaciones`}</span>
         </div>
 
         <div className="activity-history-list" ref={listRef}>
           {days.map(day => (
             <section className="activity-history-day" key={day.label}>
               <h2>{day.label}</h2>
-              {day.logs.map(log => (
-                <article className={`activity-history-row activity-${log.action.toLowerCase()}`} key={log.id}>
-                  <div className="activity-history-icon" aria-hidden="true">{log.action === 'INSERT' ? <Plus size={17} /> : log.action === 'DELETE' ? <Trash2 size={16} /> : <Pencil size={16} />}</div>
+              {day.items.map(item => (
+                <article className={`activity-history-row activity-${item.action.toLowerCase()}${item.important ? ' activity-important' : ''}`} key={item.id}>
+                  <div className="activity-history-icon" aria-hidden="true">{item.action === 'INSERT' ? <Plus size={17} /> : item.action === 'DELETE' ? <Trash2 size={16} /> : <Pencil size={16} />}</div>
                   <div className="activity-history-main">
-                    <div className="activity-history-title"><strong>{actionLabel(log.action)} <span>{entityLabel(log)}</span></strong><time dateTime={log.occurredAt}>{new Date(log.occurredAt).toLocaleTimeString('es-VE', { hour: 'numeric', minute: '2-digit' })}</time></div>
-                    <div className="activity-history-meta"><span>Por <b>{log.actorName}</b></span><span className="activity-history-module-badge">{log.module}</span></div>
-                    {(log.changedFields.length > 0 || Object.keys(log.context).length > 0 || Object.keys(log.changes).length > 0) && (
+                    <div className="activity-history-title"><strong>{item.title.split(' · ')[0]}{item.title.includes(' · ') && <> <span>{item.title.split(' · ').slice(1).join(' · ')}</span></>}</strong><time dateTime={item.occurredAt}>{new Date(item.occurredAt).toLocaleTimeString('es-VE', { hour: 'numeric', minute: '2-digit' })}</time></div>
+                    {item.summary && <p className="activity-history-summary">{item.summary}</p>}
+                    <div className="activity-history-meta"><span>Por <b>{item.actorName}</b></span><span className="activity-history-module-badge">{item.module}</span>{item.important && <span className="activity-history-flag">Importante</span>}</div>
+                    <div className="activity-history-buttons">
                       <details className="activity-history-details">
-                        <summary>Ver qué cambió</summary>
-                        <div>{log.changedFields.length > 0 && <p><b>Campos:</b> {log.changedFields.map(fieldLabel).join(', ')}</p>}
-                          {Object.entries(log.changes).map(([key, values]) => <p key={`change-${key}`}><b>{fieldLabel(key)}:</b> antes {displayValue(values.before)} → ahora {displayValue(values.after)}</p>)}
-                          {Object.entries(log.context).map(([key, value]) => <p key={key}><b>{fieldLabel(key)}:</b> {displayValue(value)}</p>)}
-                          {log.entityId && <p><b>Código interno:</b> {log.entityId.slice(0, 8)}</p>}</div>
+                        <summary>{item.logs.length > 1 ? `Detalle (${item.logs.length})` : 'Detalle'}</summary>
+                        <div>{item.logs.map(log => (
+                          <div className="activity-history-line" key={log.id}>
+                            <p>{describeLog(log)}</p>
+                            {Object.entries(log.changes).map(([key, values]) => <p key={key}><b>{fieldLabel(key)}:</b> antes {displayValue(values.before)} → ahora {displayValue(values.after)}</p>)}
+                          </div>
+                        ))}</div>
                       </details>
-                    )}
+                      {item.link && <button type="button" className="activity-history-open" onClick={() => navigate(item.link!.to, { state: item.link!.state ?? null })}>{item.link.label}</button>}
+                    </div>
                   </div>
                 </article>
               ))}
             </section>
           ))}
-          {filteredLogs.length === 0 && <div className="activity-history-empty">No hay movimientos que coincidan con la búsqueda.</div>}
+          {filtered.length === 0 && !reloading && !searchingOlder && <div className="activity-history-empty">No hay movimientos que coincidan con la búsqueda.</div>}
         </div>
 
         {(pageCount > 1 || hasMore) && (
@@ -202,27 +276,6 @@ export function Auditoria() {
   )
 }
 
-function actionLabel(action: SystemActivityLog['action']) {
-  if (action === 'INSERT') return 'Creó'
-  if (action === 'DELETE') return 'Eliminó'
-  return 'Editó'
-}
-
-function entityLabel(log: SystemActivityLog) {
-  const labels: Record<string, string> = {
-    orders: 'Comanda', order_items: 'Producto de comanda', payments: 'Cobro',
-    purchases: 'Compra', purchase_items: 'Producto de compra', purchase_payments: 'Pago de compra',
-    expenses: 'Gasto', expense_payments: 'Pago de gasto', customers: 'Cliente', suppliers: 'Proveedor',
-    stock_movements: 'Movimiento de inventario', sellable_products: 'Producto del menú',
-    whatsapp_messages: 'Mensaje de WhatsApp', profiles: 'Usuario', employees: 'Empleado', cash_sessions: 'Turno de caja', cash_movements: 'Movimiento de caja',
-  }
-  // Un código interno como nombre no le dice nada a nadie: se omite.
-  const name = log.entityLabel && !UUID_PATTERN.test(log.entityLabel) ? ` · ${log.entityLabel}` : ''
-  return `${labels[log.entityTable] ?? humanize(log.entityTable)}${name}`
-}
-
-const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
-
 function dayLabel(value: string) {
   const date = new Date(value)
   const yesterday = new Date()
@@ -231,25 +284,4 @@ function dayLabel(value: string) {
   if (date.toDateString() === yesterday.toDateString()) return 'Ayer'
   const text = date.toLocaleDateString('es-VE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
   return text.charAt(0).toLocaleUpperCase('es') + text.slice(1)
-}
-
-function fieldLabel(value: string) {
-  const labels: Record<string, string> = {
-    amount: 'Monto', total_amount: 'Total', price: 'Precio', unit_price: 'Precio unitario', quantity: 'Cantidad',
-    order_number: 'N.º de comanda', status: 'Estado', fulfillment_status: 'Estado de preparación',
-    provider_id: 'Código de envío', sent_at: 'Enviado el', concept: 'Concepto', method: 'Método', movement_type: 'Tipo de movimiento', order_type: 'Tipo de pedido',
-    table_number: 'Mesa', product_name: 'Producto', related_item: 'Producto o ingrediente', name: 'Nombre', code: 'Código',
-  }
-  return labels[value] ?? humanize(value)
-}
-
-function humanize(value: string) {
-  return value.replace(/_/g, ' ').replace(/\b\w/g, (letter: string) => letter.toLocaleUpperCase('es'))
-}
-
-function displayValue(value: unknown) {
-  if (value == null || value === 'null') return '—'
-  if (typeof value === 'boolean') return value ? 'Sí' : 'No'
-  const states: Record<string, string> = { sending: 'Enviando', sent: 'Enviado', queued: 'En espera', failed: 'Falló', pending: 'Pendiente', paid: 'Pagado', cancelled: 'Anulado' }
-  return states[String(value)] ?? String(value)
 }

@@ -243,3 +243,6 @@
   .page.caja-v2 .success-actions-bar .btn-success-primary { grid-column: 1 / -1; }
   .page.caja-v2 .success-actions-bar .btn-success-secondary:last-child:nth-child(even) { grid-column: 1 / -1; }
 }
+
+/* Las categorías bajan de línea en vez de deslizarse hacia los lados. */
+.admin-app .page.caja-v2 .category-tabs.category-tabs.category-tabs { flex-wrap: wrap; overflow: visible; }

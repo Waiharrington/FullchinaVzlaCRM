@@ -276,19 +276,19 @@ export function MenuSemanal() {
 
       <div className="ws-summary">
         <div className="ws-sum-card">
-          <span className="ws-sum-ic" style={{ background: 'rgba(225,29,42,0.15)', color: '#e11d2a' }}><Flame size={20} /></span>
+          <span className="ws-sum-ic"><Flame size={20} /></span>
           <div><div className="ws-sum-val">{active.length}</div><div className="ws-sum-lbl">Activos esta semana</div><div className="ws-sum-sub">Para tus clientes</div></div>
         </div>
         <div className="ws-sum-card">
-          <span className="ws-sum-ic" style={{ background: 'rgba(124,58,237,0.15)', color: '#a78bfa' }}><Library size={20} /></span>
+          <span className="ws-sum-ic"><Library size={20} /></span>
           <div><div className="ws-sum-val">{dishes.length}</div><div className="ws-sum-lbl">Platos guardados</div><div className="ws-sum-sub">En el catálogo</div></div>
         </div>
         <div className="ws-sum-card">
-          <span className="ws-sum-ic" style={{ background: 'rgba(16,185,129,0.15)', color: '#10b981' }}><Link2 size={20} /></span>
+          <span className="ws-sum-ic"><Link2 size={20} /></span>
           <div><div className="ws-sum-val">{inCatalog.length}</div><div className="ws-sum-lbl">En catálogo (Caja)</div><div className="ws-sum-sub">Listos para vender</div></div>
         </div>
         <div className="ws-sum-card">
-          <span className="ws-sum-ic" style={{ background: 'rgba(255,255,255,0.06)', color: '#d4d4d8' }}><CalendarDays size={20} /></span>
+          <span className="ws-sum-ic"><CalendarDays size={20} /></span>
           <div style={{ flex: 1 }}>
             <div className="ws-sum-lbl" style={{ marginTop: 0 }}>{isCurrentWeek ? 'Semana actual' : 'Semana'}</div>
             <div className="ws-sum-val" style={{ fontSize: 15 }}>{weekLabel(viewStart)}</div>
@@ -367,14 +367,14 @@ export function MenuSemanal() {
             <tbody>
               {pageItems.map((d) => (
                 <tr key={d.id}>
-                  <td><div className="ws-row-name">{thumb(d, 'ws-row-emoji')}<strong>{formatProductTitle(d.name)}</strong></div></td>
-                  <td style={{ color: '#a1a1aa', maxWidth: 280, lineHeight: 1.35 }}>{d.description || '—'}</td>
-                  <td style={{ color: '#a1a1aa' }}>{d.lastUsedWeekStart ? shortWeek(d.lastUsedWeekStart) : (d.weekTag || '—')}</td>
-                  <td className="ws-row-price">{formatUsd(d.price)}</td>
-                  <td style={{ color: '#d4d4d8' }}>{formatUsd(d.cost)}</td>
-                  <td><span className={`ws-dot ${d.status === 'active' ? 'on' : 'off'}`}>{d.status === 'active' ? 'Activo' : 'Inactivo'}</span></td>
-                  <td>{d.sellableProductId ? <span className="ws-badge ok" style={{ padding: '2px 8px' }}><Check size={12} /> En catálogo</span> : <span className="ws-badge muted" style={{ padding: '2px 8px' }}>No en catálogo</span>}</td>
-                  <td>
+                  <td className="ws-cell-name"><div className="ws-row-name">{thumb(d, 'ws-row-emoji')}<strong>{formatProductTitle(d.name)}</strong></div></td>
+                  <td className="ws-cell-desc">{d.description || '—'}</td>
+                  <td data-label="Última vez">{d.lastUsedWeekStart ? shortWeek(d.lastUsedWeekStart) : (d.weekTag || '—')}</td>
+                  <td className="ws-row-price" data-label="Precio">{formatUsd(d.price)}</td>
+                  <td data-label="Costo">{formatUsd(d.cost)}</td>
+                  <td data-label="Estado"><span className={`ws-dot ${d.status === 'active' ? 'on' : 'off'}`}>{d.status === 'active' ? 'Activo' : 'Inactivo'}</span></td>
+                  <td data-label="Caja">{d.sellableProductId ? <span className="ws-badge ok" style={{ padding: '2px 8px' }}><Check size={12} /> En catálogo</span> : <span className="ws-badge muted" style={{ padding: '2px 8px' }}>No en catálogo</span>}</td>
+                  <td className="ws-cell-action">
                     {d.status === 'active'
                       ? <button className="ws-btn-sm" disabled={busyId === d.id} onClick={() => setActive(d, false)}>Desactivar</button>
                       : d.sellableProductId

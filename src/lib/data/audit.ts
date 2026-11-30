@@ -21,10 +21,20 @@ export async function getAuditLogs(limit = 200, allPages = false): Promise<Audit
   }))
 }
 
-export async function getSystemActivityLogs(offset = 0, limit = 100): Promise<SystemActivityLog[]> {
-  const { data, error } = await client()
+/** El ingreso con PIN deja registros técnicos que no son cambios del negocio. */
+const TECHNICAL_TABLES = ['pin_credentials', 'pin_rate_limits']
+
+export async function getSystemActivityLogs(offset = 0, limit = 100, range: { from?: string; to?: string } = {}): Promise<SystemActivityLog[]> {
+  let query = client()
     .from('system_activity_logs')
     .select('id,occurred_at,actor_name,module,action,entity_table,entity_id,entity_label,changed_fields,changes,context')
+    .not('entity_table', 'in', `(${TECHNICAL_TABLES.join(',')})`)
+    // De los avisos de envío por WhatsApp solo interesan los que fallan.
+    .or('entity_table.neq.whatsapp_messages,action.neq.UPDATE,context->>status.eq.failed')
+  if (range.from) query = query.gte('occurred_at', range.from)
+  if (range.to) query = query.lt('occurred_at', range.to)
+
+  const { data, error } = await query
     .order('occurred_at', { ascending: false })
     .order('id', { ascending: false })
     .range(offset, offset + limit - 1)

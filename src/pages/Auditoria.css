@@ -89,3 +89,28 @@
 .admin-app .audit-page .activity-history-pager span { color: var(--soft); font-size: 12.5px; font-weight: 900; text-align: center; white-space: nowrap; }
 .admin-app .audit-page .activity-history-pager button { min-width: 0; min-height: 46px; padding: 0 10px; border: 0; border-radius: 99px; color: var(--ink); background: var(--yellow); box-shadow: 0 4px 0 #8A6200; font-size: 13px; font-weight: 900; cursor: pointer; }
 .admin-app .audit-page .activity-history-pager button:disabled { opacity: .4; cursor: default; }
+
+/* Filtros por vista, fecha y persona. */
+.admin-app .audit-page .activity-history-actions.activity-history-view { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-column: auto; }
+.admin-app .audit-page .activity-history-actions.activity-history-periods { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.admin-app .audit-page .activity-history-actions.activity-history-periods button { font-size: clamp(11px, 3.2cqi, 13.5px); }
+.admin-app .audit-page .activity-history-range { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.admin-app .audit-page .activity-history-range label { display: grid; gap: 5px; min-width: 0; color: #fff; font-size: 12px; font-weight: 900; }
+.admin-app .audit-page .activity-history-range .fc-date-field-shell input { width: 100%; min-width: 0; min-height: 46px; padding: 0 10px; border: 2px solid var(--yellow) !important; border-radius: 14px; color: var(--ink) !important; background: #fff !important; font-size: 16px; font-weight: 800; -webkit-text-fill-color: var(--ink); }
+.admin-app .audit-page .activity-history-selects { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.admin-app.admin-app .audit-page .activity-history-summary { margin: 0; color: #D9C7BD !important; font-size: 12.5px; font-weight: 700; line-height: 1.45; overflow-wrap: anywhere; }
+.admin-app .audit-page .activity-history-meta .activity-history-flag { padding: 3px 10px; border-radius: 99px; color: #fff; background: #C10F19; font-size: 10.5px; font-weight: 900; }
+.admin-app .audit-page .activity-history-buttons { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; }
+.admin-app .audit-page .activity-history-details[open] { flex: 1 0 100%; }
+.admin-app .audit-page .activity-history-open { min-height: 36px; padding: 0 15px; border: 0; border-radius: 99px; color: var(--ink); background: var(--yellow); font-size: 12px; font-weight: 900; }
+.admin-app .audit-page .activity-history-line + .activity-history-line { margin-top: 7px; padding-top: 7px; border-top: 1px solid rgba(255, 255, 255, .12); }
+@container aud (max-width: 620px) {
+  .admin-app .audit-page .activity-history-range { grid-template-columns: minmax(0, 1fr); }
+  .admin-app .audit-page .activity-history-range label { grid-template-columns: 62px minmax(0, 1fr); align-items: center; }
+  .admin-app .audit-page .activity-history-selects { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .admin-app .audit-page .activity-history-selects .activity-history-module > span { flex: 0 0 62px; }
+}
+.admin-app .audit-page .activity-history-buttons .activity-history-open, .admin-app .audit-page .activity-history-buttons .activity-history-details > summary { box-sizing: border-box; min-height: 40px; }
+.admin-app .audit-page .activity-history-range .fc-date-field-shell { display: flex; gap: 8px; min-width: 0; }
+.admin-app .audit-page .activity-history-range .fc-date-field-shell input { flex: 1 1 0; }
+.admin-app.admin-app .audit-page .activity-history-range .fc-calendar-icon-trigger { display: grid; flex: 0 0 46px; place-items: center; width: 46px; height: 46px; min-width: 46px; min-height: 46px; padding: 0; border: 0; border-radius: 50%; color: var(--ink) !important; background: var(--yellow) !important; }
