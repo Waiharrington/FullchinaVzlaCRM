@@ -22,6 +22,12 @@ export async function getCredits(allPages = false): Promise<Credit[]> {
   }))
 }
 
+/** Créditos con al menos un abono desde la fecha indicada. */
+export async function getCreditIdsPaidSince(sinceIso: string): Promise<string[]> {
+  const rows = await fetchRows(() => client().from('credit_payments').select('id,credit_id').gte('created_at', sinceIso).order('id'), true)
+  return [...new Set(rows.map(row => row.credit_id as string))]
+}
+
 export async function createCredit(params: {
   orderId?: string | null
   customerId?: string | null

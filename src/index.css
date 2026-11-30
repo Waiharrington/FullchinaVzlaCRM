@@ -602,3 +602,13 @@ input:-webkit-autofill:active {
 @media (min-width: 600px) { :root { --awning-tile: calc(200% / 17); } }
 @media (min-width: 900px) { :root { --awning-tile: calc(200% / 23); } }
 @media (min-width: 1280px) { :root { --awning-tile: calc(200% / 31); } }
+
+/* Ventanas con encabezado de color dentro de la zona que se desplaza: en computadora
+   la barra le quitaba ancho y el encabezado se veía cortado a la derecha.
+   Se siguen desplazando igual, solo sin la barra. */
+html body :has(> :is(.db-notifications-head, .gst-ai-header, .gst-modal-head, .report-detail-head, .cash-modal-head, .clientes-modal-header-glow, .cmp-purchase-header, .cmp-modal-header, .modal-header-custom, .fidel-customer-card-modal-header, .wa-segment-modal-header, .mas-modal-header-glow, .nom-modal-header, .prod-modal-header, .promo-form-header, .public-review-header, .fc-modal-head)) {
+  scrollbar-width: none !important;
+}
+html body :has(> :is(.db-notifications-head, .gst-ai-header, .gst-modal-head, .report-detail-head, .cash-modal-head, .clientes-modal-header-glow, .cmp-purchase-header, .cmp-modal-header, .modal-header-custom, .fidel-customer-card-modal-header, .wa-segment-modal-header, .mas-modal-header-glow, .nom-modal-header, .prod-modal-header, .promo-form-header, .public-review-header, .fc-modal-head))::-webkit-scrollbar {
+  display: none !important;
+}

@@ -12,8 +12,10 @@ import { LoadingSkeleton } from '../components/LoadingSkeleton'
 import { canAccessModule } from '../components/navItems'
 import { dateKeyInTimeZone, formatRateDate, formatVes } from '../lib/money'
 import { formatProductTitle, formatSpanishText } from '../lib/textFormat'
-import { getTodayStats, getOrdersWithItems, getDailySales, getDailySalesFromOrders, getProductRanking, getCredits, getPaymentMethodSales, getRecentProductionBatches, getIngredients, getPersonalAccountOptions, getActiveCashSession, getRecentCashSessionDiscrepancy, getTodayProductionYieldAlerts, syncDashboardAlertEvents, isCreditAuthorizedOrder, isPersonalAccountOrder, type TodayStats, type FullOrder, type DailySales, type ProductRanking, type Credit, type PaymentMethodSales, type RecentProductionBatch, type Ingredient, type PersonalAccountOption, type DashboardAlertEvent, type DashboardAlertInput } from '../lib/dataService'
+import { getTodayStats, getOrdersWithItems, getDailySales, getDailySalesFromOrders, getProductRanking, getCredits, getPaymentMethodSales, getRecentProductionBatches, getIngredients, getPersonalAccountOptions, getActiveCashSession, getRecentCashSessionDiscrepancy, getTodayProductionYieldAlerts, syncDashboardAlertEvents, getCreditIdsPaidSince, isCreditAuthorizedOrder, isPersonalAccountOrder, type TodayStats, type FullOrder, type DailySales, type ProductRanking, type Credit, type PaymentMethodSales, type RecentProductionBatch, type Ingredient, type PersonalAccountOption, type DashboardAlertEvent, type DashboardAlertInput } from '../lib/dataService'
 import { useLiveDataRefresh } from '../lib/liveDataRefresh'
+import { getPendingWebOrders } from '../lib/publicOrders'
+import { buildLocalAlerts, IDLE_CREDIT_DAYS, UNPAID_LOOKBACK_DAYS, UNPAID_STATUSES, type LocalAlertData, type LocalAlertKey } from '../lib/dashboardAlerts'
 import { Chart as ChartJS, CategoryScale, LinearScale, PointElement, LineElement, BarElement, ArcElement, Title, Tooltip, Legend, Filler } from 'chart.js'
 import { Line, Doughnut } from 'react-chartjs-2'
 import {
@@ -126,7 +128,9 @@ function readSavedAlertState(userId: string, field: 'read' | 'dismissed'): Set<s
   }
 }
 
-function compactAlertDetail(notification: DashboardAlertEvent) {
+type DashboardNotification = Omit<DashboardAlertEvent, 'key'> & { key: DashboardAlertEvent['key'] | LocalAlertKey }
+
+function compactAlertDetail(notification: DashboardNotification) {
   const count = Number(notification.detail.match(/^\s*(\d+)/)?.[1] ?? 0)
   switch (notification.key) {
     case 'inventory': return `${count} producto${count === 1 ? '' : 's'} por reponer`
@@ -682,6 +686,40 @@ export function Inicio() {
     }
     return items
   }, [hasAccess, ingredients, pendingCredits])
+  const [localAlertSources, setLocalAlertSources] = useState<{ webOrders?: LocalAlertData['webOrders']; unpaidOrders?: FullOrder[]; recentlyPaidIds?: string[] }>({})
+  const [alertClock, setAlertClock] = useState(() => Date.now())
+  useEffect(() => {
+    // Los plazos se cumplen aunque no cambie ningún dato.
+    const timer = window.setInterval(() => setAlertClock(Date.now()), 60 * 1000)
+    return () => window.clearInterval(timer)
+  }, [])
+  useEffect(() => {
+    let cancelled = false
+    const daysAgo = (days: number) => new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString()
+    void Promise.allSettled([
+      getPendingWebOrders(),
+      getOrdersWithItems(daysAgo(UNPAID_LOOKBACK_DAYS), undefined, true, UNPAID_STATUSES),
+      getCreditIdsPaidSince(daysAgo(IDLE_CREDIT_DAYS)),
+    ]).then(([web, unpaid, paid]) => {
+      if (cancelled) return
+      setAlertClock(Date.now())
+      setLocalAlertSources({
+        webOrders: web.status === 'fulfilled' ? web.value : undefined,
+        unpaidOrders: unpaid.status === 'fulfilled' ? unpaid.value : undefined,
+        recentlyPaidIds: paid.status === 'fulfilled' ? paid.value : undefined,
+      })
+      for (const result of [web, unpaid, paid]) {
+        if (result.status === 'rejected') console.error('No se pudo revisar una alerta:', result.reason)
+      }
+    })
+    return () => { cancelled = true }
+  }, [liveRefreshVersion])
+  const localAlerts = useMemo(() => buildLocalAlerts({
+    webOrders: localAlertSources.webOrders,
+    unpaidOrders: localAlertSources.unpaidOrders,
+    ingredients: ingredients.length ? ingredients : undefined,
+    idleCredits: localAlertSources.recentlyPaidIds && credits.length ? { credits, recentlyPaidIds: localAlertSources.recentlyPaidIds } : undefined,
+  }, new Date(alertClock), dateKeyInTimeZone(new Date(alertClock))), [alertClock, credits, ingredients, localAlertSources])
   const notifications = useMemo(() => {
     const addLocalDetectionTime = (notification: DashboardAlertEvent) => {
       const localTimestamp = localNotificationDetectedAt[notification.key] ?? notificationFallbackTimestamp
@@ -691,7 +729,7 @@ export function Inicio() {
         lastDetectedAt: notification.lastDetectedAt || localTimestamp,
       }
     }
-    return notificationEvents
+    const recorded: DashboardNotification[] = notificationEvents
       ? notificationEvents.map(addLocalDetectionTime)
       : currentNotifications.map(notification => addLocalDetectionTime({
           ...notification,
@@ -700,7 +738,11 @@ export function Inicio() {
           lastDetectedAt: '',
           resolvedAt: null,
         }))
-  }, [currentNotifications, localNotificationDetectedAt, notificationEvents, notificationFallbackTimestamp])
+    // Sin historial no se sabe desde cuándo: no se muestra hora.
+    const computed: DashboardNotification[] = Object.values(localAlerts)
+      .flatMap(alert => alert ? [{ ...alert, detectedAt: '', lastDetectedAt: '', resolvedAt: null }] : [])
+    return [...computed, ...recorded]
+  }, [currentNotifications, localAlerts, localNotificationDetectedAt, notificationEvents, notificationFallbackTimestamp])
   const visibleNotifications = useMemo(
     () => notifications.filter(notification => hasAccess(notification.path) && !dismissedNotificationIds.has(notification.id)),
     [hasAccess, notifications, dismissedNotificationIds]
@@ -716,16 +758,27 @@ export function Inicio() {
   const activeNotificationCount = pendingNotifications.length
   const unreadNotificationCount = visibleNotifications.filter(notification => !notification.resolvedAt && !readNotificationIds.has(notification.id)).length
 
-  // Solo se guardan los avisos del historial: los calculados en el momento usan
-  // siempre el mismo id y, si se guardaran, no volverían a aparecer nunca.
+  // Se guardan los avisos del historial y los "local:", cuyo id cambia con los
+  // afectados. Los de respaldo usan siempre el mismo id y, si se guardaran, no
+  // volverían a aparecer nunca. Lo que aún no se ha revisado se conserva.
   useEffect(() => {
-    if (!notificationEvents) return
-    const known = new Set(notificationEvents.map(notification => notification.id))
-    const keep = (ids: Set<string>) => [...ids].filter(id => known.has(id)).slice(-MAX_SAVED_ALERT_IDS)
+    const userId = user?.id ?? 'anonymous'
+    const known = notificationEvents && new Set(notificationEvents.map(notification => notification.id))
+    const keep = (ids: Set<string>, field: 'read' | 'dismissed') => {
+      const saved = readSavedAlertState(userId, field)
+      return [...ids].filter(id => {
+        if (id.startsWith('local:')) {
+          const current = localAlerts[id.split(':')[1] as LocalAlertKey]
+          return current === undefined || current?.id === id
+        }
+        return known ? known.has(id) : saved.has(id)
+      }).slice(-MAX_SAVED_ALERT_IDS)
+    }
+    const next = JSON.stringify({ read: keep(readNotificationIds, 'read'), dismissed: keep(dismissedNotificationIds, 'dismissed') })
     try {
-      localStorage.setItem(alertStateKey(user?.id ?? 'anonymous'), JSON.stringify({ read: keep(readNotificationIds), dismissed: keep(dismissedNotificationIds) }))
+      localStorage.setItem(alertStateKey(userId), next)
     } catch { /* Sin almacenamiento, se recuerda solo mientras la pantalla siga abierta. */ }
-  }, [notificationEvents, readNotificationIds, dismissedNotificationIds, user?.id])
+  }, [notificationEvents, localAlerts, readNotificationIds, dismissedNotificationIds, user?.id])
 
   const markNotificationsAsRead = () => {
     setReadNotificationIds(previous => new Set([...previous, ...visibleNotifications.map(notification => notification.id)]))

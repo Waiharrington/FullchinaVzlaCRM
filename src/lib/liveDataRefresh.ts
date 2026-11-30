@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { subscribeToDataChanges } from './supabase'
 
 export const MODULE_TABLES: Record<string, readonly string[]> = {
-  dashboard: ['orders', 'order_items', 'order_item_modifiers', 'payments', 'customers', 'credits', 'credit_payments', 'preparation_batches', 'preparation_batch_items', 'preparation_batch_costs', 'production_bonuses', 'stock_movements', 'ingredients', 'ingredient_costs', 'units', 'sellable_products', 'financial_accounts', 'cash_sessions', 'daily_closes', 'daily_close_financials'],
+  dashboard: ['web_order_requests', 'orders', 'order_items', 'order_item_modifiers', 'payments', 'customers', 'credits', 'credit_payments', 'preparation_batches', 'preparation_batch_items', 'preparation_batch_costs', 'production_bonuses', 'stock_movements', 'ingredients', 'ingredient_costs', 'units', 'sellable_products', 'financial_accounts', 'cash_sessions', 'daily_closes', 'daily_close_financials'],
   caja: ['sellable_products', 'sellable_product_categories', 'menu_categories', 'sellable_product_modifiers', 'modifiers', 'modifier_options', 'customers', 'promotions', 'floor_tables', 'delivery_config', 'delivery_zones', 'ingredients', 'orders', 'order_items', 'order_item_modifiers', 'payments', 'cash_sessions', 'cash_movements', 'financial_accounts'],
   'pagina-pedir': ['sellable_products', 'sellable_product_categories', 'sellable_product_modifiers', 'modifiers', 'modifier_options', 'menu_categories', 'promotions', 'delivery_config', 'delivery_zones', 'public_order_page_settings'],
   'delivery-settings': ['delivery_config', 'delivery_zones', 'delivery_payroll_config'],

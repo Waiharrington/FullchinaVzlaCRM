@@ -21,6 +21,8 @@ const mocks = vi.hoisted(() => ({
   getRecentCashSessionDiscrepancy: vi.fn(),
   getTodayProductionYieldAlerts: vi.fn(),
   syncDashboardAlertEvents: vi.fn(),
+  getPendingWebOrders: vi.fn(),
+  getCreditIdsPaidSince: vi.fn(),
 }))
 
 vi.mock('react-router-dom', async () => {
@@ -71,7 +73,10 @@ vi.mock('chart.js', () => ({
   Filler: {},
 }))
 
+vi.mock('../lib/publicOrders', () => ({ getPendingWebOrders: mocks.getPendingWebOrders }))
+
 vi.mock('../lib/dataService', () => ({
+  getCreditIdsPaidSince: mocks.getCreditIdsPaidSince,
   getTodayStats: mocks.getTodayStats,
   getOrdersWithItems: mocks.getOrdersWithItems,
   getDailySales: mocks.getDailySales,
@@ -94,6 +99,9 @@ describe('Dashboard Inicio', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     mocks.user = { id: 'owner-1', email: 'owner@fullchina.test', role: 'owner', allowedModules: null }
+    localStorage.clear()
+    mocks.getPendingWebOrders.mockResolvedValue([])
+    mocks.getCreditIdsPaidSince.mockResolvedValue([])
     mocks.getTodayStats.mockResolvedValue({ totalSales: 45, ordersCount: 3, avgTicket: 15 })
     mocks.getOrdersWithItems.mockResolvedValue([])
     mocks.getDailySales.mockResolvedValue([{ date: dateKeyInTimeZone(), total: 45 }])
@@ -324,6 +332,22 @@ describe('Dashboard Inicio', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Borrar todas las notificaciones' }))
     expect(screen.queryByText('Inventario requiere atención')).not.toBeInTheDocument()
     expect(screen.getByText('No hay alertas pendientes')).toBeInTheDocument()
+  })
+
+  it('suma las alertas del dispositivo sin enviarlas al historial y recuerda lo borrado', async () => {
+    mocks.getPendingWebOrders.mockResolvedValue([{ id: 'web-1', createdAt: '2000-01-01T00:00:00Z' }])
+    const first = render(<Inicio />)
+
+    fireEvent.click(await screen.findByRole('button', { name: /notificaciones: 3 pendientes/i }))
+    expect(screen.getByText('Pedido web sin confirmar')).toBeInTheDocument()
+    const sent = mocks.syncDashboardAlertEvents.mock.calls[0][0] as Array<{ key: string }>
+    expect(sent.map(alert => alert.key)).not.toContain('web_orders')
+    fireEvent.click(screen.getByRole('button', { name: 'Borrar alerta: Pedido web sin confirmar' }))
+    first.unmount()
+
+    render(<Inicio />)
+    fireEvent.click(await screen.findByRole('button', { name: /notificaciones: 2 pendientes/i }))
+    expect(screen.queryByText('Pedido web sin confirmar')).not.toBeInTheDocument()
   })
 
   it('muestra solo lo pendiente, deja las resueltas aparte y recuerda lo borrado', async () => {
