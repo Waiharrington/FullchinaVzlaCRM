@@ -389,6 +389,14 @@
 .db-notifications .db-notification-dismiss { align-self: center; border: 0; border-radius: 50%; color: #6B5B55; background: #F6EADD; }
 .db-notifications .db-notifications-empty { color: #6B5B55; }
 .db-notifications > :not(.db-notifications-head):not(.db-notification-row):not(.db-notifications-empty) { margin: 10px 10px 0; }
+/* El título entra entero en una línea. */
+.db-notifications .db-notifications-head strong { white-space: nowrap; font-size: clamp(13px, 4vw, 17px); }
+.db-notifications .db-notifications-section { color: #17100E; font: 400 15px/1.2 'Alfa Slab One', Rockwell, serif; white-space: nowrap; }
+.db-notifications .db-notifications-switch, .db-notifications .db-notifications-pager button { min-height: 42px; border: 0; border-radius: 13px; color: #17100E; background: #F6EADD; font: 850 13px Archivo, system-ui, sans-serif; cursor: pointer; }
+.db-notifications > .db-notifications-switch { flex: 0 0 auto; margin-bottom: 14px; }
+.db-notifications .db-notifications-pager { display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; gap: 10px; color: #6B5B55; font-size: 12px; font-weight: 800; }
+.db-notifications .db-notifications-pager button { padding: 0 16px; }
+.db-notifications .db-notifications-pager button:disabled { opacity: .4; cursor: default; }
 @media (min-width: 768px) {
   .admin-app .db-page > .db-notifications.db-notifications { top: 92px; right: 0; width: min(380px, 100%); max-height: calc(100dvh - 130px); overflow-y: auto; border-radius: 20px; box-shadow: 0 28px 60px -20px #000, 0 0 0 1px rgba(255,194,26,.35); }
 }

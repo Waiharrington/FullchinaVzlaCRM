@@ -112,6 +112,20 @@ function formatCompactAlertDateTime(value: string) {
   }).format(new Date(value))
 }
 
+const RESOLVED_ALERTS_PER_PAGE = 5
+const MAX_SAVED_ALERT_IDS = 200
+const alertStateKey = (userId: string) => `fullchina:alerts:${userId}`
+
+/** Alertas leídas y borradas en este dispositivo. */
+function readSavedAlertState(userId: string, field: 'read' | 'dismissed'): Set<string> {
+  try {
+    const saved = JSON.parse(localStorage.getItem(alertStateKey(userId)) ?? '{}') as Record<string, unknown>
+    return new Set(Array.isArray(saved[field]) ? saved[field].map(String) : [])
+  } catch {
+    return new Set()
+  }
+}
+
 function compactAlertDetail(notification: DashboardAlertEvent) {
   const count = Number(notification.detail.match(/^\s*(\d+)/)?.[1] ?? 0)
   switch (notification.key) {
@@ -264,8 +278,10 @@ export function Inicio() {
   const [notificationEvents, setNotificationEvents] = useState<DashboardAlertEvent[] | null>(null)
   const [localNotificationDetectedAt, setLocalNotificationDetectedAt] = useState<Record<string, string>>({})
   const [notificationFallbackTimestamp] = useState(() => new Date().toISOString())
-  const [readNotificationIds, setReadNotificationIds] = useState<Set<string>>(() => new Set())
-  const [dismissedNotificationIds, setDismissedNotificationIds] = useState<Set<string>>(() => new Set())
+  const [readNotificationIds, setReadNotificationIds] = useState<Set<string>>(() => readSavedAlertState(user?.id ?? 'anonymous', 'read'))
+  const [dismissedNotificationIds, setDismissedNotificationIds] = useState<Set<string>>(() => readSavedAlertState(user?.id ?? 'anonymous', 'dismissed'))
+  const [showResolvedAlerts, setShowResolvedAlerts] = useState(false)
+  const [resolvedAlertsPage, setResolvedAlertsPage] = useState(0)
   const [selectedPaymentMethod, setSelectedPaymentMethod] = useState<string | null>(null)
   const [todayOrdersOpen, setTodayOrdersOpen] = useState(false)
   const [expandedPaymentOrderId, setExpandedPaymentOrderId] = useState<string | null>(null)
@@ -276,6 +292,8 @@ export function Inicio() {
       notificationsCloseTimer.current = null
     }
     setNotificationsClosing(false)
+    setShowResolvedAlerts(false)
+    setResolvedAlertsPage(0)
     setNotificationsOpen(true)
   }, [])
 
@@ -687,8 +705,27 @@ export function Inicio() {
     () => notifications.filter(notification => hasAccess(notification.path) && !dismissedNotificationIds.has(notification.id)),
     [hasAccess, notifications, dismissedNotificationIds]
   )
-  const activeNotificationCount = visibleNotifications.filter(notification => !notification.resolvedAt).length
+  const pendingNotifications = visibleNotifications.filter(notification => !notification.resolvedAt)
+  const resolvedNotifications = visibleNotifications.filter(notification => notification.resolvedAt)
+  const resolvedPageCount = Math.max(1, Math.ceil(resolvedNotifications.length / RESOLVED_ALERTS_PER_PAGE))
+  const resolvedPage = Math.min(resolvedAlertsPage, resolvedPageCount - 1)
+  const viewingResolved = showResolvedAlerts && resolvedNotifications.length > 0
+  const listedNotifications = viewingResolved
+    ? resolvedNotifications.slice(resolvedPage * RESOLVED_ALERTS_PER_PAGE, (resolvedPage + 1) * RESOLVED_ALERTS_PER_PAGE)
+    : pendingNotifications
+  const activeNotificationCount = pendingNotifications.length
   const unreadNotificationCount = visibleNotifications.filter(notification => !notification.resolvedAt && !readNotificationIds.has(notification.id)).length
+
+  // Solo se guardan los avisos del historial: los calculados en el momento usan
+  // siempre el mismo id y, si se guardaran, no volverían a aparecer nunca.
+  useEffect(() => {
+    if (!notificationEvents) return
+    const known = new Set(notificationEvents.map(notification => notification.id))
+    const keep = (ids: Set<string>) => [...ids].filter(id => known.has(id)).slice(-MAX_SAVED_ALERT_IDS)
+    try {
+      localStorage.setItem(alertStateKey(user?.id ?? 'anonymous'), JSON.stringify({ read: keep(readNotificationIds), dismissed: keep(dismissedNotificationIds) }))
+    } catch { /* Sin almacenamiento, se recuerda solo mientras la pantalla siga abierta. */ }
+  }, [notificationEvents, readNotificationIds, dismissedNotificationIds, user?.id])
 
   const markNotificationsAsRead = () => {
     setReadNotificationIds(previous => new Set([...previous, ...visibleNotifications.map(notification => notification.id)]))
@@ -703,7 +740,8 @@ export function Inicio() {
   }
 
   const dismissAllNotifications = () => {
-    setDismissedNotificationIds(previous => new Set([...previous, ...visibleNotifications.map(notification => notification.id)]))
+    const shown = viewingResolved ? resolvedNotifications : pendingNotifications
+    setDismissedNotificationIds(previous => new Set([...previous, ...shown.map(notification => notification.id)]))
   }
 
   const paymentMethodDetails = useMemo(() => {
@@ -815,15 +853,16 @@ export function Inicio() {
           {visibleNotifications.some(notification => !notification.resolvedAt && !readNotificationIds.has(notification.id)) ? (
             <button type="button" onClick={markNotificationsAsRead} aria-label="Marcar todas como leídas" title="Marcar todas como leídas"><CheckCheck size={14} /></button>
           ) : null}
-          {visibleNotifications.length > 0 ? (
+          {listedNotifications.length > 0 ? (
             <button type="button" onClick={dismissAllNotifications} aria-label="Borrar todas las notificaciones" title="Borrar todas"><Trash2 size={14} /></button>
           ) : null}
         </div>
       </div>
       {user ? <DashboardPushSettings role={user.role} isDrawerOpen /> : null}
-      {visibleNotifications.length === 0 ? (
-        <div className="db-notifications-empty"><Bell size={22} /><span>No hay alertas para mostrar</span></div>
-      ) : visibleNotifications.map(notification => {
+      {viewingResolved && <h3 className="db-notifications-section">Alertas resueltas</h3>}
+      {listedNotifications.length === 0 ? (
+        <div className="db-notifications-empty"><Bell size={22} /><span>No hay alertas pendientes</span></div>
+      ) : listedNotifications.map(notification => {
         const isRead = Boolean(notification.resolvedAt) || readNotificationIds.has(notification.id)
         return (
           <div key={notification.id} className="db-notification-row">
@@ -845,6 +884,18 @@ export function Inicio() {
           </div>
         )
       })}
+      {viewingResolved && resolvedPageCount > 1 && (
+        <nav className="db-notifications-pager" aria-label="Páginas de alertas resueltas">
+          <button type="button" onClick={() => setResolvedAlertsPage(resolvedPage - 1)} disabled={resolvedPage === 0}>Anterior</button>
+          <span aria-live="polite">{resolvedPage + 1} de {resolvedPageCount}</span>
+          <button type="button" onClick={() => setResolvedAlertsPage(resolvedPage + 1)} disabled={resolvedPage >= resolvedPageCount - 1}>Siguiente</button>
+        </nav>
+      )}
+      {resolvedNotifications.length > 0 && (
+        <button type="button" className="db-notifications-switch" onClick={() => { setShowResolvedAlerts(!viewingResolved); setResolvedAlertsPage(0) }}>
+          {viewingResolved ? 'Volver a pendientes' : `Ver resueltas (${resolvedNotifications.length})`}
+        </button>
+      )}
     </div>
   ) : null
 

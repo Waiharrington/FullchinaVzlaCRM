@@ -323,7 +323,34 @@ describe('Dashboard Inicio', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Borrar todas las notificaciones' }))
     expect(screen.queryByText('Inventario requiere atención')).not.toBeInTheDocument()
-    expect(screen.getByText('No hay alertas para mostrar')).toBeInTheDocument()
+    expect(screen.getByText('No hay alertas pendientes')).toBeInTheDocument()
+  })
+
+  it('muestra solo lo pendiente, deja las resueltas aparte y recuerda lo borrado', async () => {
+    const base = { key: 'orders_delayed', path: '/comandas', tone: 'warning', detail: '1 comanda demorada', detectedAt: '2026-10-13T16:05:00Z', lastDetectedAt: '2026-10-13T16:05:00Z' }
+    mocks.syncDashboardAlertEvents.mockResolvedValue([
+      { ...base, id: 'pendiente', title: 'Alerta pendiente', resolvedAt: null },
+      ...Array.from({ length: 7 }, (_, i) => ({ ...base, id: `resuelta-${i}`, title: `Alerta resuelta ${i}`, resolvedAt: '2026-10-13T17:00:00Z' })),
+    ])
+    const first = render(<Inicio />)
+
+    fireEvent.click(await screen.findByRole('button', { name: /notificaciones: 1 pendiente/i }))
+    expect(screen.getByText('Alerta pendiente')).toBeInTheDocument()
+    expect(screen.queryByText('Alerta resuelta 0')).not.toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Ver resueltas (7)' }))
+    expect(screen.getByText('Alerta resuelta 4')).toBeInTheDocument()
+    expect(screen.queryByText('Alerta resuelta 5')).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Siguiente' }))
+    expect(screen.getByText('Alerta resuelta 5')).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Volver a pendientes' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Borrar alerta: Alerta pendiente' }))
+    first.unmount()
+
+    render(<Inicio />)
+    fireEvent.click(await screen.findByRole('button', { name: /notificaciones: 0 pendientes/i }))
+    expect(screen.queryByText('Alerta pendiente')).not.toBeInTheDocument()
   })
 
   it('oculta accesos rápidos que el usuario no tiene autorizados', async () => {
