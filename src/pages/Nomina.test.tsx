@@ -71,4 +71,26 @@ describe('Historial de nómina', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Seleccionar cuenta...' }))
     expect(await screen.findByRole('option', { name: 'Caja USD · USD' })).toBeInTheDocument()
   })
+
+  it.each([
+    ['1.250,50', 1250.5],
+    ['1,250.50', 1250.5],
+    ['1250,5', 1250.5],
+    ['1250.5', 1250.5],
+  ])('acepta coma y punto en el monto del pago directo (%s)', async (typed, expected) => {
+    mocks.getPayrollEntries.mockResolvedValue([entry('recent', true)])
+    mocks.getFinancialAccounts.mockResolvedValue([{ id: 'cash-ves', name: 'Caja Bs', currency: 'VES', accountType: 'cash', currentBalance: 100000, isActive: true }])
+    render(<Nomina />)
+    await screen.findByText('Barbara')
+    fireEvent.click(screen.getByRole('button', { name: /Pagar saldo/ }))
+    await screen.findByText('Registrar pago directo')
+    fireEvent.click(screen.getByRole('button', { name: 'Seleccionar cuenta...' }))
+    fireEvent.click(await screen.findByRole('option', { name: 'Caja Bs · Bs' }))
+    const amountInput = screen.getByPlaceholderText('Ej. 1.250,50')
+    fireEvent.change(amountInput, { target: { value: typed } })
+    expect(amountInput).toHaveValue(typed)
+    fireEvent.click(screen.getByRole('button', { name: 'Guardar pago' }))
+    await vi.waitFor(() => expect(mocks.createPayrollPayment).toHaveBeenCalled())
+    expect(mocks.createPayrollPayment.mock.calls[0][0]).toMatchObject({ amount: expected, currency: 'Bs', exchangeRate: 800 })
+  })
 })
