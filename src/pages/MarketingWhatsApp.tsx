@@ -1,7 +1,8 @@
 import { confirmDialog } from '../components/ConfirmDialog'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { cancelQueuedWhatsAppMessages, deleteWhatsAppSegment, deleteWhatsAppTemplate, getCustomers, getWhatsAppMessages, getWhatsAppSegments, getWhatsAppTemplates, queueWhatsAppMessages, saveWhatsAppSegment, saveWhatsAppTemplate, type Customer, type WhatsAppMessage, type WhatsAppSegment, type WhatsAppTemplate } from '../lib/dataService'
+import { cancelQueuedWhatsAppMessages, deleteWhatsAppSegment, deleteWhatsAppTemplate, getCustomers, getWhatsAppMessages, getWhatsAppSegments, getWhatsAppTemplates, getActivePromotionsForWhatsApp, queueWhatsAppMessages, saveWhatsAppSegment, saveWhatsAppTemplate, type Customer, type WhatsAppMessage, type WhatsAppSegment, type WhatsAppTemplate, type WhatsAppPromotionOption } from '../lib/dataService'
+import { buildPromotionWhatsAppMessage } from '../lib/promotionMessage'
 import { useAuth } from '../context/auth-context'
 import { StyledSelect } from '../components/StyledSelect'
 import { DateField } from '../components/DateField'
@@ -67,6 +68,8 @@ export function MarketingWhatsApp() {
   const [messages, setMessages] = useState<WhatsAppMessage[]>([])
   const [segments, setSegments] = useState<WhatsAppSegment[]>([])
   const [templates, setTemplates] = useState<WhatsAppTemplate[]>([])
+  const [promotions, setPromotions] = useState<WhatsAppPromotionOption[]>([])
+  const [selectedPromotionId, setSelectedPromotionId] = useState('')
   const [editingTemplate, setEditingTemplate] = useState<WhatsAppTemplate | null>(null)
   const templateMessageRef = useRef<HTMLTextAreaElement>(null)
   const [selectedSegment, setSelectedSegment] = useState('birthday')
@@ -107,6 +110,12 @@ export function MarketingWhatsApp() {
       getCustomers(), getWhatsAppMessages(), getWhatsAppSegments(), getWhatsAppTemplates(),
     ])
     setCustomers(customerData); setMessages(messageData); setSegments(segmentData); setTemplates(templateData)
+    getActivePromotionsForWhatsApp().then(setPromotions).catch(() => {})
+  }
+  const applyPromotion = (promotionId: string) => {
+    setSelectedPromotionId(promotionId)
+    const promotion = promotions.find(item => item.id === promotionId)
+    if (promotion) setCustomMsg(buildPromotionWhatsAppMessage(promotion))
   }
   const birthdayCustomers = customers.filter(c => c.birthday === todayStr)
   const inactiveThreshold = dateKeyInTimeZone(new Date(Date.now() - 21 * 86400000))
@@ -122,6 +131,7 @@ export function MarketingWhatsApp() {
       setTemplates(templateData)
       setTargetCustomer(customerData[0]?.id || '')
     }).catch(error => setSentNotice(error instanceof Error ? error.message : 'No se pudieron cargar los datos'))
+    getActivePromotionsForWhatsApp().then(setPromotions).catch(() => {})
   }, [])
   useLiveDataRefresh('marketing', refreshMarketingData)
 
@@ -450,6 +460,11 @@ export function MarketingWhatsApp() {
             </StyledSelect><small className="wa-audience-hint">{currentSegmentCustomers.filter(customer => customer.phone.trim()).length} clientes con WhatsApp disponible</small></label> : <label><span>Destinatario</span><StyledSelect value={targetCustomer} onChange={e => setTargetCustomer(e.target.value)}>
               {customers.map(c => <option key={c.id} value={c.id}>{c.name} ({c.phone || 'sin teléfono'}) · {c.totalVisits} visitas</option>)}
             </StyledSelect></label>}
+
+            <label><span>Usar una promoción</span><StyledSelect value={selectedPromotionId} onChange={e => applyPromotion(e.target.value)}>
+              <option value="">{promotions.length ? 'Elegir promoción…' : 'No hay promociones activas'}</option>
+              {promotions.map(promotion => <option key={promotion.id} value={promotion.id}>{[promotion.icon, promotion.title].filter(Boolean).join(' ')}{promotion.price ? ` · ${promotion.price}` : ''}</option>)}
+            </StyledSelect><small className="wa-audience-hint">Llena el mensaje con la promoción; puedes editarlo antes de enviar.</small></label>
 
             <label className="wa-message-field"><span>Mensaje <small>{customMsg.length} caracteres</small></span><textarea rows={5} value={customMsg} onChange={e => setCustomMsg(e.target.value)} /></label>
 

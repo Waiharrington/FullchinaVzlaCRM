@@ -244,3 +244,24 @@ export async function deleteWhatsAppSegment(segmentId: string): Promise<void> {
   if (error) throw error
 }
 
+
+// --- Promociones para campañas ----------------------------------------------
+
+export interface WhatsAppPromotionOption {
+  id: string; tag: string; title: string; subtitle: string
+  price: string | null; oldPrice: string | null; note: string; icon: string
+}
+
+/** Promociones activas creadas en /promociones, en el orden de la página. */
+export async function getActivePromotionsForWhatsApp(): Promise<WhatsAppPromotionOption[]> {
+  const { data, error } = await client().from('promotions')
+    .select('id,tag,title,subtitle,price,old_price,note,icon')
+    .eq('is_active', true)
+    .order('sort_order', { ascending: true })
+  if (error) throw error
+  return (data ?? []).map((row) => ({
+    id: String(row.id), tag: String(row.tag ?? ''), title: String(row.title ?? ''), subtitle: String(row.subtitle ?? ''),
+    price: row.price ? String(row.price) : null, oldPrice: row.old_price ? String(row.old_price) : null,
+    note: String(row.note ?? ''), icon: String(row.icon ?? ''),
+  }))
+}
