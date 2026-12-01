@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { Nomina } from './Nomina'
 
@@ -58,7 +58,7 @@ describe('Historial de nómina', () => {
     await screen.findByText('Barbara')
     fireEvent.click(screen.getByRole('button', { name: '+ Salario' }))
     expect(await screen.findByText('Añadir salario')).toBeInTheDocument()
-    expect(screen.getByRole('spinbutton')).toHaveValue(40)
+    expect(screen.getByDisplayValue('40')).toBeInTheDocument()
   })
 
   it('abre el registro de un pago parcial desde la tarjeta', async () => {
@@ -70,6 +70,24 @@ describe('Historial de nómina', () => {
     expect(await screen.findByText('Registrar pago directo')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Seleccionar cuenta...' }))
     expect(await screen.findByRole('option', { name: 'Caja USD · USD' })).toBeInTheDocument()
+  })
+
+  it('acepta coma y punto en el monto y la tasa de un adelanto', async () => {
+    mocks.getFinancialAccounts.mockResolvedValue([{ id: 'cash-ves', name: 'Caja Bs', currency: 'VES', accountType: 'cash', currentBalance: 100000, isActive: true }])
+    render(<Nomina />)
+    await screen.findByText('Barbara')
+    fireEvent.click(screen.getByRole('button', { name: 'Adelanto' }))
+    const form = (await screen.findByText('Nuevo adelanto')).closest('form')!
+    fireEvent.click(within(form).getByRole('button', { name: 'Seleccionar cuenta...' }))
+    fireEvent.click(await screen.findByRole('option', { name: /Caja Bs/ }))
+    const amount = within(form).getAllByRole('textbox')[0]
+    const rate = within(form).getByPlaceholderText('800')
+    fireEvent.change(amount, { target: { value: '1.250,50' } })
+    fireEvent.change(rate, { target: { value: '512,75' } })
+    expect(amount).toHaveValue('1.250,50')
+    fireEvent.click(within(form).getByRole('button', { name: /Registrar/ }))
+    await vi.waitFor(() => expect(mocks.createAdvance).toHaveBeenCalled())
+    expect(mocks.createAdvance.mock.calls[0][0]).toMatchObject({ amount: 1250.5, exchangeRate: 512.75 })
   })
 
   it.each([

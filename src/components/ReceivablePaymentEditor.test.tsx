@@ -24,7 +24,7 @@ describe('ReceivablePaymentEditor', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /agregar otro método/i }))
     const mobilePart = screen.getByRole('region', { name: 'Método de pago 2' })
-    fireEvent.change(within(mobilePart).getAllByRole('spinbutton')[0], { target: { value: '7' } })
+    fireEvent.change(within(mobilePart).getAllByRole('textbox')[0], { target: { value: '7' } })
     fireEvent.change(within(mobilePart).getByLabelText('Referencia del pago'), { target: { value: 'MIX-22' } })
     expect(screen.getByText('$22.00 / $22.00')).toBeInTheDocument()
 

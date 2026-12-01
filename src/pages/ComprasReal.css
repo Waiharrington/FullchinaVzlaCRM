@@ -219,7 +219,7 @@ html body .cmp-modal-overlay .cmp-src-row { padding: 12px; border: 2px dashed va
 html body .cmp-modal-overlay .cmp-src-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 10px; }
 html body .cmp-modal-overlay .cmp-src-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 9px; color: var(--soft); font-size: 12px; font-weight: 800; }
 html body .cmp-modal-overlay .cmp-src-meta label { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 9px; margin: 0; color: var(--ink); font-weight: 900; cursor: pointer; }
-html body .cmp-modal-overlay .cmp-src-meta label input[type='number'] { width: 120px; }
+html body .cmp-modal-overlay .cmp-src-meta label :is(input[type='number'], input[inputmode='decimal']) { width: 120px; }
 html body .cmp-modal-overlay .cmp-src-warn { color: var(--bad); font-weight: 900; }
 html body .cmp-modal-overlay .cmp-src-actions { display: inline-flex; gap: 8px; margin-left: auto; }
 html body .cmp-modal-overlay :is(.cmp-src-link, .cmp-src-remove) { min-height: 36px !important; padding: 0 14px; border: 0; border-radius: 99px; color: #fff; background: var(--ink); font-size: 12px; font-weight: 900; }

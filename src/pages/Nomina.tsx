@@ -20,6 +20,7 @@ import {
 import Toast from '../components/Toast'
 import './Nomina.css'
 import { useLiveDataRefresh } from '../lib/liveDataRefresh'
+import { DecimalInput } from '../components/DecimalInput'
 
 const initials = (name: string) => name.split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase()
 const DETAIL_MONTHS = Array.from({ length: 12 }, (_, index) => {
@@ -358,7 +359,7 @@ export function Nomina() {
               <div className="nom-field"><label>Monto {selectedAdvanceAccount ? `(${selectedAdvanceAccount.currency === 'VES' ? 'Bs' : 'USD'})` : ''} *</label><NumberStepper step={0.01} min={0.01} value={advAmt} onChange={(v) => setAdvAmt(v)} required /></div>
               <div className="nom-field"><label>Fecha</label><DateField value={advDate} onChange={setAdvDate} /></div>
             </div>
-            {selectedAdvanceAccount?.currency === 'VES' && <div className="nom-field"><label>Tasa BCV *</label><input type="number" inputMode="decimal" min="0" step="0.01" value={advRate} onChange={(e) => setAdvRate(e.target.value)} placeholder={String(bcvRate || '')} required /><small className="nom-field-help">Se guardará el monto en bolívares y su equivalente en USD para la nómina.</small></div>}
+            {selectedAdvanceAccount?.currency === 'VES' && <div className="nom-field"><label>Tasa BCV *</label><DecimalInput min="0" value={advRate} onValueChange={(e) => setAdvRate(e)} placeholder={String(bcvRate || '')} required /><small className="nom-field-help">Se guardará el monto en bolívares y su equivalente en USD para la nómina.</small></div>}
             <div className="nom-field"><label>Notas</label><input value={advNotes} onChange={(e) => setAdvNotes(e.target.value)} placeholder="Opcional" /></div>
             <div className="nom-modal-actions"><button type="button" className="nom-cancel" onClick={() => closeAdvance()}>Cancelar</button><button type="submit" className="nom-btn">Registrar</button></div>
           </form>

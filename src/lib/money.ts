@@ -13,24 +13,34 @@ export function formatVes(value: number) {
 }
 
 /**
- * Convierte lo que escribe el usuario en un monto. Acepta coma o punto como
- * decimal ("25,50", "25.50") y separadores de miles ("1.250,50", "1,250.50",
- * "1.250.000"). Si hay ambos signos, el último es el decimal.
+ * Lleva lo que escribe el usuario a un número en texto con punto decimal,
+ * sin perder lo que está a medio escribir ("12," → "12."). Acepta coma o
+ * punto como decimal ("25,50", "25.50") y separadores de miles ("1.250,50",
+ * "1,250.50", "1.250.000"). Si hay ambos signos, el último es el decimal.
  */
-export function parseMoneyInput(value: string): number {
-  let normalized = value.trim().replace(/\s/g, '').replace(/[$]|bs\.?/gi, '')
-  const lastComma = normalized.lastIndexOf(',')
-  const lastDot = normalized.lastIndexOf('.')
+export function normalizeDecimalText(value: string | number | null | undefined): string {
+  let text = String(value ?? '').replace(/\s/g, '').replace(/[$]|bs\.?/gi, '').replace(/[^\d.,-]/g, '')
+  const negative = text.startsWith('-')
+  text = text.replace(/-/g, '')
+  const lastComma = text.lastIndexOf(',')
+  const lastDot = text.lastIndexOf('.')
   if (lastComma >= 0 && lastDot >= 0) {
     const decimal = lastComma > lastDot ? ',' : '.'
     const thousands = decimal === ',' ? '.' : ','
-    normalized = normalized.split(thousands).join('').replace(decimal, '.')
+    text = text.split(thousands).join('')
+    const at = text.lastIndexOf(decimal)
+    text = `${text.slice(0, at).split(decimal).join('')}.${text.slice(at + 1)}`
   } else if (lastComma >= 0) {
-    normalized = (normalized.match(/,/g)?.length ?? 0) > 1 ? normalized.replace(/,/g, '') : normalized.replace(',', '.')
-  } else if ((normalized.match(/\./g)?.length ?? 0) > 1) {
-    normalized = normalized.replace(/\./g, '')
+    text = (text.match(/,/g)?.length ?? 0) > 1 ? text.replace(/,/g, '') : text.replace(',', '.')
+  } else if ((text.match(/\./g)?.length ?? 0) > 1) {
+    text = text.replace(/\./g, '')
   }
-  const amount = Number(normalized)
+  return negative ? `-${text}` : text
+}
+
+/** Convierte lo que escribe el usuario en un monto (0 si no es un número). */
+export function parseMoneyInput(value: string): number {
+  const amount = Number(normalizeDecimalText(value))
   return Number.isFinite(amount) ? amount : 0
 }
 

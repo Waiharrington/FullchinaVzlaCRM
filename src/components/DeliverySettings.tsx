@@ -11,6 +11,7 @@ import { PageSkeleton } from './PageSkeleton'
 import { confirmDialog } from './ConfirmDialog'
 import { useLiveDataRefresh } from '../lib/liveDataRefresh'
 import { useAuth } from '../context/auth-context'
+import { DecimalInput } from './DecimalInput'
 
 const AddressMap = lazy(() => import('./PublicAddressMap').then(module => ({ default: module.PublicAddressMap })))
 
@@ -152,7 +153,7 @@ export function DeliverySettings() {
       {(user?.role === 'owner' || user?.role === 'manager') && <div className="ds-section ds-commission">
         <h3 className="ds-h3">Comisión del repartidor</h3>
         <p className="ds-hint">Parte que va a nómina (comandas nuevas).</p>
-        <div className="ds-grid"><div className="ds-field"><label htmlFor="delivery-employee-percent">Porcentaje para el repartidor (%)</label><input id="delivery-employee-percent" type="number" min="0" max="100" step="0.01" value={employeePercent} onChange={event => setEmployeePercent(event.target.value)} /></div></div>
+        <div className="ds-grid"><div className="ds-field"><label htmlFor="delivery-employee-percent">Porcentaje para el repartidor (%)</label><DecimalInput id="delivery-employee-percent" min="0" max="100" value={employeePercent} onValueChange={event => setEmployeePercent(event)} /></div></div>
         <button type="button" className="ds-btn-primary" onClick={saveEmployeePercent} disabled={savingPercent}>{savingPercent ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />} Guardar porcentaje</button>
       </div>}
 

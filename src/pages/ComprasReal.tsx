@@ -26,6 +26,7 @@ import { EmptyState } from '../components/EmptyState'
 import { confirmDialog } from '../components/ConfirmDialog'
 import { useLiveDataRefresh } from '../lib/liveDataRefresh'
 import './ComprasReal.css'
+import { DecimalInput } from '../components/DecimalInput'
 
 interface ItemForm { id?: string; kind: 'purchase' | 'expense'; ingredientId: string; description: string; quantity: string; unitId: string; unitCost: string; stockLocation: 'warehouse' | 'operational' }
 type PurchaseCostCurrency = 'VES' | 'USD'
@@ -680,14 +681,14 @@ export function ComprasReal() {
                 return <div className="cmp-src-row" key={i}>
                   <div className="cmp-src-grid">
                     <div className="cmp-field"><label>Cuenta {purchaseSources.length > 1 ? `#${i + 1}` : ''} *</label><StyledSelect value={row.accountId} onChange={(e) => updatePurchaseSource(i, { accountId: e.target.value })}><option value="">Selecciona una cuenta</option>{accounts.map((a) => <option key={a.id} value={a.id}>{a.name} · {a.currency}</option>)}</StyledSelect></div>
-                    <div className="cmp-field"><label>Monto {acc ? (isVes ? '(Bs)' : '(USD)') : ''}</label><input type="number" inputMode="decimal" min="0" step="any" value={row.amount} onChange={(e) => updatePurchaseSource(i, { amount: e.target.value })} placeholder="0,00" /></div>
+                    <div className="cmp-field"><label>Monto {acc ? (isVes ? '(Bs)' : '(USD)') : ''}</label><DecimalInput min="0" value={row.amount} onValueChange={(e) => updatePurchaseSource(i, { amount: e })} placeholder="0,00" /></div>
                     <div className="cmp-field"><label>Referencia</label><input value={row.reference} onChange={(e) => updatePurchaseSource(i, { reference: e.target.value })} placeholder="N° operación" /></div>
                   </div>
                   <div className="cmp-src-meta">
                     {acc && <span className={insufficient ? 'cmp-src-warn' : ''}>Disponible: {isVes ? formatVes(acc.currentBalance) : formatUsdPrecise(acc.currentBalance)}{fee > 0 ? ` · débito con comisión ${formatVes(amt + fee)}` : ''}</span>}
                     <span className="cmp-src-actions"><button type="button" className="cmp-src-link" onClick={() => fillPurchaseRemaining(i)}>Poner resto</button>{purchaseSources.length > 1 && <button type="button" className="cmp-src-remove" onClick={() => setPurchaseSources((prev) => prev.filter((_, idx) => idx !== i))}>Quitar</button>}</span>
                   </div>
-                  {isVes && acc?.accountType !== 'cash' && <div className="cmp-src-meta"><label><input className="cmp-checkbox" type="checkbox" checked={row.mobileFee} onChange={(e) => updatePurchaseSource(i, { mobileFee: e.target.checked })} /> Pago móvil · comisión bancaria</label>{row.mobileFee && <><label>Comisión (Bs) <input aria-label="Comisión Pago móvil en bolívares" type="number" min="0" step="any" value={row.feeAmount} onChange={(e) => updatePurchaseSource(i, { feeAmount: e.target.value, feeEdited: true })} /></label><span>0,3% del pago, mínimo Bs. 14. Editable.</span></>}</div>}
+                  {isVes && acc?.accountType !== 'cash' && <div className="cmp-src-meta"><label><input className="cmp-checkbox" type="checkbox" checked={row.mobileFee} onChange={(e) => updatePurchaseSource(i, { mobileFee: e.target.checked })} /> Pago móvil · comisión bancaria</label>{row.mobileFee && <><label>Comisión (Bs) <DecimalInput aria-label="Comisión Pago móvil en bolívares" min="0" value={row.feeAmount} onValueChange={(e) => updatePurchaseSource(i, { feeAmount: e, feeEdited: true })} /></label><span>0,3% del pago, mínimo Bs. 14. Editable.</span></>}</div>}
                 </div>
               })}
               <button type="button" className="cmp-src-add" onClick={() => setPurchaseSources((prev) => [...prev, { accountId: '', amount: '', reference: '', mobileFee: false, feeAmount: '0', feeEdited: false }])}><Plus size={14} /> Agregar cuenta</button>

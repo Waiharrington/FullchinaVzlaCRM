@@ -22,6 +22,7 @@ import { confirmDialog } from '../components/ConfirmDialog'
 import { EmptyState } from '../components/EmptyState'
 import { formatProductTitle, formatSpanishText, normalizeForSearch } from '../lib/textFormat'
 import { useLiveDataRefresh } from '../lib/liveDataRefresh'
+import { DecimalInput } from '../components/DecimalInput'
 
 const PAGE_SIZE = 8
 type Tab = 'todas' | 'completas' | 'faltan'
@@ -1010,7 +1011,7 @@ export function RecetasReal() {
             <div className="rec-portion-fields">
               <label className="rec-form-label">
                 <span>Cantidad por porción</span>
-                <input type="number" min="0.001" step="0.001" value={portionQuantity} onChange={(e) => setPortionQuantity(e.target.value)} placeholder="125" required />
+                <DecimalInput min="0.001" value={portionQuantity} onValueChange={(e) => setPortionQuantity(e)} placeholder="125" required />
               </label>
               <label className="rec-form-label">
                 <span>Unidad</span>
@@ -1059,12 +1060,10 @@ export function RecetasReal() {
             <div className="rec-portion-fields">
               <label className="rec-form-label">
                 <span>Cantidad por ración</span>
-                <input
-                  type="number"
+                <DecimalInput
                   min="0.001"
-                  step="0.001"
                   value={staffIngQuantity}
-                  onChange={(e) => setStaffIngQuantity(e.target.value)}
+                  onValueChange={(e) => setStaffIngQuantity(e)}
                   placeholder="0.4"
                   required
                 />
@@ -1171,13 +1170,11 @@ export function RecetasReal() {
                         <small>{item.baseQuantity} {item.unitSymbol} × {consumeServings} pers.</small>
                       </div>
                       <div className="rec-staff-consume-item-calc">
-                        <input
-                          type="number"
+                        <DecimalInput
                           min="0.001"
-                          step="0.001"
                           value={item.overrideQuantity}
-                          onChange={(e) => {
-                            const val = Number.parseFloat(e.target.value) || 0
+                          onValueChange={(e) => {
+                            const val = Number.parseFloat(e) || 0
                             setConsumeItems((prev) => prev.map((it, i) => (i === idx ? { ...it, overrideQuantity: val } : it)))
                           }}
                         />

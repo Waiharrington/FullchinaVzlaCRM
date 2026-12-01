@@ -18,6 +18,7 @@ import { ExpenseAiCapture, type ExtractedExpenseDraft } from '../components/Expe
 import { Sparkles } from 'lucide-react'
 import './Gastos.css'
 import { useLiveDataRefresh } from '../lib/liveDataRefresh'
+import { DecimalInput } from '../components/DecimalInput'
 
 type ExpenseType = 'fixed' | 'variable' | 'other'
 type ExpenseSourceView = { accountId: string; amount: number; currency: 'USD' | 'VES'; reference: string | null; bankFeeAmount: number; method: string | null }
@@ -463,14 +464,14 @@ export function Gastos() {
                 return <div className="gst-src-row" key={i}>
                   <div className="gst-src-grid">
                     <div className="gst-field"><label>Cuenta {expenseSources.length > 1 ? `#${i + 1}` : ''}</label><StyledSelect value={row.accountId} onChange={(e) => updateExpenseSource(i, { accountId: e.target.value })}><option value="">Selecciona una cuenta</option>{accounts.map((a) => <option key={a.id} value={a.id}>{a.name} · {a.currency}</option>)}</StyledSelect></div>
-                    <div className="gst-field"><label>Monto {acc ? (isVes ? '(Bs)' : '(USD)') : aiPrefill?.currency ? (aiPrefill.currency === 'VES' ? '(Bs detectados)' : '(USD detectados)') : ''}</label><input type="number" inputMode="decimal" min="0" step="any" value={row.amount} onChange={(e) => updateExpenseSource(i, { amount: e.target.value })} placeholder="0,00" /></div>
+                    <div className="gst-field"><label>Monto {acc ? (isVes ? '(Bs)' : '(USD)') : aiPrefill?.currency ? (aiPrefill.currency === 'VES' ? '(Bs detectados)' : '(USD detectados)') : ''}</label><DecimalInput min="0" value={row.amount} onValueChange={(e) => updateExpenseSource(i, { amount: e })} placeholder="0,00" /></div>
                     <div className="gst-field"><label>Referencia</label><input value={row.reference} onChange={(e) => updateExpenseSource(i, { reference: e.target.value })} placeholder="N° operación" /></div>
                   </div>
                   <div className="gst-src-meta">
                     {acc && <span className={insufficient ? 'gst-src-warn' : ''}>Disponible: {isVes ? formatVes(acc.currentBalance) : formatUsd(acc.currentBalance)}{amt > 0 ? ` · ${formatUsd(expenseSourceUsd(row))}` : ''}{fee > 0 ? ` · débito con comisión ${formatVes(amt + fee)}` : ''}</span>}
                     <span className="gst-src-actions"><button type="button" className="gst-src-remove" onClick={() => setExpenseSources((prev) => prev.length > 1 ? prev.filter((_, idx) => idx !== i) : prev)} style={{ visibility: expenseSources.length > 1 ? 'visible' : 'hidden' }}>Quitar</button></span>
                   </div>
-                  {isVes && acc?.accountType !== 'cash' && <div className="gst-src-meta"><label><input type="checkbox" checked={row.mobileFee} onChange={(e) => updateExpenseSource(i, { mobileFee: e.target.checked })} /> Pago móvil · comisión bancaria</label>{row.mobileFee && <><label>Comisión (Bs) <input aria-label="Comisión Pago móvil en bolívares" type="number" min="0" step="any" value={row.feeAmount} onChange={(e) => updateExpenseSource(i, { feeAmount: e.target.value, feeEdited: true })} /></label><span>0,3% del pago, mínimo Bs. 14. Editable.</span></>}</div>}
+                  {isVes && acc?.accountType !== 'cash' && <div className="gst-src-meta"><label><input type="checkbox" checked={row.mobileFee} onChange={(e) => updateExpenseSource(i, { mobileFee: e.target.checked })} /> Pago móvil · comisión bancaria</label>{row.mobileFee && <><label>Comisión (Bs) <DecimalInput aria-label="Comisión Pago móvil en bolívares" min="0" value={row.feeAmount} onValueChange={(e) => updateExpenseSource(i, { feeAmount: e, feeEdited: true })} /></label><span>0,3% del pago, mínimo Bs. 14. Editable.</span></>}</div>}
                 </div>
               })}
             <div className="gst-src-foot">

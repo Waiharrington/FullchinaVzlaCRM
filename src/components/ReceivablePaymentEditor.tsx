@@ -3,6 +3,7 @@ import { Plus, Trash2 } from 'lucide-react'
 import { StyledSelect } from './StyledSelect'
 import type { Credit, FinancialAccount, PaymentMethod } from '../lib/dataService'
 import './ReceivablePaymentEditor.css'
+import { DecimalInput } from './DecimalInput'
 
 export type ReceivablePaymentComponent = {
   amount: number
@@ -183,8 +184,8 @@ export function ReceivablePaymentEditor({ credit, accounts, exchangeRate, saving
           </StyledSelect>
         </label>
         <label>Monto que abona al saldo (USD)
-          <input type="number" inputMode="decimal" min="0" step="0.01" max={credit.balancePending} value={draft.amountUsd} onChange={event => {
-            const next = event.target.value
+          <DecimalInput min="0" max={credit.balancePending} value={draft.amountUsd} onValueChange={event => {
+            const next = event
             const nextUsd = money(numberValue(next))
             const oldUsd = appliedUsd
             const oldReceived = numberValue(draft.receivedAmount)
@@ -208,7 +209,7 @@ export function ReceivablePaymentEditor({ credit, accounts, exchangeRate, saving
             }}><option value="USD">Dólares (USD)</option><option value="VES">Bolívares (VES)</option></StyledSelect>
           </label>
           <label>Monto recibido ({draft.receivedCurrency === 'VES' ? 'Bs' : '$'})
-            <input type="number" inputMode="decimal" min="0" step="0.01" value={draft.receivedAmount} onChange={event => update(draft.key, { receivedAmount: event.target.value })} />
+            <DecimalInput min="0" value={draft.receivedAmount} onValueChange={event => update(draft.key, { receivedAmount: event })} />
           </label>
           {draft.receivedCurrency === 'VES' && <small>{bcv ? `Recibido ≈ $${receivedUsd.toFixed(2)} · BCV Bs. ${bcv.toFixed(2)}` : 'Se necesita una tasa BCV válida para calcular este abono.'}</small>}
           {appliedUsd > 0 && receivedUsd < appliedUsd && <small className="receivable-editor-error">El efectivo recibido no cubre esta parte del abono.</small>}

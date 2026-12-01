@@ -1,7 +1,9 @@
 import './NumberStepper.css'
+import { DecimalInput } from './DecimalInput'
 
 interface NumberStepperProps {
   value: string
+  /** Recibe el valor con punto decimal, aunque el usuario escriba coma. */
   onChange: (value: string) => void
   step?: number
   min?: number
@@ -14,25 +16,21 @@ interface NumberStepperProps {
   id?: string
   autoFocus?: boolean
   hideControls?: boolean
+  /** Obsoleto: todos los campos aceptan coma y punto. */
   allowComma?: boolean
 }
 
 export default function NumberStepper({
-  value, onChange, min, max, placeholder, prefix, required, disabled, className = '', id, autoFocus, allowComma,
+  value, onChange, placeholder, prefix, required, disabled, className = '', id, autoFocus,
 }: NumberStepperProps) {
   return (
     <div className={`num-stepper ${className}`}>
       {prefix && <span className="num-stepper-prefix">{prefix}</span>}
-      <input
+      <DecimalInput
         id={id}
-        type={allowComma ? 'text' : 'number'}
-        inputMode="decimal"
         className="num-stepper-input"
         value={value}
-        onChange={(e) => onChange(e.target.value)}
-        step="any"
-        min={min}
-        max={max}
+        onValueChange={onChange}
         placeholder={placeholder}
         required={required}
         disabled={disabled}

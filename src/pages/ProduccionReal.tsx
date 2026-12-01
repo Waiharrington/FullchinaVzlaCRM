@@ -24,6 +24,7 @@ import {
 } from 'lucide-react'
 import './ProduccionReal.css'
 import { useLiveDataRefresh } from '../lib/liveDataRefresh'
+import { DecimalInput } from '../components/DecimalInput'
 
 type ProteinType = 'pollo' | 'cerdo' | 'carne' | 'camaron' | 'jamon' | 'otro'
 type PeriodFilter = 'today' | '7d' | '30d' | 'all'
@@ -807,12 +808,10 @@ export function ProduccionReal() {
                   <label>
                     Cantidad que usaste
                   </label>
-                  <input
-                    type="number"
-                    step="0.01"
+                  <DecimalInput
                     min="0.01"
                     value={rawQuantityUsed}
-                    onChange={(e) => handleRawQtyChange(e.target.value)}
+                    onValueChange={(e) => handleRawQtyChange(e)}
                     placeholder="10.00"
                     required
                   />
@@ -850,14 +849,12 @@ export function ProduccionReal() {
               <div className="prod-calc-grid">
                 <div className="prod-calc-item">
                   <label>Gramos por porción</label>
-                  <input
-                    type="number"
-                    step="1"
+                  <DecimalInput
                     min="1"
                     value={portionGrams}
-                    onChange={(e) => {
-                      setPortionGrams(e.target.value)
-                      const g = parseFloat(e.target.value) || 125
+                    onValueChange={(e) => {
+                      setPortionGrams(e)
+                      const g = parseFloat(e) || 125
                       const kg = g > 1 ? g / 1000 : g
                       if (kg > 0) {
                         setQuantityProduced(String(Math.floor(netQty / kg)))
@@ -869,24 +866,20 @@ export function ProduccionReal() {
 
                 <div className="prod-calc-item">
                   <label>Desperdicio (kg)</label>
-                  <input
-                    type="number"
-                    step="0.01"
+                  <DecimalInput
                     min="0"
                     value={wasteQuantity}
-                    onChange={(e) => handleWasteChange(e.target.value)}
+                    onValueChange={(e) => handleWasteChange(e)}
                     placeholder="1.50"
                   />
                 </div>
 
                 <div className="prod-calc-item">
                   <label style={{ color: '#4ade80' }}>Porciones que salieron *</label>
-                  <input
-                    type="number"
-                    step="1"
+                  <DecimalInput
                     min="1"
                     value={quantityProduced}
-                    onChange={(e) => setQuantityProduced(e.target.value)}
+                    onValueChange={(e) => setQuantityProduced(e)}
                     placeholder={String(suggestedPortions)}
                     style={{ borderColor: 'rgba(74, 222, 128, 0.4)', color: '#4ade80' }}
                     required
