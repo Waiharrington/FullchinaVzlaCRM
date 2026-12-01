@@ -356,3 +356,85 @@ test('dos procesadores sobre la misma cola no envían ninguna fila dos veces', a
   assert.equal(new Set(chats).size, 3, 'sin destinatarios duplicados')
   assert.equal(db.rows.every(row => row.status === 'sent'), true)
 })
+
+// --- Adjuntos -----------------------------------------------------------------
+
+function createMediaClient({ rejectVideo = false } = {}) {
+  const client = createFakeClient()
+  client.sendMessage = async (chatId, content, options) => {
+    if (rejectVideo && options && !options.sendMediaAsDocument && String(content.mimetype).startsWith('video/')) {
+      throw new Error('Evaluation failed: video not supported')
+    }
+    client.sent.push({ chatId, content, options })
+  }
+  return client
+}
+
+const mediaRow = (id, mime, extra = {}) => makeRow(id, {
+  media_path: `campaigns/00000000-0000-4000-8000-000000000001/promo.${mime.split('/')[1]}`,
+  media_mime_type: mime,
+  media_file_name: `promo.${mime.split('/')[1]}`,
+  ...extra,
+})
+
+test('foto: se envía con el texto personalizado como pie y se descarga una sola vez por campaña', async () => {
+  const loads = []
+  const client = createMediaClient()
+  const { db, processor } = setup({
+    db: { rows: [mediaRow('a1', 'image/jpeg'), mediaRow('a2', 'image/jpeg', { phone: '04149998877' })] },
+    client,
+    processor: { loadMedia: async row => { loads.push(row.media_path); return { mimetype: row.media_mime_type, data: 'AAA', filename: row.media_file_name } } },
+  })
+
+  await processor.processQueue()
+
+  assert.equal(db.rows[0].status, 'sent')
+  assert.equal(db.rows[1].status, 'sent')
+  assert.equal(loads.length, 1)
+  assert.equal(client.sent[0].content.mimetype, 'image/jpeg')
+  assert.deepEqual(client.sent[0].options, { caption: 'Hola María, tenemos novedades.' })
+})
+
+test('PDF: se envía como documento', async () => {
+  const client = createMediaClient()
+  const { processor } = setup({
+    db: { rows: [mediaRow('a1', 'application/pdf')] },
+    client,
+    processor: { loadMedia: async row => ({ mimetype: row.media_mime_type, data: 'AAA', filename: 'menu.pdf' }) },
+  })
+
+  await processor.processQueue()
+
+  assert.equal(client.sent[0].options.sendMediaAsDocument, true)
+})
+
+test('video rechazado por WhatsApp: se reenvía como archivo sin marcar fallo', async () => {
+  const client = createMediaClient({ rejectVideo: true })
+  const { db, log, processor } = setup({
+    db: { rows: [mediaRow('a1', 'video/mp4')] },
+    client,
+    processor: { loadMedia: async row => ({ mimetype: row.media_mime_type, data: 'AAA', filename: 'promo.mp4' }) },
+  })
+
+  await processor.processQueue()
+
+  assert.equal(db.rows[0].status, 'sent')
+  assert.equal(client.sent.length, 1)
+  assert.equal(client.sent[0].options.sendMediaAsDocument, true)
+  assert.match(log.lines.warn.join('\n'), /como archivo/)
+})
+
+test('adjunto que no se puede descargar: el mensaje queda fallido y no sale solo el texto', async () => {
+  const client = createMediaClient()
+  const { db, processor } = setup({
+    db: { rows: [mediaRow('a1', 'image/png')] },
+    client,
+    processor: { loadMedia: async () => { throw new Error('No se pudo descargar el adjunto: Object not found') } },
+  })
+
+  await processor.processQueue()
+
+  assert.equal(db.rows[0].status, 'failed')
+  assert.match(db.rows[0].error_message, /descargar el adjunto/)
+  assert.equal(client.sent.length, 0)
+})

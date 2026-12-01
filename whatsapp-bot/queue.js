@@ -50,6 +50,13 @@ const personalizeMessage = (template, fullName) => {
   return String(template || '').replace(/\[Nombre\]/g, firstName)
 }
 
+function mediaKind(mimeType) {
+  const mime = String(mimeType || '').toLowerCase()
+  if (mime.startsWith('image/')) return 'image'
+  if (mime.startsWith('video/')) return 'video'
+  return 'document'
+}
+
 async function isClientReady(client) {
   const state = await Promise.resolve(client.getState()).catch(() => null)
   const socket = String(state || '').toLowerCase()
@@ -65,8 +72,35 @@ async function isClientReady(client) {
 //  - Justo antes de enviar se re-verifica el estado (ventana de "Detener").
 //  - markSent se reintenta; si falla, el loop se detiene en lugar de
 //    arriesgar un duplicado.
-function createQueueProcessor({ db, client, log = console, sleepFn = sleep, delayFn = nextSendDelay, isEnabled = () => true, quietHours = isQuietHours, now = () => new Date(), staleAfterMinutes = 5, markRetries = 3 }) {
+function createQueueProcessor({ db, client, log = console, sleepFn = sleep, delayFn = nextSendDelay, isEnabled = () => true, quietHours = isQuietHours, now = () => new Date(), staleAfterMinutes = 5, markRetries = 3, loadMedia = null }) {
   let running = false
+  // Una campaña repite el mismo adjunto para cada cliente: se descarga una vez.
+  let cachedMedia = { path: null, media: null }
+
+  async function getMedia(next) {
+    if (!next.media_path) return null
+    if (!loadMedia) throw new Error('Este bot no tiene habilitado el envío de adjuntos.')
+    if (cachedMedia.path === next.media_path) return cachedMedia.media
+    const media = await loadMedia(next)
+    cachedMedia = { path: next.media_path, media }
+    return media
+  }
+
+  // Fotos y videos llevan el texto como pie. Si WhatsApp rechaza el video
+  // (Chromium sin códecs propietarios), se reenvía como archivo adjunto.
+  async function deliver(chatId, text, next) {
+    const media = await getMedia(next)
+    if (!media) return client.sendMessage(chatId, text)
+    const kind = mediaKind(next.media_mime_type)
+    if (kind === 'document') return client.sendMessage(chatId, media, { caption: text, sendMediaAsDocument: true })
+    try {
+      return await client.sendMessage(chatId, media, { caption: text })
+    } catch (error) {
+      if (kind !== 'video') throw error
+      log.warn(`WhatsApp rechazó el video como video (${error.message || error}); se envía como archivo.`)
+      return client.sendMessage(chatId, media, { caption: text, sendMediaAsDocument: true })
+    }
+  }
 
   async function resolveStaleSending() {
     const cutoff = new Date(Date.now() - staleAfterMinutes * 60000).toISOString()
@@ -207,7 +241,7 @@ function createQueueProcessor({ db, client, log = console, sleepFn = sleep, dela
         await markFailed(next.id, 'Este número no tiene WhatsApp o está mal escrito.')
         return 'failed'
       }
-      await client.sendMessage(chatId, text)
+      await deliver(chatId, text, next)
     } catch (sendError) {
       log.error(`No se pudo enviar a ${next.phone}: ${sendError.message || sendError}`)
       await markFailed(next.id, sendError.message || sendError)
@@ -251,4 +285,4 @@ function createQueueProcessor({ db, client, log = console, sleepFn = sleep, dela
   return { processQueue, resolveStaleSending, markSent, markFailed, releaseClaim }
 }
 
-module.exports = { sleep, nextSendDelay, normalizeChatId, personalizeMessage, isClientReady, isQuietHours, campaignWindowStart, isAllowedAfterHours, STALE_SENDING_MESSAGE, createQueueProcessor }
+module.exports = { sleep, nextSendDelay, mediaKind, normalizeChatId, personalizeMessage, isClientReady, isQuietHours, campaignWindowStart, isAllowedAfterHours, STALE_SENDING_MESSAGE, createQueueProcessor }

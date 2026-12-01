@@ -127,7 +127,7 @@ export async function queueWhatsAppMessage(params: { customerId: string; phone: 
   if (error) throw error
 }
 
-export async function queueWhatsAppMessages(params: { customerIds: string[]; customers: Customer[]; message: string; userId: string }): Promise<{ count: number; batchId: string }> {
+export async function queueWhatsAppMessages(params: { customerIds: string[]; customers: Customer[]; message: string; userId: string; media?: { path: string; mimeType: string; fileName: string } | null }): Promise<{ count: number; batchId: string }> {
   const batchId = crypto.randomUUID()
   const rows = params.customers
     .filter(customer => params.customerIds.includes(customer.id) && customer.phone.trim())
@@ -135,6 +135,7 @@ export async function queueWhatsAppMessages(params: { customerIds: string[]; cus
       customer_id: customer.id, phone: customer.phone,
       message: params.message.replace(/\[Nombre\]/g, customer.name.trim().split(/\s+/)[0] || 'cliente'),
       template_type: 'custom', status: 'queued', created_by: params.userId, batch_id: batchId,
+      ...(params.media ? { media_path: params.media.path, media_mime_type: params.media.mimeType, media_file_name: params.media.fileName } : {}),
     }))
   if (rows.length === 0) throw new Error('No hay destinatarios con teléfono en esta selección')
   const { error } = await client().from('whatsapp_messages').insert(rows)

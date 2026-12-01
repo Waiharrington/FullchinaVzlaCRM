@@ -3,11 +3,12 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { createPortal } from 'react-dom'
 import { cancelQueuedWhatsAppMessages, deleteWhatsAppSegment, deleteWhatsAppTemplate, getCustomers, getWhatsAppMessages, getWhatsAppSegments, getWhatsAppTemplates, getActivePromotionsForWhatsApp, queueWhatsAppMessages, saveWhatsAppSegment, saveWhatsAppTemplate, type Customer, type WhatsAppMessage, type WhatsAppSegment, type WhatsAppTemplate, type WhatsAppPromotionOption } from '../lib/dataService'
 import { buildPromotionWhatsAppMessage } from '../lib/promotionMessage'
+import { WHATSAPP_MEDIA_ACCEPT, removeWhatsAppMedia, uploadWhatsAppMedia, validateWhatsAppMedia, whatsappMediaKind } from '../lib/whatsappMedia'
 import { useAuth } from '../context/auth-context'
 import { StyledSelect } from '../components/StyledSelect'
 import { DateField } from '../components/DateField'
 import { dateKeyInTimeZone } from '../lib/money'
-import { MessageSquare, Cake, Bot, Send, Users, CheckCircle2, Clock, Plus, X, Pencil, Trash2, UserRound, ChevronLeft, ChevronRight, CalendarDays, Clock3, Timer, Square, TriangleAlert, Wifi, WifiOff, QrCode, RefreshCw } from 'lucide-react'
+import { MessageSquare, Cake, Bot, Send, Users, CheckCircle2, Clock, Plus, X, Pencil, Trash2, UserRound, ChevronLeft, ChevronRight, CalendarDays, Clock3, Timer, Square, TriangleAlert, Wifi, WifiOff, QrCode, RefreshCw, Paperclip, FileText } from 'lucide-react'
 import './MarketingWhatsApp.css'
 import { useLiveDataRefresh } from '../lib/liveDataRefresh'
 import { supabase } from '../lib/supabase'
@@ -70,6 +71,24 @@ export function MarketingWhatsApp() {
   const [templates, setTemplates] = useState<WhatsAppTemplate[]>([])
   const [promotions, setPromotions] = useState<WhatsAppPromotionOption[]>([])
   const [selectedPromotionId, setSelectedPromotionId] = useState('')
+  const [attachment, setAttachment] = useState<File | null>(null)
+  const [attachmentPreview, setAttachmentPreview] = useState<string | null>(null)
+  const attachmentInputRef = useRef<HTMLInputElement>(null)
+  const attachmentKind = attachment ? whatsappMediaKind(attachment.type) : null
+  const clearAttachment = () => {
+    setAttachment(null)
+    setAttachmentPreview(prev => { if (prev) URL.revokeObjectURL(prev); return null })
+  }
+  const pickAttachment = (file: File | null) => {
+    if (!file) return
+    const problem = validateWhatsAppMedia(file)
+    if (problem) { setSentNotice(problem); return }
+    setAttachmentPreview(prev => {
+      if (prev) URL.revokeObjectURL(prev)
+      return whatsappMediaKind(file.type) === 'document' ? null : URL.createObjectURL(file)
+    })
+    setAttachment(file)
+  }
   const [editingTemplate, setEditingTemplate] = useState<WhatsAppTemplate | null>(null)
   const templateMessageRef = useRef<HTMLTextAreaElement>(null)
   const [selectedSegment, setSelectedSegment] = useState('birthday')
@@ -335,7 +354,17 @@ export function MarketingWhatsApp() {
     }
     setSendingNow(true)
     try {
-      const { count, batchId } = await queueWhatsAppMessages({ customerIds: recipients.map(customer => customer.id), customers, message: customMsg, userId: user.id })
+      // El adjunto se sube recién al confirmar; si la cola falla, se borra.
+      const media = attachment ? await uploadWhatsAppMedia(attachment) : null
+      let queued: { count: number; batchId: string }
+      try {
+        queued = await queueWhatsAppMessages({ customerIds: recipients.map(customer => customer.id), customers, message: customMsg, userId: user.id, media })
+      } catch (queueError) {
+        if (media) await removeWhatsAppMedia(media.path).catch(() => {})
+        throw queueError
+      }
+      const { count, batchId } = queued
+      clearAttachment()
       setActiveBatchId(batchId)
       const sentAt = `${dateKeyInTimeZone()} ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: true })}`
       const newMessages: WhatsAppMessage[] = recipients.map((target, index) => ({ id: `wm-${Date.now()}-${index}`, templateType: audienceMode === 'segment' ? (customSegment?.name ?? selectedSegment) : 'custom', customerName: target.name, phone: target.phone, message: customMsg, sentAt, status: 'queued' }))
@@ -468,6 +497,22 @@ export function MarketingWhatsApp() {
 
             <label className="wa-message-field"><span>Mensaje <small>{customMsg.length} caracteres</small></span><textarea rows={5} value={customMsg} onChange={e => setCustomMsg(e.target.value)} /></label>
 
+            <div className="wa-attachment-field">
+              <span className="wa-attachment-label">Adjunto <small>Foto, video o PDF · máx. 16 MB</small></span>
+              {attachment ? (
+                <div className="wa-attachment-card">
+                  {attachmentPreview && attachmentKind === 'image' && <img src={attachmentPreview} alt="Vista previa del adjunto" />}
+                  {attachmentPreview && attachmentKind === 'video' && <video src={attachmentPreview} muted playsInline controls />}
+                  {attachmentKind === 'document' && <span className="wa-attachment-doc"><FileText size={22} /></span>}
+                  <div className="wa-attachment-info"><strong>{attachment.name}</strong><small>{attachmentKind === 'image' ? 'Foto' : attachmentKind === 'video' ? 'Video' : 'Documento'} · {(attachment.size / (1024 * 1024)).toFixed(1)} MB · el mensaje va como pie</small></div>
+                  <button type="button" className="wa-attachment-remove" onClick={clearAttachment} aria-label="Quitar adjunto"><X size={16} /></button>
+                </div>
+              ) : (
+                <button type="button" className="wa-attachment-add" onClick={() => attachmentInputRef.current?.click()}><Paperclip size={16} /><span>Adjuntar foto, video o PDF</span></button>
+              )}
+              <input ref={attachmentInputRef} type="file" accept={WHATSAPP_MEDIA_ACCEPT} hidden data-testid="wa-attachment-input" onChange={event => { pickAttachment(event.target.files?.[0] ?? null); event.target.value = '' }} />
+            </div>
+
             {hasQueued ? (
               <button type="button" className="wa-stop-button" onClick={handleStopSending} disabled={stopping}><Square size={15} /><span>{stopping ? 'Deteniendo…' : `Detener envío (${queuedCount} en cola)`}</span></button>
             ) : (
@@ -511,6 +556,7 @@ export function MarketingWhatsApp() {
           <div className="wa-segment-form">
             <div className="wa-confirm-body">
               <p>Se enviarán <strong>{confirmCount} mensaje{confirmCount === 1 ? '' : 's'}</strong> con ~10 s de separación entre cada uno (unos {estimatedMinutes(confirmCount)} min en total) desde el WhatsApp de Full China.</p>
+              {attachment && <p className="wa-detail-note">Cada mensaje lleva el adjunto <strong>{attachment.name}</strong>; se sube al confirmar.</p>}
               {(() => {
                 const left = minutesUntilCampaignCutoff()
                 if (left === null) return <p className="wa-detail-note"><strong>Atención:</strong> es horario nocturno y el bot cancelará esta campaña. Envíala después de las 8:00 a. m.</p>

@@ -4,7 +4,7 @@ const http = require('node:http')
 const crypto = require('node:crypto')
 const QRCode = require('qrcode')
 const qrcodeTerminal = require('qrcode-terminal')
-const { Client, LocalAuth } = require('whatsapp-web.js')
+const { Client, LocalAuth, MessageMedia } = require('whatsapp-web.js')
 const { createClient } = require('@supabase/supabase-js')
 const { createQueueProcessor } = require('./queue')
 
@@ -74,11 +74,22 @@ if (process.env.WHATSAPP_QUEUE_AUTOMATIONS === 'true') {
 // masivo por accidente (p. ej. con mensajes viejos pendientes).
 const sendQueueEnabled = process.env.WHATSAPP_SEND_QUEUE === 'true'
 
+// Los adjuntos viven en un bucket privado; el bot los baja con service_role.
+const WHATSAPP_MEDIA_BUCKET = 'fullchina-whatsapp-media'
+async function loadCampaignMedia(message) {
+  const { data, error } = await supabase.storage.from(WHATSAPP_MEDIA_BUCKET).download(message.media_path)
+  if (error || !data) throw new Error(`No se pudo descargar el adjunto: ${error?.message || 'archivo no encontrado'}`)
+  const base64 = Buffer.from(await data.arrayBuffer()).toString('base64')
+  const fileName = message.media_file_name || message.media_path.split('/').pop()
+  return new MessageMedia(message.media_mime_type, base64, fileName)
+}
+
 const processor = createQueueProcessor({
   db: supabase,
   client,
   log: console,
   isEnabled: () => sendQueueEnabled,
+  loadMedia: loadCampaignMedia,
 })
 const processQueue = () => processor.processQueue()
 
