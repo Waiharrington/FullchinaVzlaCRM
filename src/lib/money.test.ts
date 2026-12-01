@@ -23,6 +23,11 @@ describe('cash change', () => {
   it('acepta coma decimal y miles en el monto recibido', () => {
     expect(parseMoneyInput('25,50')).toBe(25.5)
     expect(parseMoneyInput('1.250,50')).toBe(1250.5)
+    expect(parseMoneyInput('1,250.50')).toBe(1250.5)
+    expect(parseMoneyInput('25.50')).toBe(25.5)
+    expect(parseMoneyInput('1.250.000')).toBe(1250000)
+    expect(parseMoneyInput('Bs. 12.345,67')).toBe(12345.67)
+    expect(parseMoneyInput('abc')).toBe(0)
   })
 })
 

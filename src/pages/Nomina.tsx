@@ -6,7 +6,7 @@ import {
   getPayrollPayments, createPayrollPayment, getPayrollAdjustments, createPayrollAdjustment, getFinancialAccounts, getDeliveryAssignments,
   type Employee, type PayrollPeriod, type PayrollEntry, type Advance, type ProductionBonusRecord, type PayrollPayment, type PayrollAdjustment, type FinancialAccount, type DeliveryAssignment,
 } from '../lib/dataService'
-import { formatUsd, formatVes, dateKeyInTimeZone } from '../lib/money'
+import { formatUsd, formatVes, dateKeyInTimeZone, parseMoneyInput } from '../lib/money'
 import { calculateMobilePaymentFee } from '../lib/paymentFees'
 import { useRates } from '../context/rates-context'
 import { PageSkeleton } from '../components/PageSkeleton'
@@ -184,8 +184,8 @@ export function Nomina() {
   const selectedAdvanceAccount = activeAccounts.find((account) => account.id === advAccount)
   const selectedPayAccount = accounts.find((account) => account.id === payAccount)
   const pendingPayUsd = Math.max(0, payrollBalanceByEmployee.get(payEmp) ?? 0)
-  const effectivePayRate = parseFloat(payRate.replace(',', '.')) || bcvRate || 0
-  const payAmountNumber = parseFloat(payAmt.replace(',', '.')) || 0
+  const effectivePayRate = parseMoneyInput(payRate) || bcvRate || 0
+  const payAmountNumber = parseMoneyInput(payAmt) || 0
   const suggestedPayFee = calculateMobilePaymentFee(payAmountNumber)
   const payAmountReference = selectedPayAccount?.currency === 'VES'
     ? effectivePayRate > 0 ? formatUsd(payAmountNumber / effectivePayRate) : null
@@ -210,10 +210,10 @@ export function Nomina() {
     e.preventDefault(); if (!payEmp || !payAmt) return
     const account = accounts.find((item) => item.id === payAccount)
     if (!account) { setError('Selecciona la cuenta desde la que saldrá el pago'); return }
-    const rate = account.currency === 'VES' ? (parseFloat(payRate.replace(',', '.')) || bcvRate || 0) : 1
-    const amount = parseFloat(payAmt.replace(',', '.')) || 0
+    const rate = account.currency === 'VES' ? (parseMoneyInput(payRate) || bcvRate || 0) : 1
+    const amount = parseMoneyInput(payAmt) || 0
     if (account.currency === 'VES' && rate <= 0) { setError('Indica la tasa BCV para registrar el pago en bolívares'); return }
-    const feeAmount = payMobile && account.currency === 'VES' && account.accountType !== 'cash' ? (payFeeEdited ? parseFloat(payFeeAmount.replace(',', '.')) || 0 : suggestedPayFee) : 0
+    const feeAmount = payMobile && account.currency === 'VES' && account.accountType !== 'cash' ? (payFeeEdited ? parseMoneyInput(payFeeAmount) || 0 : suggestedPayFee) : 0
     if (amount + feeAmount > account.currentBalance + 0.01) { setError(`La cuenta seleccionada solo tiene ${account.currency === 'VES' ? formatVes(account.currentBalance) : formatUsd(account.currentBalance)} disponible (incluyendo comisión)`); return }
     const usdAmount = account.currency === 'VES' ? amount / rate : amount
     const balance = payrollBalanceByEmployee.get(payEmp) ?? 0
@@ -389,11 +389,11 @@ export function Nomina() {
             <div className="nom-field"><label>Empleado *</label><StyledSelect value={payEmp} onChange={(e) => setPayEmp(e.target.value)} required><option value="">Seleccionar...</option>{activeEmployees.map((e) => <option key={e.id} value={e.id}>{e.fullName} — {e.position || 'Empleado'}</option>)}</StyledSelect></div>
             <p className="nom-history-note">Saldo pendiente: {formatUsd(Math.max(0, payrollBalanceByEmployee.get(payEmp) ?? 0))}. Puedes registrar un abono y el resto seguirá pendiente.</p>
             <div className="nom-row2">
-              <div className="nom-field"><label>Monto {selectedPayAccount?.currency === 'VES' ? '(Bs)' : '($)'} *</label><NumberStepper step={0.01} min={0.01} value={payAmt} onChange={(v) => setPayAmt(v)} required /><button type="button" className="nom-payment-fill" onClick={fillPayrollRemainder} disabled={!payEmp || !selectedPayAccount || (selectedPayAccount.currency === 'VES' && effectivePayRate <= 0)}>Poner resto</button>{payAmountReference && <small className="nom-payment-reference">Equivale a {payAmountReference} {selectedPayAccount?.currency === 'VES' ? 'al BCV indicado' : 'al BCV de hoy'}</small>}</div>
+              <div className="nom-field"><label>Monto {selectedPayAccount?.currency === 'VES' ? '(Bs)' : '($)'} *</label><NumberStepper allowComma placeholder="Ej. 1.250,50" value={payAmt} onChange={(v) => setPayAmt(v)} required /><button type="button" className="nom-payment-fill" onClick={fillPayrollRemainder} disabled={!payEmp || !selectedPayAccount || (selectedPayAccount.currency === 'VES' && effectivePayRate <= 0)}>Poner resto</button>{payAmountReference && <small className="nom-payment-reference">Equivale a {payAmountReference} {selectedPayAccount?.currency === 'VES' ? 'al BCV indicado' : 'al BCV de hoy'}</small>}</div>
               <div className="nom-field"><label>Cuenta de salida *</label><StyledSelect value={payAccount} onChange={(e) => { const account = accounts.find((item) => item.id === e.target.value); setPayAccount(e.target.value); setPayRate(account?.currency === 'VES' ? String(bcvRate || '') : ''); setPayMobile(account?.currency === 'VES' && account.accountType !== 'cash'); setPayFeeEdited(false); setPayFeeAmount('') }} required><option value="">Seleccionar cuenta...</option>{accounts.filter((item) => item.isActive && ['USD', 'VES'].includes(item.currency)).map((account) => <option key={account.id} value={account.id}>{account.name} · {account.currency === 'VES' ? 'Bs' : 'USD'}</option>)}</StyledSelect></div>
             </div>
-            {selectedPayAccount?.currency === 'VES' && selectedPayAccount.accountType !== 'cash' && <div className="nom-field"><label className="nom-check"><input type="checkbox" checked={payMobile} onChange={(e) => { setPayMobile(e.target.checked); setPayFeeEdited(false); setPayFeeAmount('') }} /> Pago móvil · comisión bancaria</label>{payMobile && <><label>Comisión (Bs)</label><input type="number" min="0" step="any" value={payFeeEdited ? payFeeAmount : String(suggestedPayFee)} onChange={(e) => { setPayFeeAmount(e.target.value); setPayFeeEdited(true) }} /><small className="nom-field-help">Calculada al 0,3%, mínimo Bs. 14. Puedes modificarla.</small></>}</div>}
-            {selectedPayAccount?.currency === 'VES' && <div className="nom-field"><label>Tasa BCV *</label><input type="number" inputMode="decimal" min="0" step="any" value={payRate} onChange={(event) => setPayRate(event.target.value)} required /><small className="nom-field-help">Tasa del día: {bcvRate ? formatVes(bcvRate) : 'no disponible'}</small></div>}
+            {selectedPayAccount?.currency === 'VES' && selectedPayAccount.accountType !== 'cash' && <div className="nom-field"><label className="nom-check"><input type="checkbox" checked={payMobile} onChange={(e) => { setPayMobile(e.target.checked); setPayFeeEdited(false); setPayFeeAmount('') }} /> Pago móvil · comisión bancaria</label>{payMobile && <><label>Comisión (Bs)</label><input type="text" inputMode="decimal" value={payFeeEdited ? payFeeAmount : String(suggestedPayFee)} onChange={(e) => { setPayFeeAmount(e.target.value); setPayFeeEdited(true) }} /><small className="nom-field-help">Calculada al 0,3%, mínimo Bs. 14. Puedes modificarla.</small></>}</div>}
+            {selectedPayAccount?.currency === 'VES' && <div className="nom-field"><label>Tasa BCV *</label><input type="text" inputMode="decimal" value={payRate} onChange={(event) => setPayRate(event.target.value)} required /><small className="nom-field-help">Tasa del día: {bcvRate ? formatVes(bcvRate) : 'no disponible'}</small></div>}
             <div className="nom-row2">
               <div className="nom-field"><label>Referencia</label><input value={payRef} onChange={(e) => setPayRef(e.target.value)} /></div>
               <div className="nom-field"><label>Notas</label><input value={payNotes} onChange={(e) => setPayNotes(e.target.value)} /></div>

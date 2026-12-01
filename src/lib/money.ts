@@ -12,8 +12,24 @@ export function formatVes(value: number) {
   })}`
 }
 
+/**
+ * Convierte lo que escribe el usuario en un monto. Acepta coma o punto como
+ * decimal ("25,50", "25.50") y separadores de miles ("1.250,50", "1,250.50",
+ * "1.250.000"). Si hay ambos signos, el último es el decimal.
+ */
 export function parseMoneyInput(value: string): number {
-  const normalized = value.trim().replace(/\s/g, '').replace(/\.(?=.*[,])/g, '').replace(',', '.')
+  let normalized = value.trim().replace(/\s/g, '').replace(/[$]|bs\.?/gi, '')
+  const lastComma = normalized.lastIndexOf(',')
+  const lastDot = normalized.lastIndexOf('.')
+  if (lastComma >= 0 && lastDot >= 0) {
+    const decimal = lastComma > lastDot ? ',' : '.'
+    const thousands = decimal === ',' ? '.' : ','
+    normalized = normalized.split(thousands).join('').replace(decimal, '.')
+  } else if (lastComma >= 0) {
+    normalized = (normalized.match(/,/g)?.length ?? 0) > 1 ? normalized.replace(/,/g, '') : normalized.replace(',', '.')
+  } else if ((normalized.match(/\./g)?.length ?? 0) > 1) {
+    normalized = normalized.replace(/\./g, '')
+  }
   const amount = Number(normalized)
   return Number.isFinite(amount) ? amount : 0
 }
