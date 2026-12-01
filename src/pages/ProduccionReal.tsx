@@ -16,6 +16,7 @@ import Toast from '../components/Toast'
 import { EmptyState } from '../components/EmptyState'
 import { dateKeyInTimeZone, formatUsd } from '../lib/money'
 import { normalizeForSearch } from '../lib/textFormat'
+import { resolveProductionOutput } from '../lib/productionOutput'
 import {
   Flame, Plus, CheckCircle2, AlertTriangle, Loader2, Package, DollarSign, X,
   Search, Building2, Truck, Scale, User, Info, CircleHelp,
@@ -155,6 +156,12 @@ export function ProduccionReal() {
   }, [rawIngredientsList, rawIngredientId])
 
   const availableStock = selectedRawIngredient?.currentStock ?? 0
+
+  // Ingrediente del Food Truck que recibe las porciones del lote
+  const outputTarget = useMemo(() => {
+    const recipeName = portionRecipes.find(r => r.id === selectedPortionRecipeId)?.name ?? null
+    return resolveProductionOutput(proteinType, recipeName)
+  }, [proteinType, portionRecipes, selectedPortionRecipeId])
 
   // Quick Preset switcher
   const handleSelectProtein = (type: ProteinType) => {
@@ -311,14 +318,8 @@ export function ProduccionReal() {
 
       const operatorObj = employees.find(e => e.id === operatorId)
       const opName = operatorObj ? operatorObj.fullName : (user?.email ? user.email.split('@')[0] : 'Operador')
-      const outputName = proteinType === 'cerdo'
-        ? 'chuleta'
-        : proteinType === 'pollo'
-          ? 'pollo'
-          : proteinType === 'carne'
-            ? 'carne'
-            : null
-      const outputLabel = proteinType === 'cerdo' ? 'Chuleta' : proteinType === 'carne' ? 'Carne' : 'Pollo'
+      const outputName = outputTarget?.name ?? null
+      const outputLabel = outputTarget?.label ?? ''
       const outputIngredient = outputName
         ? operationalIngredients.find(i =>
             normalizeForSearch(i.name) === outputName && normalizeForSearch(i.unitSymbol) === 'und'
@@ -827,10 +828,10 @@ export function ProduccionReal() {
                   <span style={{ color: '#f87171', marginLeft: '6px' }}>(¡Atención: Stock insuficiente!)</span>
                 )}
               </div>
-              {(proteinType === 'pollo' || proteinType === 'cerdo' || proteinType === 'carne') && (
+              {outputTarget && (
                 <div className="prod-stock-available-badge">
                   <Package size={13} />
-                  <span>Las porciones producidas se sumarán al inventario del Food Truck como <strong>{proteinType === 'cerdo' ? 'Chuleta' : proteinType === 'carne' ? 'Carne' : 'Pollo'}</strong>.</span>
+                  <span>Las porciones producidas se sumarán al inventario del Food Truck como <strong>{outputTarget.label}</strong>.</span>
                 </div>
               )}
             </div>
