@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom'
 import { createPortal } from 'react-dom'
 import { useAuth } from '../context/auth-context'
 import { useRates } from '../context/rates-context'
+import { readableTextOn } from '../lib/colorContrast'
 import { MoneyWithBcv } from '../components/MoneyWithBcv'
 import { StyledSelect } from '../components/StyledSelect'
 import { formatProductTitle, normalizeForSearch } from '../lib/textFormat'
@@ -503,7 +504,7 @@ export function Clientes() {
         <div className="profile-hero-v2" style={{ '--hero-accent': selectedClient.avatarBg } as CSSProperties}>
           <div className="hero-v2-top">
             <div className="hero-left-info">
-              <div className="hero-v2-avatar" style={{ background: `linear-gradient(135deg, ${selectedClient.avatarBg}, ${selectedClient.avatarBg}99)` }}>
+              <div className="hero-v2-avatar" style={{ background: `linear-gradient(135deg, ${selectedClient.avatarBg}, ${selectedClient.avatarBg}99)`, '--avatar-ink': readableTextOn(selectedClient.avatarBg) } as CSSProperties}>
                 {selectedClient.initials}
               </div>
               <div className="hero-text-details">
@@ -979,7 +980,7 @@ export function Clientes() {
                     <tr key={row.id} className="clickable-row" onClick={() => openClientProfile(row)}>
                       <td data-label="Cliente">
                         <div className="client-cell-wrap">
-                          <span className="client-avatar-badge" style={{ backgroundColor: row.avatarBg }}>
+                          <span className="client-avatar-badge" style={{ backgroundColor: row.avatarBg, '--avatar-ink': readableTextOn(row.avatarBg) } as CSSProperties}>
                             {row.initials}
                           </span>
                           <span className="client-name-text">{row.name}</span>

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
 import {
   Building2,
@@ -22,6 +22,7 @@ import {
   X,
 } from 'lucide-react'
 import Toast from '../components/Toast'
+import { readableTextOn } from '../lib/colorContrast'
 import { MoneyWithBcv } from '../components/MoneyWithBcv'
 import { StyledSelect } from '../components/StyledSelect'
 import { PageSkeleton } from '../components/PageSkeleton'
@@ -609,7 +610,7 @@ export function Proveedores() {
                         <div className="prv-supplier-cell">
                           <span
                             className="prv-cell-avatar"
-                            style={{ background: getAvatarBg(supplier.name) }}
+                            style={{ background: getAvatarBg(supplier.name), '--avatar-ink': readableTextOn(getAvatarBg(supplier.name)) } as CSSProperties}
                           >
                             {supplier.name.slice(0, 2).toUpperCase()}
                           </span>

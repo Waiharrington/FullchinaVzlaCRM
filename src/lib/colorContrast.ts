@@ -54,3 +54,17 @@ export function contrastRatio(text: string | Rgba, background: string | Rgba): n
 
 /** Mínimo WCAG AA para texto normal. */
 export const MIN_TEXT_CONTRAST = 4.5
+
+/**
+ * Elige tinta o blanco, el que mejor se lea sobre `background`. Acepta un
+ * color o un degradado: con varios colores gana el que tenga el peor caso
+ * (menor contraste) más alto.
+ */
+export function readableTextOn(background: string, dark = '#17100E', light = '#FFFFFF'): string {
+  const colors = (background.match(/#[0-9a-f]{3,8}\b|rgba?\([^)]+\)/gi) ?? [background])
+    .map(parseColor)
+    .filter((color): color is Rgba => color !== null)
+  if (colors.length === 0) return light
+  const worst = (text: string) => Math.min(...colors.map(color => contrastRatio(text, color)))
+  return worst(dark) >= worst(light) ? dark : light
+}

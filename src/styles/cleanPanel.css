@@ -752,3 +752,69 @@ html body .app-main:not(#_):not(#__):not(#___) .fc-select-trigger:not(.active):n
 html body .app-main:not(#_):not(#__):not(#___) .fc-select-trigger:not(.active):not(.selected):not([aria-pressed='true']):not([aria-selected='true']):not([aria-current]):where(:not(:is([role="dialog"], [role="alertdialog"], [aria-modal="true"], [class*="overlay"]:not(html, body, .app-main), .management-workspace--customer-profile, .new-credit-form, .gst-help-popover), :is([role="dialog"], [role="alertdialog"], [aria-modal="true"], [class*="overlay"]:not(html, body, .app-main), .management-workspace--customer-profile, .new-credit-form, .gst-help-popover) *)) { color: #fff !important; }
 html body .app-main:not(#_):not(#__):not(#___) .fc-select-trigger:not(.active):not(.selected):not([aria-pressed='true']):not([aria-selected='true']):not([aria-current]) > span:where(:not(:is([role="dialog"], [role="alertdialog"], [aria-modal="true"], [class*="overlay"]:not(html, body, .app-main), .management-workspace--customer-profile, .new-credit-form, .gst-help-popover), :is([role="dialog"], [role="alertdialog"], [aria-modal="true"], [class*="overlay"]:not(html, body, .app-main), .management-workspace--customer-profile, .new-credit-form, .gst-help-popover) *)) { color: #fff !important; }
 html body .app-main:not(#_):not(#__):not(#___) .kpi-card-button:not(.active):not(.selected):not([aria-pressed='true']):not([aria-selected='true']):not([aria-current]):where(:not(:is([role="dialog"], [role="alertdialog"], [aria-modal="true"], [class*="overlay"]:not(html, body, .app-main), .management-workspace--customer-profile, .new-credit-form, .gst-help-popover), :is([role="dialog"], [role="alertdialog"], [aria-modal="true"], [class*="overlay"]:not(html, body, .app-main), .management-workspace--customer-profile, .new-credit-form, .gst-help-popover) *)), html body .app-main:not(#_):not(#__):not(#___) .pedir-task-card:not(.active):not(.selected):not([aria-pressed='true']):not([aria-selected='true']):not([aria-current]):where(:not(:is([role="dialog"], [role="alertdialog"], [aria-modal="true"], [class*="overlay"]:not(html, body, .app-main), .management-workspace--customer-profile, .new-credit-form, .gst-help-popover), :is([role="dialog"], [role="alertdialog"], [aria-modal="true"], [class*="overlay"]:not(html, body, .app-main), .management-workspace--customer-profile, .new-credit-form, .gst-help-popover) *)), html body .app-main:not(#_):not(#__):not(#___) .alm-moves .alm-move:not(.active):not(.selected):not([aria-pressed='true']):not([aria-selected='true']):not([aria-current]):where(:not(:is([role="dialog"], [role="alertdialog"], [aria-modal="true"], [class*="overlay"]:not(html, body, .app-main), .management-workspace--customer-profile, .new-credit-form, .gst-help-popover), :is([role="dialog"], [role="alertdialog"], [aria-modal="true"], [class*="overlay"]:not(html, body, .app-main), .management-workspace--customer-profile, .new-credit-form, .gst-help-popover) *)), html body .app-main:not(#_):not(#__):not(#___) .alm-summary button:not(.active):not(.selected):not([aria-pressed='true']):not([aria-selected='true']):not([aria-current]):where(:not(:is([role="dialog"], [role="alertdialog"], [aria-modal="true"], [class*="overlay"]:not(html, body, .app-main), .management-workspace--customer-profile, .new-credit-form, .gst-help-popover), :is([role="dialog"], [role="alertdialog"], [aria-modal="true"], [class*="overlay"]:not(html, body, .app-main), .management-workspace--customer-profile, .new-credit-form, .gst-help-popover) *)), html body .app-main:not(#_):not(#__):not(#___) .rec-card:not(.active):not(.selected):not([aria-pressed='true']):not([aria-selected='true']):not([aria-current]):where(:not(:is([role="dialog"], [role="alertdialog"], [aria-modal="true"], [class*="overlay"]:not(html, body, .app-main), .management-workspace--customer-profile, .new-credit-form, .gst-help-popover), :is([role="dialog"], [role="alertdialog"], [aria-modal="true"], [class*="overlay"]:not(html, body, .app-main), .management-workspace--customer-profile, .new-credit-form, .gst-help-popover) *)), html body .app-main:not(#_):not(#__):not(#___) .fidel-row:not(.active):not(.selected):not([aria-pressed='true']):not([aria-selected='true']):not([aria-current]):where(:not(:is([role="dialog"], [role="alertdialog"], [aria-modal="true"], [class*="overlay"]:not(html, body, .app-main), .management-workspace--customer-profile, .new-credit-form, .gst-help-popover), :is([role="dialog"], [role="alertdialog"], [aria-modal="true"], [class*="overlay"]:not(html, body, .app-main), .management-workspace--customer-profile, .new-credit-form, .gst-help-popover) *)), html body .app-main:not(#_):not(#__):not(#___) .wa-metric:not(.active):not(.selected):not([aria-pressed='true']):not([aria-selected='true']):not([aria-current]):where(:not(:is([role="dialog"], [role="alertdialog"], [aria-modal="true"], [class*="overlay"]:not(html, body, .app-main), .management-workspace--customer-profile, .new-credit-form, .gst-help-popover), :is([role="dialog"], [role="alertdialog"], [aria-modal="true"], [class*="overlay"]:not(html, body, .app-main), .management-workspace--customer-profile, .new-credit-form, .gst-help-popover) *)), html body .app-main:not(#_):not(#__):not(#___) .db-payment-receivables:not(.active):not(.selected):not([aria-pressed='true']):not([aria-selected='true']):not([aria-current]):where(:not(:is([role="dialog"], [role="alertdialog"], [aria-modal="true"], [class*="overlay"]:not(html, body, .app-main), .management-workspace--customer-profile, .new-credit-form, .gst-help-popover), :is([role="dialog"], [role="alertdialog"], [aria-modal="true"], [class*="overlay"]:not(html, body, .app-main), .management-workspace--customer-profile, .new-credit-form, .gst-help-popover) *)) { border: 1px solid #6E4E42 !important; }
+
+/* Comanda con retraso: la tarjeta oscura del tema limpio con aro rojo
+   (la regla de ComandasV2 dejaba el fondo crema bajo texto blanco). */
+html body .admin-app .comandas-page .comanda-card-item.has-retraso { background: #2A1412; box-shadow: 0 0 0 3px #D9141E, 0 16px 24px -18px #000; }
+
+/* ------------------------------------------------------------------------
+ * Contraste (2026-12-01): textos que el tema limpio pasó a claro u oscuro
+ * sin cambiar el fondo que tenían debajo. Regla: fondo oscuro → texto
+ * claro; fondo claro (crema, amarillo, beige) → texto tinta.
+ * Encontrados con un escaneo de contraste en todas las rutas (390 y 1280 px).
+ * ------------------------------------------------------------------------ */
+
+/* Comandas: platos y botón de reimprimir sobre la tarjeta oscura. */
+html body .admin-app.admin-app .comandas-page .comanda-card-item .item-name-text { color: #F3E9E2; }
+html body .admin-app.admin-app .comandas-page .comanda-card-item .item-qty-text { color: #fff; }
+html body .admin-app.admin-app .comandas-page .comanda-card-item .quick-print-btn { color: #FFB3B5; }
+html body .admin-app.admin-app .comandas-page .comanda-card-item .quick-print-btn:hover { color: #fff; }
+html body .admin-app.admin-app .comandas-page .order-type-tag { color: #FFB3B5; background: rgba(217, 20, 30, .2); }
+
+/* Barra lateral: "7 módulos" casi no se veía sobre el rojo oscuro. */
+html body .admin-app .sidebar-group-copy small { color: #A39CA0; }
+
+/* Inicio: etiqueta y bolívares de la tarjeta roja de ventas. */
+html body .admin-app.admin-app .kpi-card.red :is(.kpi-label, .money-ves) { color: rgba(255, 255, 255, .86); }
+
+/* Tarjetas rojas de resumen: el amarillo sobre rojo no llegaba a 3:1. */
+html body .admin-app.admin-app .app-main .prod-stat-card.red .prod-stat-val { color: #FFE27A; }
+html body .admin-app.admin-app .fin-page .fin-kpi.red :is(.fin-kpi-val, .fin-kpi-value) { color: #FFE27A; }
+html body .admin-app.admin-app .almacen-page :is(.almacen-stat, .almacen-kpi).red strong { color: #FFE27A; }
+
+/* Finanzas: cajas amarillas y pastillas beige → texto tinta. */
+html body .admin-app.admin-app .fin-page .fin-week-title, html body .admin-app.admin-app .fin-page .fin-week-title :is(span, strong, small) { color: #17100E; }
+html body .admin-app.admin-app .fin-page .fin-daily-mobile-select > span { color: #17100E; }
+html body .admin-app.admin-app .fin-page .fin-daily-mobile-card.selected .fin-daily-mobile-select > span { color: #fff; }
+html body .admin-app.admin-app .fin-page .fin-pay-pct { color: #17100E; }
+html body .admin-app.admin-app .fin-page .fin-op-pill { color: #17100E; }
+html body .admin-app.admin-app .fin-page .fin-op-amount small.fin-neutral { color: #E8B96A !important; }
+html body .admin-app.admin-app .fin-page .fin-history-amount.transfer { color: #FFC21A; }
+html body .admin-app.admin-app .fin-page .fin-history-total:is(:last-child, .balance) :is(span, strong) { color: #17100E; }
+
+/* Avatares de colores vivos (amarillo, naranja): iniciales en tinta. */
+/* Avatares de colores (rojo, amarillo, naranja…): el componente calcula si
+   las iniciales van en tinta o en blanco y lo pasa en --avatar-ink. */
+html body .app-main:not(#_):not(#__):not(#___):not(#____) :is(.client-avatar-badge, .prv-cell-avatar, .hero-v2-avatar)[style*='--avatar-ink'] { color: var(--avatar-ink) !important; text-shadow: none !important; }
+
+/* Montos en bolívares y detalles grises sobre ventanas claras. */
+html body :is([role="dialog"], [aria-modal="true"], [class*="modal"], [class*="overlay"]) .money-with-bcv .money-ves { color: #6B5B55; }
+html body .admin-app .management-workspace--customer-profile .credit-val-big .money-ves { color: #6B5B55; }
+
+/* WhatsApp: etiqueta del adjunto sobre el formulario oscuro. */
+html body .admin-app.admin-app .whatsapp-page .wa-attachment-label { color: #fff; }
+html body .admin-app.admin-app .whatsapp-page .wa-attachment-label small { color: #B9A69C !important; }
+
+/* Cocina: la etiqueta "EN VIVO" queda fija, sin resplandor ni parpadeo. */
+html body .admin-app .kds-page .kds-live-badge { animation: none !important; box-shadow: none !important; }
+html body .admin-app .kds-page .kds-live-dot { animation: none !important; }
+
+/* Finanzas: "Total del período" como tarjeta oscura con borde amarillo
+   (la caja amarilla completa era demasiado fuerte). */
+html body .admin-app.admin-app .fin-page .fin-daily-mobile-month { color: #fff; background: #241C1A; border: 2px solid #FFC21A; box-shadow: none; }
+html body .admin-app.admin-app .fin-page .fin-daily-mobile-month > strong { color: #FFC21A; }
+html body .admin-app.admin-app .fin-page .fin-daily-mobile-month > div { background: rgba(255, 255, 255, .05); }
+html body .admin-app.admin-app .fin-page .fin-daily-mobile-month :is(span, small, h3, h4) { color: #B9A69C; }
+html body .admin-app.admin-app .fin-page .fin-daily-mobile-month b:is(.sales, .positive) { color: #5DE08F; }
+html body .admin-app.admin-app .fin-page .fin-daily-mobile-month b:is(.outflow, .negative) { color: #FF8A8D; }
+html body .admin-app.admin-app .fin-page .fin-daily-mobile-month b:not(.sales, .positive, .outflow, .negative) { color: #fff; }

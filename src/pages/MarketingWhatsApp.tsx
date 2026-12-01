@@ -401,9 +401,6 @@ export function MarketingWhatsApp() {
           <p className="page-subtitle">Mensajes y campañas para clientes.</p>
         </div>
         <span className="wa-art" aria-hidden="true"><img src="/optimized/pedir-v2/platos/719e1857.webp" alt="" /><img src="/optimized/pedir-v2/caja.webp" alt="" /></span>
-        <div className="wa-header-actions">
-          <span className={`wa-provider-state ${user?.role === 'owner' ? (botIsConnected ? 'wa-provider-state--connected' : 'wa-provider-state--disconnected') : ''}`}><span /> {user?.role === 'owner' ? `${botStatusLabel}${hasQueued ? ` · ${queuedCount} en cola` : ''}` : hasQueued ? `Enviando: ${queuedCount} en cola` : 'Envío por el WhatsApp de Full China'}</span>
-        </div>
       </header>
 
       {user?.role === 'owner' && <section className={`wa-bot-connection ${botIsConnected ? 'wa-bot-connection--connected' : 'wa-bot-connection--disconnected'}`} aria-label="Conexión del bot de WhatsApp">

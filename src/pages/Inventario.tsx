@@ -1311,7 +1311,7 @@ export function Inventario() {
                         <div>
                           <div className="inv-alert-name" style={{ fontSize: '0.9375rem', fontWeight: 600 }}>{ing.name}</div>
                           <div className="inv-alert-detail" style={{ color: 'var(--text-muted)', fontSize: '0.75rem' }}>
-                            Disponible: <strong style={{ color: status === 'critical' ? '#ff4d3d' : '#f59e0b' }}>{ing.currentStock} {ing.unitSymbol}</strong>
+                            Disponible: <strong style={{ color: status === 'critical' ? '#C10F19' : '#9A4A00' }}>{ing.currentStock} {ing.unitSymbol}</strong>
                           </div>
                         </div>
                       </div>
