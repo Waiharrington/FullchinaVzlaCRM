@@ -32,7 +32,6 @@ export const SKELETON_SCREENS = {
   inicio: { title: 'Inicio', blocks: [{ type: 'banner' }, { type: 'week' }, { type: 'tickets' }, { type: 'tiles', count: 6 }, { type: 'chart' }] },
   caja: { title: 'Nueva venta', art: BOX, blocks: [{ type: 'tabs', count: 6 }, { type: 'search', filters: 1 }, { type: 'photos', count: 8 }] },
   comandas: { title: 'Comandas', art: WOK, blocks: [{ type: 'search', filters: 3 }, { type: 'kanban', columns: 4 }] },
-  cocina: { title: 'Cocina', art: WOK, blocks: [{ type: 'kanban', columns: 3 }] },
   menu: { title: 'Menú', art: dish('6472a0b8'), blocks: [{ type: 'stats', count: 4 }, { type: 'search', filters: 2 }, { type: 'photos', count: 8 }] },
   'menu-semanal': { title: 'Menú semanal', art: dish('a6d1d84a'), blocks: [{ type: 'tabs', count: 7 }, { type: 'photos', count: 4 }] },
   'pagina-pedir': { title: 'Página de pedir', art: dish('41db2c04'), blocks: [{ type: 'tabs', count: 4 }, { type: 'cards', count: 4, shape: 'task' }] },

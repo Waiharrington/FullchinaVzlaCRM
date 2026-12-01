@@ -23,7 +23,6 @@ const Caja = lazy(() => import('./pages/Caja').then(module => ({ default: module
 const CajaOperativa = lazy(() => import('./pages/CajaOperativa').then(module => ({ default: module.CajaOperativa })))
 const Comandas = lazy(() => import('./pages/Comandas').then(module => ({ default: module.Comandas })))
 const Mesas = lazy(() => import('./pages/Mesas').then(module => ({ default: module.Mesas })))
-const Cocina = lazy(() => import('./pages/Cocina').then(module => ({ default: module.Cocina })))
 const Clientes = lazy(() => import('./pages/Clientes').then(module => ({ default: module.Clientes })))
 const Proveedores = lazy(() => import('./pages/Proveedores').then(module => ({ default: module.Proveedores })))
 const Inventario = lazy(() => import('./pages/Inventario').then(module => ({ default: module.Inventario })))
@@ -134,7 +133,7 @@ function AdminRoutes() {
             <Route path="/mesas" element={forModule('/mesas', <Mesas />)} />
             <Route path="/caja-operativa" element={forModule('/caja-operativa', <CajaOperativa />)} />
             <Route path="/comandas" element={forModule('/comandas', <Comandas />)} />
-            <Route path="/cocina" element={forModule('/cocina', <Cocina />, ['owner', 'manager'])} />
+            <Route path="/cocina" element={<Navigate to="/comandas" replace />} />
             <Route path="/clientes" element={forModule('/clientes', <Clientes />)} />
             <Route path="/proveedores" element={forModule('/proveedores', <Proveedores />, ['owner', 'manager'])} />
             <Route path="/almacen" element={forModule('/almacen', <Almacen />)} />

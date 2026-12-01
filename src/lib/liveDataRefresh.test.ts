@@ -8,7 +8,7 @@ afterEach(() => vi.useRealTimers())
 describe('module change subscriptions', () => {
   it('has scoped table dependencies for every administrative module and alias', () => {
     const expectedModules = [
-      'dashboard', 'caja', 'caja-operativa', 'comandas', 'mesas', 'cocina', 'clientes',
+      'dashboard', 'caja', 'caja-operativa', 'comandas', 'mesas', 'clientes',
       'proveedores', 'almacen', 'inventario', 'produccion', 'recetas', 'menu', 'menu-semanal',
       'compras', 'gastos', 'finanzas', 'equipo', 'fidelizacion', 'marketing', 'nomina',
       'creditos', 'auditoria', 'mas', 'promociones', 'reportes', 'delivery-settings',
@@ -20,8 +20,8 @@ describe('module change subscriptions', () => {
   })
 
   it('refreshes a matching module but ignores unrelated data changes', () => {
-    expect(moduleUsesTable('cocina', 'orders')).toBe(true)
-    expect(moduleUsesTable('cocina', 'expenses')).toBe(false)
+    expect(moduleUsesTable('comandas', 'orders')).toBe(true)
+    expect(moduleUsesTable('comandas', 'expenses')).toBe(false)
     expect(moduleUsesTable('reportes', 'payroll_payments')).toBe(true)
     expect(moduleUsesTable('unknown-future-module', 'any_table')).toBe(true)
   })
@@ -29,7 +29,7 @@ describe('module change subscriptions', () => {
   it('debounces related changes and refreshes only the mounted module', () => {
     vi.useFakeTimers()
     const refresh = vi.fn()
-    renderHook(() => useLiveDataRefresh('cocina', refresh))
+    renderHook(() => useLiveDataRefresh('comandas', refresh))
 
     act(() => {
       publishDataChange('expenses')
@@ -46,7 +46,7 @@ describe('module change subscriptions', () => {
     const originalVisibility = Object.getOwnPropertyDescriptor(document, 'visibilityState')
     Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'hidden' })
     const refresh = vi.fn()
-    const { unmount } = renderHook(() => useLiveDataRefresh('cocina', refresh))
+    const { unmount } = renderHook(() => useLiveDataRefresh('comandas', refresh))
 
     act(() => { publishDataChange('orders') })
     act(() => { vi.advanceTimersByTime(200) })

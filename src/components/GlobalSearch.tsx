@@ -89,7 +89,6 @@ const MODULE_ICONS: Record<string, typeof Home> = {
   '/equipo': Users,
   '/reportes': BarChart3,
   '/mas': Settings,
-  '/cocina': UtensilsCrossed,
   '/auditoria': Activity,
 }
 
@@ -106,7 +105,6 @@ interface SearchableModule {
 
 const SEARCH_ONLY_MODULES: SearchableModule[] = [
   { path: '/menu-semanal', label: 'Menú semanal', icon: Utensils, roles: ['owner', 'manager'], group: 'Operación', keywords: ['planificación', 'semana', 'platos de la semana'] },
-  { path: '/cocina', label: 'Cocina', icon: UtensilsCrossed, roles: ['owner', 'manager'], group: 'Operación', keywords: ['preparación', 'pedidos en cocina'] },
 ]
 
 const SEARCHABLE_MODULES: SearchableModule[] = [...allNavItems, ...SEARCH_ONLY_MODULES]

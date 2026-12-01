@@ -9,7 +9,6 @@ export const MODULE_TABLES: Record<string, readonly string[]> = {
   'caja-operativa': ['cash_sessions', 'cash_movements', 'daily_closes', 'daily_close_financials', 'payments', 'orders', 'order_items', 'order_item_modifiers', 'modifiers', 'modifier_options', 'sellable_products', 'customers', 'financial_accounts'],
   comandas: ['orders', 'order_items', 'order_item_modifiers', 'modifiers', 'modifier_options', 'sellable_products', 'payments', 'web_order_requests', 'web_order_items', 'order_event_logs', 'profiles', 'customers', 'cash_sessions', 'cash_movements'],
   mesas: ['floor_tables', 'orders', 'order_items', 'order_item_modifiers', 'modifiers', 'modifier_options', 'sellable_products', 'profiles'],
-  cocina: ['orders', 'order_items', 'order_item_modifiers', 'modifiers', 'modifier_options', 'sellable_products'],
   clientes: ['customers', 'orders', 'order_items', 'order_item_modifiers', 'modifiers', 'modifier_options', 'sellable_products', 'credits', 'credit_payments', 'financial_accounts'],
   proveedores: ['suppliers', 'purchases', 'purchase_items', 'purchase_expense_items', 'purchase_payments', 'financial_accounts', 'ingredients', 'units'],
   almacen: ['ingredients', 'ingredient_costs', 'stock_movements', 'units', 'unit_conversions', 'purchase_items', 'inventory_requisitions'],

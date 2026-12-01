@@ -70,7 +70,7 @@ export const allNavItems: NavItem[] = [
  * - Si el usuario tiene `allowedModules` definido (override), sólo ve esos
  *   módulos del nav; los defaults del rol se ignoran.
  * - Si `allowedModules` es null/undefined, se usan los permisos del rol.
- * Para rutas fuera del nav (ej. /cocina, /auditoria) se usa `fallbackRoles`.
+ * Para rutas fuera del nav (ej. /auditoria) se usa `fallbackRoles`.
  */
 export function canAccessModule(
   path: string,

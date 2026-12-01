@@ -805,9 +805,6 @@ html body .admin-app .management-workspace--customer-profile .credit-val-big .mo
 html body .admin-app.admin-app .whatsapp-page .wa-attachment-label { color: #fff; }
 html body .admin-app.admin-app .whatsapp-page .wa-attachment-label small { color: #B9A69C !important; }
 
-/* Cocina: la etiqueta "EN VIVO" queda fija, sin resplandor ni parpadeo. */
-html body .admin-app .kds-page .kds-live-badge { animation: none !important; box-shadow: none !important; }
-html body .admin-app .kds-page .kds-live-dot { animation: none !important; }
 
 /* Finanzas: "Total del período" como tarjeta oscura con borde amarillo
    (la caja amarilla completa era demasiado fuerte). */
