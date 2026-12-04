@@ -559,3 +559,10 @@ Se creó y validó el backup `/root/fullchina-backups/fullchinavzla-pre-public-o
 - **Correo diario** (`src/lib/dailySalesEmail.ts`): ya no fuerza fondos claros (Gmail oscuro invierte todo de forma coherente), la tasa BCV usa fondo liso, los montos largos se achican y la fecha usa todo el ancho. Falta revisarlo en Gmail Android. Para pruebas manuales el endpoint pide `CRON_SECRET`, que es sensible en Vercel (no se puede leer): hubo que rotarlo y quedó uno nuevo sin guardar.
 - **Pruebas del bot**: ya no dependen de la hora real (`quietHours` fijo en las pruebas). `npm run lint`, `npm run build` y `npm test` pasan.
 - **Pendientes**: pedido web real desde /pedir; plan B visible si el mensaje no llega; confirmar si existen backups automáticos del VPS (hoy todos son manuales); limpiar contenedores de rollback viejos.
+
+### 2026-12-04 — Pantalla negra en teléfonos con copia vieja de la PWA
+
+- **Síntoma**: tras una campaña de WhatsApp, algunas personas que ya habían entrado antes veían la pantalla en negro; quienes nunca habían entrado veían la carta bien.
+- **Causa**: un service worker de un deploy anterior servía su `index.html` guardado, que pedía JS con hashes viejos. Vercel respondía esos archivos inexistentes con `index.html` (200, por la reescritura SPA), el módulo fallaba sin `vite:preloadError` y el SW nuevo quedaba esperando (`registerType: 'prompt'`) porque el aviso de actualización vive en el JS que no cargaba.
+- **Arreglo** (sin publicar): `vercel.json` excluye `/assets/` de la reescritura SPA (404 real); `vite.config.ts` activa `skipWaiting` + `clientsClaim`; `index.html` y `pedir.html` tienen un guardián inline que, si la app no marca `window.__fullChinaBooted` (en `main.tsx` y `public-menu-entry.ts`) o un módulo falla, borra SW y cachés y recarga una vez por sesión con `?_fc_recover=`. Probado en local con `vite preview`; build, lint y 302 tests pasan.
+- **Siguiente paso**: commit + deploy (requiere autorización). Los afectados pueden abrir en Safari o borrar los datos del sitio mientras tanto.

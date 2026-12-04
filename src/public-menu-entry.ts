@@ -15,6 +15,7 @@ const status = document.getElementById('public-welcome-status')
 
 declare global {
   interface Window {
+    __fullChinaBooted?: boolean
     __fullChinaSkipWelcomeForCurrentLoad?: boolean
     __fullChinaOpenPublicMenu?: () => void
     __fullChinaQueuePublicMenuOpen?: () => void
@@ -23,6 +24,8 @@ declare global {
     __fullChinaCheckPublicMenuVersion?: () => Promise<boolean>
   }
 }
+
+window.__fullChinaBooted = true
 
 // Solo visual: la escena de platos responde al dedo y al mouse.
 startWelcomeScene(staticWelcome)

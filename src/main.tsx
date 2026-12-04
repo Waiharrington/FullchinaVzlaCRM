@@ -15,6 +15,7 @@ import { clearLegacyPwaRuntimeCaches } from './lib/pwaRuntimeCache'
 import { installTextareaAutoGrow } from './lib/autoGrowTextareas'
 
 // Los campos de varias líneas crecen para que el texto se lea completo.
+(window as typeof window & { __fullChinaBooted?: boolean }).__fullChinaBooted = true
 installTextareaAutoGrow()
 
 // Auto-recuperación de chunks vencidos: tras un nuevo deploy, los archivos

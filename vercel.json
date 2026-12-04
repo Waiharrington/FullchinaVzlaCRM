@@ -90,7 +90,7 @@
       "destination": "/api/pedir-seo?format=images"
     },
     {
-      "source": "/((?!api/).*)",
+      "source": "/((?!api/|assets/).*)",
       "destination": "/index.html"
     }
   ]

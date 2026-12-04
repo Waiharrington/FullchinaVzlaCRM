@@ -100,6 +100,11 @@ export default defineConfig({
       manifest: false,
       includeAssets: ['favicon.ico', 'icons/*.png', 'manifest-cliente.webmanifest', 'manifest-admin.webmanifest'],
       workbox: {
+        // Un SW nuevo reemplaza al viejo apenas se instala. Si un teléfono tiene
+        // una copia vieja cuyos JS ya no existen, la página no puede ejecutar
+        // el aviso de actualización; esperar dejaría la pantalla en negro.
+        skipWaiting: true,
+        clientsClaim: true,
         // La ruta pública tiene un HTML de entrada y manifiesto propios. Si
         // una navegación a /pedir usa el fallback index.html del SW, podría
         // instalar el manifiesto administrativo en vez del de clientes.
