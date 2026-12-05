@@ -81,6 +81,9 @@
       html, body { margin: 0; min-height: 100%; background: #0A0706; color-scheme: dark; }
       html:has(#public-welcome-static) { overflow: hidden; }
       #root { min-height: 100dvh; background: #0A0706; }
+      /* Señal para Samsung Internet: el sitio ya trae su tema oscuro, así que
+         no aplica su filtro propio. Repite los mismos colores; no cambia nada. */
+      @media (prefers-color-scheme: dark) { html, body, #root { background: #0A0706; color-scheme: dark; } }
       html[data-skip-public-welcome] #public-welcome-static { display: none !important; }
     </style>
   </head>

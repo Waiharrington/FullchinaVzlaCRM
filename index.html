@@ -69,6 +69,9 @@
     <style>
       :root { color-scheme: only light; }
       html, body, #root { background-color: #0a0b0e; }
+      /* Señal para Samsung Internet: el sitio ya trae su tema, así que no
+         aplica su filtro oscuro propio. Repite los mismos valores; no cambia nada. */
+      @media (prefers-color-scheme: dark) { :root { color-scheme: only light; } html, body, #root { background-color: #0a0b0e; } }
       .fc-loading {
           position: fixed; inset: 0; z-index: 99999;
           background: #0A0B0E;

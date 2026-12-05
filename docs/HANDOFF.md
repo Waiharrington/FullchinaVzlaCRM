@@ -566,3 +566,9 @@ Se creó y validó el backup `/root/fullchina-backups/fullchinavzla-pre-public-o
 - **Causa**: un service worker de un deploy anterior servía su `index.html` guardado, que pedía JS con hashes viejos. Vercel respondía esos archivos inexistentes con `index.html` (200, por la reescritura SPA), el módulo fallaba sin `vite:preloadError` y el SW nuevo quedaba esperando (`registerType: 'prompt'`) porque el aviso de actualización vive en el JS que no cargaba.
 - **Arreglo** (sin publicar): `vercel.json` excluye `/assets/` de la reescritura SPA (404 real); `vite.config.ts` activa `skipWaiting` + `clientsClaim`; `index.html` y `pedir.html` tienen un guardián inline que, si la app no marca `window.__fullChinaBooted` (en `main.tsx` y `public-menu-entry.ts`) o un módulo falla, borra SW y cachés y recarga una vez por sesión con `?_fc_recover=`. Probado en local con `vite preview`; build, lint y 302 tests pasan.
 - **Siguiente paso**: commit + deploy (requiere autorización). Los afectados pueden abrir en Safari o borrar los datos del sitio mientras tanto.
+
+### 2026-12-04 — Samsung Internet oscurecía /pedir
+
+- **Síntoma**: en un Galaxy A14 con Samsung Internet, el botón amarillo "Abrir la carta" salía café con letra blanca y los rojos apagados.
+- **Causa**: el "modo oscuro para sitios" de Samsung Internet filtra colores aunque la página declare `color-scheme`.
+- **Arreglo**: `pedir.html` e `index.html` incluyen un `@media (prefers-color-scheme: dark)` que repite exactamente los mismos colores (no cambia el diseño); sirve de señal para que Samsung Internet use el tema del sitio. Pendiente que el amigo lo confirme en su A14; en versiones viejas del navegador puede no bastar (desactivar el tema oscuro del navegador).
