@@ -1,4 +1,4 @@
-import type { Credit, FullOrder, PaymentMethod } from './dataService.js'
+import type { Credit, FullOrder, PaymentMethod } from './data/types.js'
 
 /** Datos para generar el resumen diario que luego se enviará por correo. */
 export interface DailySalesMetric {

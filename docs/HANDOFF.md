@@ -1,5 +1,15 @@
 # Estado y continuidad de FullChinaVzla
 
+## Tipos del correo diario de ventas (2026-12-08)
+
+`src/lib/dailySalesEmail.ts` importa los tipos desde `./data/types.js` para quitar los errores
+de TypeScript del despliegue en Vercel.
+
+Fotos del reporte: las guardadas en la base (base64) ahora van adjuntas en el correo (`cid:`) y las
+que no cargan muestran el cuadro del plato, no una imagen rota (`src/lib/dailySalesImages.ts`).
+Antes se asumía una copia en `/optimized/productos/` que los productos nuevos no tienen.
+Publicado en Vercel y GitHub. Pendiente: comprobar con el próximo correo real.
+
 ## /pedir sin zoom en la foto del plato (2026-12-08)
 
 Se quitó el letrero «Toca para verlo de cerca» de la foto del detalle del plato

@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js'
 import { buildDailySalesEmailData, buildDailySalesEmailHtml } from '../src/lib/dailySalesEmail.js'
+import { resolveEmailImage, type EmailImageAttachment } from '../src/lib/dailySalesImages.js'
 
 const TIME_ZONE = 'America/Caracas'
 const CURRENCY = 'USD'
@@ -257,22 +258,18 @@ async function sendReport(request: Request): Promise<Response> {
     'customer-average.png': imageUrl('/daily-sales-metrics/customer-average.png'),
   }
   const productIds = [...new Set(data.topItems.map(item => item.productId).filter((id): id is string => Boolean(id)))]
+  const attachments: EmailImageAttachment[] = []
   if (productIds.length) {
     const { data: productRows, error: productImageError } = await supabase.from('sellable_products')
       .select('id,image_url').in('id', productIds)
     if (productImageError) console.error('No se pudieron cargar las fotos del top de productos:', productImageError.message)
     else {
-      const imageById = new Map((productRows ?? []).map(product => {
-        const imagePath = typeof product.image_url === 'string' ? product.image_url : null
-        const isDataImage = /^data:image\//i.test(imagePath ?? '')
-        const productId = String(product.id)
-        const hasPublicOptimizedImage = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(productId)
-        const match = imagePath?.match(/^\/productos\/([^/?#]+)\.(?:png|jpe?g|webp)([?#].*)?$/i)
-        const optimized = isDataImage
-          ? hasPublicOptimizedImage ? `/optimized/productos/${productId}.webp` : null
-          : match ? `/optimized/productos/${match[1]}.webp${match[2] || ''}` : imagePath
-        return [String(product.id), optimized ? (/^https?:\/\//i.test(optimized) ? optimized : `${publicSiteOrigin}${optimized.startsWith('/') ? '' : '/'}${optimized}`) : null]
+      const resolved = await Promise.all((productRows ?? []).map(async product => {
+        const id = String(product.id)
+        return [id, await resolveEmailImage(id, product.image_url, publicSiteOrigin)] as const
       }))
+      const imageById = new Map(resolved.map(([id, image]) => [id, image.src]))
+      attachments.push(...resolved.flatMap(([, image]) => image.attachment ? [image.attachment] : []))
       data.topItems = data.topItems.map(item => ({ ...item, imageUrl: item.productId ? imageById.get(item.productId) ?? null : null }))
     }
   }
@@ -284,7 +281,7 @@ async function sendReport(request: Request): Promise<Response> {
       Authorization: `Bearer ${resendKey}`, 'Content-Type': 'application/json',
       ...(sample || manualResend ? {} : { 'Idempotency-Key': `fullchina-daily-report-${reportDate}` }),
     },
-    body: JSON.stringify({ from: sender, to: sendTo, subject, html }),
+    body: JSON.stringify({ from: sender, to: sendTo, subject, html, attachments }),
   })
   const resendBody = await resendResponse.json().catch(() => ({})) as DbRow
   if (!resendResponse.ok) {
