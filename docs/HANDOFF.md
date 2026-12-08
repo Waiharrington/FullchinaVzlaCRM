@@ -1,5 +1,19 @@
 # Estado y continuidad de FullChinaVzla
 
+## /pedir sin zoom en la foto del plato (2026-12-08)
+
+Se quitó el letrero «Toca para verlo de cerca» de la foto del detalle del plato
+(`src/pedir-v2/Photo.tsx` y `vitrina.css`). También se quitó el acercamiento al tocar la foto.
+Publicado en producción (Vercel CLI) y en GitHub (`master`).
+
+## Carrusel de Instagram Full China × Somos Dos (2026-12-07)
+
+Tutorial en video de 8 láminas para pedir desde `/pedir`, en `carrusel-instagram/`
+(excluida de git; su contexto completo está en `carrusel-instagram/CONTEXTO.md`). Se grabó la
+página publicada con un navegador que bloquea toda escritura: el pedido de prueba y la clienta de
+demostración solo existieron en ese navegador; no se creó nada en la base. Borradores 1080×1350 en
+`carrusel-instagram/out/v1/`. Pendiente: aprobación de la usuaria antes de exportar en 4K.
+
 ## Nuevo texto de confirmación por WhatsApp (2026-11-26)
 
 Se aplicó y registró `20261126000000_whatsapp_order_confirmation_copy.sql` en

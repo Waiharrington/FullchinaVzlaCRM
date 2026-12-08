@@ -19,3 +19,6 @@ test-results
 *.tsbuildinfo
 *.pptx
 *.pptx.inspect.ndjson
+
+# carrusel de Instagram (grabaciones y videos locales)
+carrusel-instagram
