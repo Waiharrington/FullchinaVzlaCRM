@@ -281,6 +281,8 @@ export function CustomerLoyaltyProfile({ onRepeatOrder, favoriteIds = [], onTogg
   const [showPassword, setShowPassword] = useState(false)
   const [firstName, setFirstName] = useState('')
   const [lastName, setLastName] = useState('')
+  // Lo que se ve en "Nombre y apellido" (teléfono): se guarda tal cual para no borrar el espacio al escribir.
+  const [fullNameInput, setFullNameInput] = useState('')
   const [identification, setIdentification] = useState('')
   const [phone, setPhone] = useState('')
   const [email, setEmail] = useState('')
@@ -599,6 +601,13 @@ export function CustomerLoyaltyProfile({ onRepeatOrder, favoriteIds = [], onTogg
   const submit = async (event: FormEvent) => {
     event.preventDefault()
     if (mode === 'register') {
+      // Nombre y apellido no usan "required": en cada pantalla uno de los dos pares está oculto y el
+      // navegador bloqueaba el envío sin decir nada. Se revisa aquí y se avisa.
+      if (!firstName.trim() || !lastName.trim()) {
+        setError('Escribe tu nombre y tu apellido.')
+        setNotice('')
+        return
+      }
       const identificationDigits = identification.replace(/\D/g, '')
       if (identificationDigits.length < 6 || identificationDigits.length > 10) {
         setError('La cédula debe tener entre 6 y 10 dígitos.')
@@ -705,8 +714,8 @@ export function CustomerLoyaltyProfile({ onRepeatOrder, favoriteIds = [], onTogg
         <div className="customer-profile-toggle"><button type="button" className={mode === 'login' ? 'active' : ''} onClick={() => { void chooseMode('login') }}>Iniciar sesión</button><button type="button" className={mode === 'register' ? 'active' : ''} onClick={() => { void chooseMode('register') }}>Crear cuenta</button></div>
         <form className="customer-profile-form" onSubmit={submit}>
           {mode === 'register' ? <>
-            <div className="customer-profile-two customer-profile-desktop-name-fields"><label>Nombre<input required autoComplete="given-name" value={firstName} onChange={e => setFirstName(e.target.value)} /></label><label>Apellido<input required autoComplete="family-name" value={lastName} onChange={e => setLastName(e.target.value)} /></label></div>
-            <label className="customer-profile-mobile-name-field">Nombre y apellido<input required autoComplete="name" value={firstName && lastName ? `${firstName} ${lastName}` : firstName || lastName} onChange={e => { const [first, ...rest] = e.target.value.trim().split(/\s+/); setFirstName(first || ''); setLastName(rest.join(' ')) }} /></label>
+            <div className="customer-profile-two customer-profile-desktop-name-fields"><label>Nombre<input autoComplete="given-name" value={firstName} onChange={e => { setFirstName(e.target.value); setFullNameInput([e.target.value.trim(), lastName.trim()].filter(Boolean).join(' ')) }} /></label><label>Apellido<input autoComplete="family-name" value={lastName} onChange={e => { setLastName(e.target.value); setFullNameInput([firstName.trim(), e.target.value.trim()].filter(Boolean).join(' ')) }} /></label></div>
+            <label className="customer-profile-mobile-name-field">Nombre y apellido<input autoComplete="name" value={fullNameInput} onChange={e => { const [first, ...rest] = e.target.value.trim().split(/\s+/); setFullNameInput(e.target.value); setFirstName(first || ''); setLastName(rest.join(' ')) }} /></label>
             <label>Cédula<input required autoComplete="off" value={identification} onChange={e => setIdentification(e.target.value)} placeholder="V-12345678" /></label>
             <label>Teléfono<input required autoComplete="tel" value={phone} onChange={e => setPhone(e.target.value)} /></label>
             <label className="customer-profile-email-field"><span className="customer-profile-email-label">Correo <small>(opcional)</small></span><input type="email" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} /></label>

@@ -88,7 +88,9 @@ export function useDeliveryAddress({ address, addressActionRef, addressRef, deli
     && deliverySettingsStatus === 'ready'
     && deliveryQuoteStatus === 'ready'
     && (!deliverySettings?.enabled || deliveryEstimate?.fee == null)
-  const readableAddress = address.replace(/^[23456789CFGHJMPQRVWX]{4,8}\+[23456789CFGHJMPQRVWX]{2,3},\s*/i, '').trim() || (address ? 'Ubicación marcada en el mapa' : '')
+  // Sin el código "plus" del GPS. No se recorta el final: si no, al escribir se borraba cada espacio.
+  const addressWithoutPlusCode = address.replace(/^[23456789CFGHJMPQRVWX]{4,8}\+[23456789CFGHJMPQRVWX]{2,3},\s*/i, '')
+  const readableAddress = addressWithoutPlusCode.trim() ? addressWithoutPlusCode.replace(/^\s+/, '') : (address.trim() ? 'Ubicación marcada en el mapa' : address)
 
   // Delivery solo se necesita cuando el cliente escoge esa modalidad. No
   // descargues zonas y coordenadas en cada visita al menú: en conexiones
