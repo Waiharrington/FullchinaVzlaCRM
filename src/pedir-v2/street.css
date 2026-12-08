@@ -21,7 +21,9 @@
 .pd-dust i:nth-child(2) { left: 62%; animation-delay: .95s; } .pd-dust i:nth-child(3) { left: 84%; animation-delay: 1.05s; }
 .is-honking .pd-dust { display: none; }
 @keyframes pd-dust { 0% { opacity: 0; transform: scale(.4); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(-34px, -14px) scale(1.7); } }
-.pd-truck { position: absolute; z-index: 2; left: 50%; bottom: 8px; width: min(68%, 290px); margin: 0; padding: 0; border: 0; background: none; cursor: pointer; transform: translateX(-50%); -webkit-tap-highlight-color: transparent; }
+.pd-truck { position: absolute; z-index: 2; left: 50%; bottom: 8px; width: min(68%, 290px); margin: 0; padding: 0; border: 0; background: none; cursor: pointer; translate: -50% 0; -webkit-tap-highlight-color: transparent; }
+/* Centrado con `translate`: el hundido global de botones (transform) no debe moverlo de lado. */
+.pd-truck:active { transform: none; }
 .pd-truck > svg { display: block; width: 100%; overflow: visible; animation: pd-truck-in 1.35s cubic-bezier(.16, .9, .25, 1.04) both; }
 .pd-truck.is-honking > svg { animation: pd-truck-hop .55s cubic-bezier(.3, 1.4, .5, 1); }
 .pd-truck:active > svg { transform: scale(.985); }

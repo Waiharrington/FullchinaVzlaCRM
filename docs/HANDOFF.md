@@ -647,3 +647,4 @@ Se creó y validó el backup `/root/fullchina-backups/fullchinavzla-pre-public-o
 * **[2026-12-08]:** emojis de personas y manos con tono de piel (notificaciones y promoción). Publicado y aplicado con respaldo (`pre_emoji_skin_20261208_172604.dump`). Siguiente: probar avisos en un teléfono real.
 * **[2026-12-08]:** el aviso de actualización se cierra solo y el food truck ya no va en reversa ni sale disparado. Siguiente: publicar y probar en el teléfono.
 * **[2026-12-08]:** el recorrido del food truck se cambió por cinco trucos. Aprobado y publicado. Siguiente: probarlo en el teléfono.
+* **[2026-12-08]:** corregido el salto del food truck a la derecha al mantenerlo presionado (el `:active` global de `motion.css` pisaba el `translateX(-50%)`; ahora se centra con `translate`). Publicado. Siguiente: probarlo en el teléfono.
