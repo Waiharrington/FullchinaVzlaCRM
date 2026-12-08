@@ -1015,7 +1015,7 @@ export function Inicio() {
           <span className="dv-roof" />
           <span className="dv-bulbs">{Array.from({ length: 14 }, (_, i) => <i key={i} />)}</span>
         </div>
-        <div className="dv-street"><TruckScene drivable /></div>
+        <div className="dv-street"><TruckScene playful /></div>
         <div className="db-header-copy">
           <h1 className="page-title"><Flame size={22} className="page-title-icon" /> ¡Buen día, Chef!</h1>
           <p className="db-greeting-sub">Así marcha Full China hoy.</p>

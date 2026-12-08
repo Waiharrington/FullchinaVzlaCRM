@@ -57,7 +57,7 @@ registerSW({
   },
 })
 
-const waitForWaitingWorker = (registration: ServiceWorkerRegistration, timeoutMs = 15000) => {
+const waitForWaitingWorker = (registration: ServiceWorkerRegistration, timeoutMs = 4000) => {
   if (registration.waiting) return Promise.resolve(registration.waiting)
 
   return new Promise<ServiceWorker | null>(resolve => {

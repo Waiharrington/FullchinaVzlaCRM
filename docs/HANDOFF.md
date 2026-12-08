@@ -1,5 +1,9 @@
 # Estado y continuidad de FullChinaVzla
 
+## Aviso de actualización y food truck del inicio (2026-12-08, publicado)
+- El aviso «Actualizando la app…» se va solo a los 4 s; recarga forzada a los 8 s y sin bucle (no repite en 5 min).
+- Food truck del dashboard (`TruckScene playful`): ya no recorre la calle; cada toque hace un truco (caballito, salto del wok, baile, fuego al wok, vuelo). CSS en `src/pedir-v2/street.css`.
+
 ## Emojis con tono de piel (2026-12-08, publicado y aplicado)
 - Notificaciones: «¡Pa' la cocina!» usa 👨🏻‍🍳 y «¡Entregada!» usa 🙌🏻 (migración `20261208030000_push_emoji_skin_tone.sql`, aplicada en el VPS).
 - Mensaje de promoción por WhatsApp: 👋 pasa a 👋🏻.
@@ -641,3 +645,5 @@ Se creó y validó el backup `/root/fullchina-backups/fullchinavzla-pre-public-o
 ## Bitácora de Cambios
 * **[2026-12-08]:** avisos con emojis, toasts con sonido, actualización sola con aviso, entrada directa al registrarse y cédula V/E/J. Publicado (commit 17767d2) y migraciones aplicadas en el VPS. Siguiente: probar sonido y avisos en un teléfono real.
 * **[2026-12-08]:** emojis de personas y manos con tono de piel (notificaciones y promoción). Publicado y aplicado con respaldo (`pre_emoji_skin_20261208_172604.dump`). Siguiente: probar avisos en un teléfono real.
+* **[2026-12-08]:** el aviso de actualización se cierra solo y el food truck ya no va en reversa ni sale disparado. Siguiente: publicar y probar en el teléfono.
+* **[2026-12-08]:** el recorrido del food truck se cambió por cinco trucos. Aprobado y publicado. Siguiente: probarlo en el teléfono.

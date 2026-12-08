@@ -5,6 +5,10 @@ import Toast from '../components/Toast'
 const DONE_KEY = 'fc-app-updated'
 const NOTICE_MS = 2200
 const CHECK_MS = 30_000
+const TOLD_MS = 4000
+const FORCE_RELOAD_MS = 8000
+const RETRY_MS = 5 * 60_000
+const LAST_KEY = 'fc-app-update-at'
 
 let root: Root | null = null
 let pending = false
@@ -33,15 +37,19 @@ export function isUserBusy() {
 
 function tryApply() {
   if (!pending || applying) return
+  // Si recién se recargó y sigue la versión vieja, no se repite el aviso en bucle.
+  if (Date.now() - Number(sessionStorage.getItem(LAST_KEY) || 0) < RETRY_MS) return
   if (isUserBusy()) {
     if (!toldWaiting) notify('info', 'Hay una versión nueva', 'Se actualiza sola apenas termines lo que estás haciendo.', 5000)
     toldWaiting = true
     return
   }
   applying = true
-  notify('info', 'Actualizando la app…', 'Estamos poniendo la nueva versión. Tarda un momentico.', 0)
+  notify('info', 'Actualizando la app…', 'Estamos poniendo la nueva versión. Tarda un momentico.', TOLD_MS)
   window.setTimeout(() => {
     sessionStorage.setItem(DONE_KEY, '1')
+    sessionStorage.setItem(LAST_KEY, String(Date.now()))
+    window.setTimeout(() => window.location.reload(), FORCE_RELOAD_MS)
     window.dispatchEvent(new Event('fullchina:pwa-apply-update'))
   }, NOTICE_MS)
 }
