@@ -1,3 +1,4 @@
+import Toast from './Toast'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Camera, FileImage, Loader2, Mic, Sparkles, Square, X } from 'lucide-react'
@@ -119,7 +120,7 @@ export function ExpenseAiCapture({ onClose, onDraft }: Props) {
           <button type="button" className="gst-close" aria-label="Cerrar" onClick={onClose} disabled={processing}><X size={20} /></button>
         </div>
         <p className="gst-ai-intro">Sube o toma una foto del recibo de pago móvil, o graba un audio. Revisarás los datos antes de registrar el gasto.</p>
-        {error && <div className="gst-ai-error" role="alert">{error}</div>}
+        {error && <Toast type="error" message={error} onClose={() => setError('')} />}
         <div className="gst-ai-options">
           <button type="button" className="gst-ai-option" onClick={() => {
             if (recording) { recorderRef.current?.stop(); setRecording(false) }

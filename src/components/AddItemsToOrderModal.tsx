@@ -1,3 +1,4 @@
+import Toast from './Toast'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { X, Search, Check, CheckCircle2, ChevronLeft, Circle, Minus, Plus, UtensilsCrossed } from 'lucide-react'
@@ -389,7 +390,7 @@ export function AddItemsToOrderModal({ orderId, orderNumber, onClose, onAdded }:
                     </section>
                   )
                 })}
-              {modError && <p className="aito-error">{modError}</p>}
+              {modError && <Toast type="error" message={modError} onClose={() => setModError('')} />}
             </div>
             {!modLoading && modGroups.length > 0 && (
               <footer className="aito-footer aito-mod-footer">

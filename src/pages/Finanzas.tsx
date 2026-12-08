@@ -1,3 +1,4 @@
+import Toast from '../components/Toast'
 import { useEffect, useMemo, useRef, useState, useCallback } from 'react'
 import { createPortal } from 'react-dom'
 import { getOrdersWithItems, getExpenses, getPurchases, getRecipeSummaries, getPayrollSummary, getFinancialOperations, getFinancialAccountCreditPayments, getFinancialAccounts, updateFinancialAccountOpeningBalance, createFinancialTransfer, createManualFinancialIncome, createExpense, deleteFinancialOperation, getPersonalAccounts, createPersonalAccount, deactivatePersonalAccount, isPersonalAccountOrder, getDeliveryAssignments, type FullOrder, type Expense, type Purchase, type RecipeSummary, type FinancialOperation, type FinancialAccount, type FinancialAccountCreditPayment, type PersonalAccount, type DeliveryAssignment } from '../lib/dataService'
@@ -742,7 +743,7 @@ export function Finanzas() {
           <input className="fin-opening-edit-input" id={`fin-opening-balance-${account.id}`} type="text" inputMode="decimal" value={openingBalanceDraft} aria-label="Saldo inicial" aria-invalid={Boolean(openingBalanceError)} onChange={(e) => { setOpeningBalanceDraft(e.target.value); setOpeningBalanceError('') }} />
           <button className="fin-opening-save" onClick={() => void saveOpeningBalance(account)} title="Guardar saldo inicial" aria-label="Guardar saldo inicial"><Check size={16}/></button>
           <button className="fin-opening-cancel" onClick={() => { setEditingAccountId(null); setOpeningBalanceError('') }} title="Cancelar edición" aria-label="Cancelar edición"><X size={16}/></button>
-          {openingBalanceError && <small className="fin-opening-error" role="alert">{openingBalanceError}</small>}
+          {openingBalanceError && <Toast type="error" message={openingBalanceError} onClose={() => setOpeningBalanceError('')} />}
         </div> : <div className="fin-account-card-actions" onClick={event => event.stopPropagation()}>
           {account.name === 'Punto de venta' && account.currency === 'VES' && <button className="fin-pos-transfer-btn" type="button" disabled={account.currentBalance < 0.01 || !accounts.some(a => a.name === 'Banesco' && a.currency === 'VES')} onClick={() => openPosSettlementTransfer(account)}><ArrowRightLeft size={13}/> Transferir todo a Banesco</button>}
           <button className="fin-opening-btn" onClick={() => { setEditingAccountId(account.id); setOpeningBalanceDraft(String(account.openingBalance)); setOpeningBalanceError('') }}><Pencil size={12}/> Saldo inicial</button>
@@ -960,7 +961,7 @@ export function Finanzas() {
                       <input aria-label="Nombre de nueva cuenta personal" maxLength={80} value={newPersonalAccountName} onChange={event => setNewPersonalAccountName(event.target.value)} placeholder="Nombre" />
                       <button type="submit" disabled={!newPersonalAccountName.trim() || savingPersonalAccount} aria-label="Agregar cuenta personal"><Plus size={16}/><span className="fin-personal-account-add-label">Agregar</span></button>
                     </form>
-                    {personalAccountError && <small className="fin-personal-account-error" role="alert">{personalAccountError}</small>}
+                    {personalAccountError && <Toast type="error" message={personalAccountError} onClose={() => setPersonalAccountError('')} />}
                   </section>
                 </div>
               </div>
@@ -1084,7 +1085,7 @@ export function Finanzas() {
           <button className="fin-export" onClick={() => openTransfer('transfer')}><ArrowRightLeft size={15} /> Registrar transferencia</button>
           <button className="fin-export fin-export--convert" onClick={() => openTransfer('convert')}><DollarSign size={15} /> Convertir divisa</button>
         </div>
-        {opsError && <p className="fin-dialog-error" role="alert" style={{ margin: '10px 0 0' }}><CircleAlert size={16}/>{opsError}</p>}
+        {opsError && <Toast type="error" message={opsError} onClose={() => setOpsError('')} />}
         <div className="fin-ops">
           {periodOperations.slice(0, 12).map((op) => {
             const manualIncome = op.type === 'adjustment' && Boolean(op.toAccountId) && !op.fromAccountId
@@ -1370,7 +1371,7 @@ export function Finanzas() {
           {transferCrossCurrency && transferAmountNum > 0 && transferRateNum > 0 && transferFromAccount && transferToAccount && <div className="fin-convert-preview"><span>Entregas <b>{fmtNative(transferAmountNum, transferFromAccount.currency)}</b></span><ArrowRight size={15}/><span>Recibes <b>{fmtNative(transferConverted, transferToAccount.currency)}</b></span><small>@ {transferRateNum} Bs/$</small></div>}
           <label className="fin-field"><span>Referencia</span><input className="fin-field-control" placeholder="Opcional" value={transfer.reference} onChange={e => setTransfer({...transfer, reference: e.target.value})}/></label>
           <label className="fin-field"><span>Notas</span><textarea className="fin-field-control" rows={3} placeholder="Información adicional del movimiento" value={transfer.notes} onChange={e => setTransfer({...transfer, notes: e.target.value})}/></label>
-          {transferError && <p className="fin-dialog-error" role="alert"><CircleAlert size={16}/>{transferError}</p>}
+          {transferError && <Toast type="error" message={transferError} onClose={() => setTransferError('')} />}
         </div>
         <footer className="fin-dialog-actions"><button type="button" className="fin-dialog-secondary" disabled={transferSaving} onClick={() => closeTransfer()}>Cancelar</button><button type="submit" className="fin-dialog-primary" disabled={transferSaving}>{transferSaving ? 'Guardando…' : <><Check size={16}/> {isConvertMode ? 'Guardar conversión' : 'Guardar transferencia'}</>}</button></footer>
       </form></div>, document.body)}
@@ -1388,7 +1389,7 @@ export function Finanzas() {
             {manualFinanceForm.accountId && accounts.find(account => account.id === manualFinanceForm.accountId)?.currency === 'VES' && <small className="fin-field-hint">Se guardará con la tasa BCV de hoy: <b>{bcvRate || '—'} Bs/$</b></small>}
           </label>
           <label className="fin-field"><span>Observación <small>(opcional)</small></span><textarea className="fin-field-control" rows={3} maxLength={500} placeholder="Detalle adicional" value={manualFinanceForm.notes} onChange={event => setManualFinanceForm({ ...manualFinanceForm, notes: event.target.value })}/></label>
-          {manualFinanceError && <p className="fin-dialog-error" role="alert"><CircleAlert size={16}/>{manualFinanceError}</p>}
+          {manualFinanceError && <Toast type="error" message={manualFinanceError} onClose={() => setManualFinanceError('')} />}
         </div>
         <footer className="fin-dialog-actions"><button type="button" className="fin-dialog-secondary" disabled={manualFinanceSaving} onClick={() => setManualFinanceMode(null)}>Cancelar</button><button type="submit" className="fin-dialog-primary" disabled={manualFinanceSaving || accounts.length === 0}>{manualFinanceSaving ? 'Guardando…' : <><Check size={16}/> Registrar {manualFinanceMode === 'income' ? 'ingreso' : 'gasto'}</>}</button></footer>
       </form></div>, document.body)}

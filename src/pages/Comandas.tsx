@@ -1,3 +1,4 @@
+import Toast from '../components/Toast'
 import { useState, useMemo, useEffect, useRef, useCallback } from 'react'
 import { createPortal } from 'react-dom'
 import { useLocation, useNavigate } from 'react-router-dom'
@@ -1531,7 +1532,7 @@ export function Comandas({ embeddedOrderId, onEmbeddedClose }: ComandasProps = {
       {/* Filter Bar */}
       <ComandasFilters filtersBarRef={filtersBarRef} hasActiveFilters={hasActiveFilters} setMobileFiltersOpen={setMobileFiltersOpen} mobileFiltersOpen={mobileFiltersOpen} searchQuery={searchQuery} setSearchQuery={setSearchQuery} dateFilter={dateFilter} setOpenFilterMenu={setOpenFilterMenu} openFilterMenu={openFilterMenu} setDateFilter={setDateFilter} statusFilter={statusFilter} STATUS_FILTER_OPTIONS={STATUS_FILTER_OPTIONS} setStatusFilter={setStatusFilter} orderTypeFilter={orderTypeFilter} ORDER_TYPE_FILTER_OPTIONS={ORDER_TYPE_FILTER_OPTIONS} setOrderTypeFilter={setOrderTypeFilter} clearFilters={clearFilters} />
 
-      {statusError && <div className="command-status-error" role="alert">{statusError}</div>}
+      {statusError && <Toast type="error" message={statusError} onClose={() => setStatusError('')} />}
 
       {boardError && (
         <div className="command-status-error command-load-error" role="alert">
@@ -1679,7 +1680,7 @@ export function Comandas({ embeddedOrderId, onEmbeddedClose }: ComandasProps = {
                 <Search size={16} />
                 <input type="search" autoFocus placeholder="Buscar por nombre, teléfono o cédula" value={associateCustomerSearch} onChange={event => setAssociateCustomerSearch(event.target.value)} />
               </label>}
-              {associateCustomerError && <p className="cmd-associate-customer-error" role="alert">{associateCustomerError}</p>}
+              {associateCustomerError && <Toast type="error" message={associateCustomerError} onClose={() => setAssociateCustomerError('')} />}
               {showCreateAssociateCustomer ? (
                 <form className="cmd-associate-customer-form" onSubmit={event => void handleCreateAndAssociateCustomer(event)}>
                   <button type="button" className="cmd-associate-customer-back" onClick={() => { setShowCreateAssociateCustomer(false); setAssociateCustomerError('') }} disabled={creatingAssociateCustomer}>
@@ -1741,7 +1742,7 @@ export function Comandas({ embeddedOrderId, onEmbeddedClose }: ComandasProps = {
               onKeyDown={e => { if (e.key === 'Enter') handleDeleteOrder() }}
               autoFocus
             />
-            {deleteError && <p className="cmd-pin-error">{deleteError}</p>}
+            {deleteError && <Toast type="error" message={deleteError} onClose={() => setDeleteError('')} />}
             <div className="cmd-pin-actions">
               <button className="cmd-btn-secondary" onClick={() => closeDeleteModal()}>Cancelar</button>
               <button className="cmd-btn-danger" onClick={handleDeleteOrder} disabled={deleting || deletePin.length < 4}>

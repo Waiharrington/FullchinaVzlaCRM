@@ -12,6 +12,7 @@ import App from './App'
 import { AppErrorBoundary } from './components/AppErrorBoundary'
 import { registerSW } from 'virtual:pwa-register'
 import { clearLegacyPwaRuntimeCaches } from './lib/pwaRuntimeCache'
+import { startAppUpdates } from './lib/appUpdate'
 import { installTextareaAutoGrow } from './lib/autoGrowTextareas'
 
 // Los campos de varias líneas crecen para que el texto se lea completo.
@@ -31,8 +32,7 @@ window.addEventListener('vite:preloadError', () => {
   window.location.reload()
 })
 
-// Las actualizaciones se descargan en segundo plano, pero no toman control ni
-// recargan el sitio hasta que la persona elija aplicarlas.
+// Las actualizaciones se aplican solas; lib/appUpdate avisa antes de recargar.
 let appServiceWorkerRegistration: ServiceWorkerRegistration | undefined
 
 const checkForAppUpdate = () => {
@@ -53,7 +53,7 @@ registerSW({
     window.dispatchEvent(new Event('fullchina:pwa-update-available'))
     // Aplica la versión nueva en segundo plano tanto en la carta pública como
     // en el administrador; ambos usan el mismo service worker y recarga segura.
-    window.dispatchEvent(new Event('fullchina:pwa-apply-update'))
+    window.dispatchEvent(new Event('fullchina:new-version'))
   },
 })
 
@@ -170,6 +170,8 @@ window.addEventListener('fullchina:pwa-apply-update', () => {
     }
   })()
 })
+
+startAppUpdates()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

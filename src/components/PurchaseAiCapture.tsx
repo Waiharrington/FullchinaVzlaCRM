@@ -1,3 +1,4 @@
+import Toast from './Toast'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Camera, FileImage, Loader2, Mic, Square, Sparkles, X } from 'lucide-react'
@@ -104,7 +105,7 @@ export function PurchaseAiCapture({ onClose, onDraft }: Props) {
           <button type="button" className="cmp-icon-btn" aria-label="Cerrar" onClick={onClose} disabled={processing}><X size={20} /></button>
         </div>
         <p className="cmp-ai-intro">Graba los datos de la factura o envía una foto. Revisarás todos los campos antes de guardarla.</p>
-        {error && <div className="cmp-form-error" role="alert">{error}</div>}
+        {error && <Toast type="error" message={error} onClose={() => setError('')} />}
         <div className="cmp-ai-options">
           <button type="button" className="cmp-ai-option" onClick={() => {
             if (recording) { recorderRef.current?.stop(); setRecording(false) }

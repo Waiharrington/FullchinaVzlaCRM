@@ -6,7 +6,7 @@ self.addEventListener('push', event => {
   const options = {
     body: typeof message.body === 'string' ? message.body : 'Tienes una novedad en Full China.',
     icon: '/icons/icon-192.png',
-    badge: '/icons/icon-192.png',
+    badge: '/icons/notification-badge.png',
     tag: typeof message.tag === 'string' ? message.tag : undefined,
     data: { url: typeof message.url === 'string' ? message.url : '/inicio' },
     renotify: true,

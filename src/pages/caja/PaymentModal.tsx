@@ -1,3 +1,4 @@
+import Toast from '../../components/Toast'
 import { createPortal } from 'react-dom'
 import { MoneyWithBcv } from '../../components/MoneyWithBcv'
 import { PaymentMethodSelect } from '../../components/PaymentMethodSelect'
@@ -417,7 +418,7 @@ export function PaymentModal({ form, bcvRate, customerName, closingPayment, payi
                 </div>
               )}
 
-              {payError && <p className="pay-error" role="alert">{payError}</p>}
+              {payError && <Toast type="error" message={payError} onClose={() => setPayError('')} />}
             </div>
 
             {/* Right Column: Order Summary */}

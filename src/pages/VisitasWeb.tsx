@@ -1,3 +1,4 @@
+import Toast from '../components/Toast'
 import { PageSkeleton } from '../components/PageSkeleton'
 import { useCallback, useEffect, useState, type CSSProperties } from 'react'
 import { ChartLine, Clock, DoorOpen, LogOut, RefreshCw, ShoppingBag, Users, UtensilsCrossed } from 'lucide-react'
@@ -85,7 +86,7 @@ export function VisitasWeb() {
     </header>
 
     {loading && <PageSkeleton screen="visitas" bodyOnly />}
-    {error && <p className="visits-error" role="alert">{error}</p>}
+    {error && <Toast type="error" message={error} onClose={() => setError('')} />}
 
     {!loading && report && totals && <>
       <p className="visits-since">{report.trackingSince

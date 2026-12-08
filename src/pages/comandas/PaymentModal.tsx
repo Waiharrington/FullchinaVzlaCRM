@@ -1,3 +1,4 @@
+import Toast from '../../components/Toast'
 import { createPortal } from 'react-dom'
 import { MoneyWithBcv } from '../../components/MoneyWithBcv'
 import { PaymentMethodSelect } from '../../components/PaymentMethodSelect'
@@ -272,7 +273,7 @@ export function PaymentModal({ form, closingPayment, paymentOrder, paymentRate, 
                  )}
               </div>}
 
-              {paymentError && <div className="payment-error-message" role="alert">{paymentError}</div>}
+              {paymentError && <Toast type="error" message={paymentError} onClose={() => setPaymentError('')} />}
 
               {selectedPaymentTab !== 'credit' && <div className="payment-field-group mt-3">
                 <label className="payment-field-label">NOTA (OPCIONAL)</label>

@@ -1,3 +1,4 @@
+import Toast from './Toast'
 import { useCallback, useEffect, useState } from 'react'
 import { BellRing, BellOff, LoaderCircle, X } from 'lucide-react'
 import { supabase } from '../lib/supabase'
@@ -126,7 +127,7 @@ export function DashboardPushSettings({ role, isDrawerOpen, promptOnEntry = fals
         await registration.showNotification('Notificaciones activadas', {
           body: 'Listo. Este dispositivo recibirá avisos de Full China.',
           icon: '/icons/icon-192.png',
-          badge: '/icons/icon-192.png',
+          badge: '/icons/notification-badge.png',
           tag: 'push-activation-confirmation',
           data: { url: '/inicio' },
         })
@@ -156,7 +157,7 @@ export function DashboardPushSettings({ role, isDrawerOpen, promptOnEntry = fals
           {busy ? <LoaderCircle size={14} className="is-spinning" /> : null}
           {enabled ? 'Desactivar' : 'Activar'}
         </button>}
-        {error && <p role="alert">{error}</p>}
+        {error && <Toast type="error" message={error} onClose={() => setError('')} />}
       </section>}
 
       {supported && preferenceChecked && promptOpen && !enabled && <div className="db-modal-backdrop fc-modal-backdrop db-push-entry-backdrop" role="presentation">
@@ -173,7 +174,7 @@ export function DashboardPushSettings({ role, isDrawerOpen, promptOnEntry = fals
           </header>
           <div className="fc-modal-body">
             <p className="fc-modal-text" id="db-push-entry-description">{audience} Puedes cambiar esta opción cuando quieras desde la campana.</p>
-            {error && <p className="fc-modal-error" role="alert">{error}</p>}
+            
           </div>
           <footer className="fc-modal-foot is-split">
             <button className="fc-modal-secondary" type="button" onClick={() => {

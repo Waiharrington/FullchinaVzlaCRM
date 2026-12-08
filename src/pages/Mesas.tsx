@@ -435,7 +435,7 @@ export function Mesas() {
               </div>
             </div>
 
-            {formError && <div className="mesas-form-error">{formError}</div>}
+            {formError && <Toast type="error" message={formError} onClose={() => setFormError('')} />}
 
             <div className="mesas-form-actions">
               {formState.id && (

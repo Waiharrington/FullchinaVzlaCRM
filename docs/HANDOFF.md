@@ -1,5 +1,18 @@
 # Estado y continuidad de FullChinaVzla
 
+## Avisos, toasts, actualización sola y registro (2026-12-08, app publicada; base de datos PENDIENTE)
+
+- **Avisos del teléfono** con emojis (elegido por la usuaria): migración `20261208010000_push_titles_personality.sql`
+  (solo títulos). **Pendiente de aplicar en el VPS junto con `20261208020000_push_new_customer_account.sql`** (aviso al crear cuenta de cliente). Respaldo ya hecho: `/root/backups/pre_push_titles_20261208_160857.dump`; las funciones vivas coinciden con el repo. Acceso: carpeta `Downloads/Inicia Aqui`. Ícono pequeño de Android:
+  `public/icons/notification-badge.png` (silueta blanca).
+- **Toasts** (`Toast.tsx`): estilo iPhone, desde arriba, con sonido (`lib/toastSound.ts`). Los mensajes que estaban
+  metidos en pantallas y ventanas ahora son toasts. Siguen fijos: errores de carga con «Reintentar» y las guías junto a un campo.
+- **Actualización sola** (`lib/appUpdate.tsx` + `/version.json`): revisa cada 30 s, avisa «Actualizando la app…»,
+  recarga y confirma «¡App actualizada!». Si la persona está escribiendo o con una ventana abierta, espera.
+- **Registro de fidelidad:** al crear la cuenta entra directo al perfil; la cédula se elige con V / E / J.
+- Build, lint y 358 pruebas pasan. No probado: sonido, animación en un teléfono real, registro contra el servidor
+  real y la actualización entre dos versiones publicadas.
+
 ## Tipos del correo diario de ventas (2026-12-08)
 
 `src/lib/dailySalesEmail.ts` importa los tipos desde `./data/types.js` para quitar los errores
@@ -8,7 +21,7 @@ de TypeScript del despliegue en Vercel.
 Fotos del reporte: las guardadas en la base (base64) ahora van adjuntas en el correo (`cid:`) y las
 que no cargan muestran el cuadro del plato, no una imagen rota (`src/lib/dailySalesImages.ts`).
 Antes se asumía una copia en `/optimized/productos/` que los productos nuevos no tienen.
-Publicado en Vercel y GitHub. Pendiente: comprobar con el próximo correo real.
+Publicado en Vercel y GitHub. Comprobado el 2026-12-08 con un correo de prueba del 06-12: todas las fotos salieron bien. Para pruebas: `scripts/enviar_reporte_prueba.ps1 -Correo ... -Fecha aaaa-mm-dd` (rota `CRON_SECRET` y republica; sin subir a GitHub).
 
 ## /pedir sin zoom en la foto del plato (2026-12-08)
 
@@ -22,7 +35,23 @@ Tutorial en video de 8 láminas para pedir desde `/pedir`, en `carrusel-instagra
 (excluida de git; su contexto completo está en `carrusel-instagram/CONTEXTO.md`). Se grabó la
 página publicada con un navegador que bloquea toda escritura: el pedido de prueba y la clienta de
 demostración solo existieron en ese navegador; no se creó nada en la base. Borradores 1080×1350 en
-`carrusel-instagram/out/v1/`. Pendiente: aprobación de la usuaria antes de exportar en 4K.
+`carrusel-instagram/out/v2/`. Pendiente: aprobación de la usuaria antes de exportar en 4K.
+
+**2026-12-08, cambios en /pedir publicados en producción** (commits `767063c`, `4f2f57c`, `1f74eb1`):
+el envío del pedido es un botón «Enviar pedido» (se quitó el deslizador `SendSlider`); el aviso
+«Toca para verlo de cerca» del detalle del plato respeta la zona segura superior; la pantalla final dice
+«¡Pedido enviado! Ahora te escribimos por WhatsApp» y que el cliente no tiene que escribir ni enviar nada.
+Vercel no desplegó solo esos pushes (su conexión con GitHub respondió «rate limit exceeded»); se publicó con
+`vercel deploy --prod` desde la carpeta (deployment `fullchina-vzla-1fr6t1q59`, alias `fullchinavzla.vercel.app`).
+`.vercelignore` ahora excluye `carrusel-instagram`. Lint, build y 355 pruebas pasan.
+
+**2026-12-08 (tarde), commit `514e8c9` publicado** (con `vercel deploy --prod` desde una copia limpia de master):
+en el teléfono, «Nombre y apellido» del registro borraba cada espacio al escribir, el apellido quedaba vacío y
+«Crear cuenta» no hacía nada ni avisaba (un campo oculto obligatorio bloqueaba el envío). Ahora guarda lo escrito
+tal cual y, si falta el apellido, avisa «Escribe tu nombre y tu apellido.». El buscador de dirección del delivery
+también borraba los espacios; ya no. Se revisaron todos los campos de /pedir (escribir con espacios, borrar,
+corregir) en teléfono y computadora. 358 pruebas pasan. Respaldo del carrusel en
+`Downloads/Carrusel Full China x Somos Dos - Respaldo y contexto/`.
 
 ## Nuevo texto de confirmación por WhatsApp (2026-11-26)
 
@@ -596,3 +625,6 @@ Se creó y validó el backup `/root/fullchina-backups/fullchinavzla-pre-public-o
 - **Síntoma**: en un Galaxy A14 con Samsung Internet, el botón amarillo "Abrir la carta" salía café con letra blanca y los rojos apagados.
 - **Causa**: el "modo oscuro para sitios" de Samsung Internet filtra colores aunque la página declare `color-scheme`.
 - **Arreglo**: `pedir.html` e `index.html` incluyen un `@media (prefers-color-scheme: dark)` que repite exactamente los mismos colores (no cambia el diseño); sirve de señal para que Samsung Internet use el tema del sitio. Pendiente que el amigo lo confirme en su A14; en versiones viejas del navegador puede no bastar (desactivar el tema oscuro del navegador).
+
+## Bitácora de Cambios
+* **[2026-12-08]:** avisos con emojis, toasts con sonido, actualización sola con aviso, entrada directa al registrarse y cédula V/E/J. Siguiente: publicar y aplicar la migración en el VPS con autorización.

@@ -1,3 +1,4 @@
+import { isValidPublicIdentification, maxIdentificationDigits } from '../lib/publicOrderRules'
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type FormEvent, type PointerEvent as ReactPointerEvent } from 'react'
 import { createPortal } from 'react-dom'
 import { Award, ArrowLeft, ArrowRight, CalendarDays, ChevronDown, ChevronLeft, ChevronRight, Eye, EyeOff, Gift, Heart, History, LoaderCircle, LogOut, RotateCw, Tag, Trash2, Utensils } from 'lucide-react'
@@ -284,6 +285,7 @@ export function CustomerLoyaltyProfile({ onRepeatOrder, favoriteIds = [], onTogg
   // Lo que se ve en "Nombre y apellido" (teléfono): se guarda tal cual para no borrar el espacio al escribir.
   const [fullNameInput, setFullNameInput] = useState('')
   const [identification, setIdentification] = useState('')
+  const [idPrefix, setIdPrefix] = useState<'V' | 'E' | 'J'>('V')
   const [phone, setPhone] = useState('')
   const [email, setEmail] = useState('')
   const [mode, setMode] = useState<'login' | 'register'>(getInitialAuthMode)
@@ -608,9 +610,8 @@ export function CustomerLoyaltyProfile({ onRepeatOrder, favoriteIds = [], onTogg
         setNotice('')
         return
       }
-      const identificationDigits = identification.replace(/\D/g, '')
-      if (identificationDigits.length < 6 || identificationDigits.length > 10) {
-        setError('La cédula debe tener entre 6 y 10 dígitos.')
+      if (!isValidPublicIdentification(identification)) {
+        setError(idPrefix === 'J' ? 'El RIF debe tener 9 dígitos (incluye el verificador).' : 'La cédula debe tener entre 6 y 8 dígitos.')
         setNotice('')
         return
       }
@@ -628,10 +629,11 @@ export function CustomerLoyaltyProfile({ onRepeatOrder, favoriteIds = [], onTogg
             email: email.trim() || null,
             password,
           })
-          setNotice('Cuenta creada solo en este ensayo local. Inicia sesión para continuar.')
-          await chooseMode('login')
-        } else {
-          const localProfile = await loginLocalOrderTestCustomer(identifier, password)
+          setNotice('¡Cuenta creada solo en este ensayo local! Ya estás dentro.')
+        }
+        {
+          // Recién registrada entra de una, sin volver a escribir sus datos.
+          const localProfile = await loginLocalOrderTestCustomer(mode === 'register' ? identification.trim() : identifier, password)
           setProfile(localProfile as LoyaltyProfile)
           setRecentVisits(localProfile.visits)
           setSessionActive(true)
@@ -651,15 +653,23 @@ export function CustomerLoyaltyProfile({ onRepeatOrder, favoriteIds = [], onTogg
         setError(await customerAuthErrorMessage(authError, data))
         return
       }
+      let session = data
       if (mode === 'register') {
-        setNotice('¡Cuenta creada! Tu tarjeta comienza desde cero y sumará visitas en las comandas que pagues después de registrarte.')
-        chooseMode('login')
-      } else {
-        const { error: sessionError } = await customerSupabase.auth.setSession({ access_token: data.access_token, refresh_token: data.refresh_token })
-        if (sessionError) throw sessionError
-        sessionEstablished = true
-        await loadProfile()
+        // Recién creada la cuenta se inicia sesión sola con los mismos datos.
+        const { data: loginData, error: loginError } = await customerSupabase.functions.invoke('customer-auth', { body: { action: 'login', identifier: identification.trim(), password } })
+        if (loginError || !loginData?.access_token) {
+          setNotice('¡Cuenta creada! Inicia sesión para entrar.')
+          chooseMode('login')
+          return
+        }
+        session = loginData
+        setNotice('¡Cuenta creada! Tu tarjeta comienza desde cero y sumará visitas en las comandas que pagues desde hoy.')
+        setMode('login')
       }
+      const { error: sessionError } = await customerSupabase.auth.setSession({ access_token: session.access_token, refresh_token: session.refresh_token })
+      if (sessionError) throw sessionError
+      sessionEstablished = true
+      await loadProfile()
     } catch (cause) {
       setProfileLoading(false)
       if (sessionEstablished) failProfileLoad(true)
@@ -716,7 +726,7 @@ export function CustomerLoyaltyProfile({ onRepeatOrder, favoriteIds = [], onTogg
           {mode === 'register' ? <>
             <div className="customer-profile-two customer-profile-desktop-name-fields"><label>Nombre<input autoComplete="given-name" value={firstName} onChange={e => { setFirstName(e.target.value); setFullNameInput([e.target.value.trim(), lastName.trim()].filter(Boolean).join(' ')) }} /></label><label>Apellido<input autoComplete="family-name" value={lastName} onChange={e => { setLastName(e.target.value); setFullNameInput([firstName.trim(), e.target.value.trim()].filter(Boolean).join(' ')) }} /></label></div>
             <label className="customer-profile-mobile-name-field">Nombre y apellido<input autoComplete="name" value={fullNameInput} onChange={e => { const [first, ...rest] = e.target.value.trim().split(/\s+/); setFullNameInput(e.target.value); setFirstName(first || ''); setLastName(rest.join(' ')) }} /></label>
-            <label>Cédula<input required autoComplete="off" value={identification} onChange={e => setIdentification(e.target.value)} placeholder="V-12345678" /></label>
+            <div className="customer-id-field"><label htmlFor="customer-profile-identification">Cédula</label><div className="customer-id-row"><div className="customer-id-types" role="group" aria-label="Tipo de documento">{(['V', 'E', 'J'] as const).map(type => <button key={type} type="button" aria-pressed={idPrefix === type} onClick={() => { setIdPrefix(type); const digits = identification.replace(/\D/g, '').slice(0, maxIdentificationDigits(type)); setIdentification(digits ? `${type}-${digits}` : '') }}>{type}</button>)}</div><input id="customer-profile-identification" required inputMode="numeric" autoComplete="off" value={identification.replace(/^[VEJ]-?/, '')} onChange={e => { const digits = e.target.value.replace(/\D/g, '').slice(0, maxIdentificationDigits(idPrefix)); setIdentification(digits ? `${idPrefix}-${digits}` : '') }} placeholder="12345678" /></div></div>
             <label>Teléfono<input required autoComplete="tel" value={phone} onChange={e => setPhone(e.target.value)} /></label>
             <label className="customer-profile-email-field"><span className="customer-profile-email-label">Correo <small>(opcional)</small></span><input type="email" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} /></label>
           </> : <label>Cédula, teléfono o correo<input required autoComplete="username" value={identifier} onChange={e => setIdentifier(e.target.value)} /></label>}

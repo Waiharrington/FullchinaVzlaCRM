@@ -1,3 +1,4 @@
+import Toast from './Toast'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type UIEvent } from 'react'
 import { createPortal } from 'react-dom'
 import { CalendarDays, ChevronDown, Clock3, Search, Star, ArrowLeft, FileSpreadsheet, ArrowUpDown, X } from 'lucide-react'
@@ -312,7 +313,7 @@ export function ReportExplorer() {
           <button onClick={() => downloadExcel(active, table.columns, filteredRows.map(pair => pair.row))}><FileSpreadsheet size={16} /> Excel</button>
         </div>}
       </div>
-      {error && <p className="report-error" role="alert">{error}</p>}
+      {error && <Toast type="error" message={error} onClose={() => setError('')} />}
       {active && !table && !error && <div className="report-results-skeleton" aria-label="Cargando reporte" aria-busy="true"><div className="report-skeleton-summary"><i /><i /></div><div className="report-skeleton-table" aria-hidden="true">{Array.from({ length: 5 }, (_, row) => <div className="report-skeleton-row" key={row}><span className="report-skeleton-field"><i /><b /></span><span className="report-skeleton-field"><i /><b /></span><span className="report-skeleton-field"><i /><b /></span><span className="report-skeleton-field"><i /><b /></span></div>)}</div></div>}
       {table && !error && <>
         <div className="report-result-heading"><span>{filteredRows.length} resultados</span>{table.total && <strong className="report-result-total">Total: {table.total}</strong>}</div>

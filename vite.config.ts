@@ -84,10 +84,27 @@ function localPerformanceProbe(): Plugin {
   }
 }
 
+// Identificador de esta versión: la app lo compara con /version.json para actualizarse sola.
+const appVersion = process.env.VERCEL_GIT_COMMIT_SHA && !process.env.VERCEL_DEPLOYMENT_ID
+  ? process.env.VERCEL_GIT_COMMIT_SHA
+  : process.env.VERCEL_DEPLOYMENT_ID ?? String(Date.now())
+
+function versionFile(): Plugin {
+  return {
+    name: 'version-file',
+    apply: 'build',
+    generateBundle() {
+      this.emitFile({ type: 'asset', fileName: 'version.json', source: JSON.stringify({ version: appVersion }) })
+    },
+  }
+}
+
 export default defineConfig({
+  define: { __APP_VERSION__: JSON.stringify(appVersion) },
   plugins: [
     react(),
     localPerformanceProbe(),
+    versionFile(),
     VitePWA({
       // No activar una versión nueva a mitad de una sesión: autoUpdate hace
       // que el cliente recargue la página en cuanto el SW nuevo toma control.

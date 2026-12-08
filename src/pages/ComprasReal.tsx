@@ -594,7 +594,7 @@ export function ComprasReal() {
         <div className={`cmp-modal-overlay cmp-purchase-overlay ${closingForm ? 'closing' : ''}`} onMouseDown={(event) => { if (event.target === event.currentTarget) closePurchaseForm() }}>
         <div className="cmp-card cmp-purchase-modal" role="dialog" aria-modal="true" aria-labelledby="new-purchase-title">
           <div className="cmp-purchase-header"><h3 id="new-purchase-title" className="cmp-card-title"><ShoppingBag size={18} style={{ color: '#e11d2a' }} /> {editingPurchaseId ? 'Editar Compra' : 'Nueva Compra'}</h3><button type="button" className="cmp-icon-btn" aria-label="Cerrar" onClick={closePurchaseForm}><X size={20} /></button></div>
-          {error && <div className="cmp-form-error" role="alert">{error}</div>}
+          {error && <Toast type="error" message={error} onClose={() => setError('')} />}
           {aiReviewNote && <div className="cmp-ai-review"><Sparkles size={16} /> {aiReviewNote}</div>}
           <form onSubmit={handleSubmit}>
             <div className="cmp-form-grid">

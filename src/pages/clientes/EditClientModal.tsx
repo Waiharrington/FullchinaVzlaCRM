@@ -1,3 +1,4 @@
+import Toast from '../../components/Toast'
 import { useState, type FormEvent } from 'react'
 import { createPortal } from 'react-dom'
 import { MapPin, Phone } from 'lucide-react'
@@ -105,7 +106,7 @@ export function EditClientModal({ customer, onClose, onSaved }: EditClientModalP
             </div>
           </div>
 
-          {error && <p className="login-error mt-2">{error}</p>}
+          {error && <Toast type="error" message={error} onClose={() => setError('')} />}
 
           <div className="modal-actions-row-right mt-4">
             <button type="button" className="btn-modal-cancel" onClick={requestClose}>Cancelar</button>

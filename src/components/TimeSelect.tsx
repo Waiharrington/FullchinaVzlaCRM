@@ -1,3 +1,4 @@
+import Toast from './Toast'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Check, ChevronDown, Clock3 } from 'lucide-react'
@@ -172,6 +173,6 @@ export function TimeSelect({ value, onChange, label }: TimeSelectProps) {
       </div>
       <button type="button" className="fc-time-picker-done" onClick={applyTime}><Check size={14} /> Aplicar hora</button>
     </div>, document.body)}
-    {error && <small className="fc-time-picker-error" id={`${label.replace(/\W+/g, '-').toLowerCase()}-time-error`} role="alert">{error}</small>}
+    {error && <Toast type="error" message={error} onClose={() => setError('')} />}
   </div>
 }

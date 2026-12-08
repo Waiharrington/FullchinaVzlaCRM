@@ -1,3 +1,4 @@
+import Toast from '../components/Toast'
 import { useState, useMemo, useEffect, useCallback, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { useAuth } from '../context/auth-context'
@@ -865,7 +866,7 @@ export function Inventario() {
           </div>
         </div>
       </div>
-      {successMessage && <div className="inv-success" role="status">{successMessage}<button onClick={() => setSuccessMessage('')} aria-label="Cerrar mensaje">×</button></div>}
+      {successMessage && <Toast type="success" message={successMessage} onClose={() => setSuccessMessage('')} />}
       {inventoryActionError && <div className="inv-import-alert" role="alert"><span>{inventoryActionError}</span><div className="inv-import-alert-actions"><button type="button" onClick={() => void fetchAll(true)}>Reintentar</button><button type="button" onClick={() => setInventoryActionError('')} aria-label="Cerrar mensaje">×</button></div></div>}
       {inventoryImportPreview && createPortal(
         <div className="inv-modal-overlay" role="presentation" onClick={() => !inventoryImportBusy && setInventoryImportPreview(null)}>
@@ -958,7 +959,7 @@ export function Inventario() {
                 </div>
               )}
 
-              {modalError && <p className="inv-form-error" role="alert">{modalError}</p>}
+              {modalError && <Toast type="error" message={modalError} onClose={() => setModalError('')} />}
               {modalLoading ? (
                 <LoadingSkeleton label="Cargando movimientos de inventario" count={4} />
               ) : filteredIngredientMovements.length === 0 ? (
@@ -1059,7 +1060,7 @@ export function Inventario() {
                 </label>
               </div>
               <p className="inv-form-hint">La existencia del producto se ajusta con los botones + y − de la tabla.</p>
-              {modalError && <p className="inv-form-error" role="alert">{modalError}</p>}
+              
               <button className="inv-generate-order-btn" disabled={modalLoading}>{modalLoading ? <Loader2 className="spin" size={17} /> : <Save size={17} />} Guardar cambios</button>
             </form>}
             {modalMode === 'adjust' && <form onSubmit={saveAdjustment}>
@@ -1067,7 +1068,7 @@ export function Inventario() {
               <div className="inv-current-stock"><small>Stock actual</small><strong>{selectedIngredient.currentStock} {selectedIngredient.unitSymbol}</strong></div>
               <div className="inv-form-grid"><label className="wide"><span>Cantidad ({selectedIngredient.unitSymbol})</span><DecimalInput autoFocus min="0" value={adjustment.quantity} onValueChange={e => setAdjustment(a => ({ ...a, quantity: e }))} placeholder="Cantidad" /></label><label className="wide"><span>Motivo del ajuste</span><textarea value={adjustment.notes} onChange={e => setAdjustment(a => ({ ...a, notes: e.target.value }))} placeholder="Ej. conteo físico, merma, recepción manual…" /></label></div>
               {Number(adjustment.quantity) > 0 && <div className="inv-current-stock inv-next-stock"><small>Quedará en</small><strong>{Math.round((selectedIngredient.currentStock + adjustment.direction * Number(adjustment.quantity)) * 1000) / 1000} {selectedIngredient.unitSymbol}</strong></div>}
-              {modalError && <p className="inv-form-error" role="alert">{modalError}</p>}
+              
               <button className={`inv-generate-order-btn ${adjustment.direction < 0 ? 'danger' : ''}`} disabled={modalLoading}>{modalLoading ? <Loader2 className="spin" size={17} /> : adjustment.direction > 0 ? <Plus size={17} /> : <Minus size={17} />} {adjustment.direction > 0 ? 'Registrar entrada' : 'Registrar salida'}</button>
             </form>}
           </div>

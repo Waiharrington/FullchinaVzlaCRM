@@ -1,3 +1,4 @@
+import Toast from '../../components/Toast'
 import { createPortal } from 'react-dom'
 import { StyledSelect } from '../../components/StyledSelect'
 import { Phone, IdCard, MapPin, Info } from 'lucide-react'
@@ -152,7 +153,7 @@ export function NewClientModal({
               </span>
             </div>
 
-            {error && <div className="client-modal-error" role="alert">{error}</div>}
+            {error && <Toast type="error" message={error} />}
 
             <div className="modal-actions-row-right mt-4">
               <button type="button" className="btn-modal-cancel" disabled={creating} onClick={() => onClose()}>

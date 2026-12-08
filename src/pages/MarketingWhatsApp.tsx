@@ -1,3 +1,4 @@
+import Toast from '../components/Toast'
 import { confirmDialog } from '../components/ConfirmDialog'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -469,7 +470,7 @@ export function MarketingWhatsApp() {
             <div><span className="wa-eyebrow">Campaña manual</span><h2>Crear mensaje</h2><p>Elige público y mensaje.</p></div>
           </header>
 
-          {sentNotice && <div className="wa-notice" role="status"><CheckCircle2 size={16} /><span>{sentNotice}</span></div>}
+          {sentNotice && <Toast type="success" message={sentNotice} onClose={() => setSentNotice('')} />}
           {minutesUntilCampaignCutoff() === null && <div className="wa-detail-error" role="alert"><TriangleAlert size={16} /><div><strong>Fuera de horario</strong><p>Las campañas solo se envían de 8:00 a. m. a 10:00 p. m. (hora de Caracas). Si envías ahora, el bot las cancelará. Prográmalas para mañana después de las 8:00 a. m.</p></div></div>}
           <form onSubmit={handleSendMessage} className="wa-compose-form">
             <div className="wa-audience-switch" role="tablist" aria-label="Tipo de público">

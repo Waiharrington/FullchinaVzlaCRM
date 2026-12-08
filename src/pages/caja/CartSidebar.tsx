@@ -1,3 +1,4 @@
+import Toast from '../../components/Toast'
 import type { CustomerOption } from './model'
 import { type ReactNode } from 'react'
 import { MoneyWithBcv } from '../../components/MoneyWithBcv'
@@ -592,7 +593,7 @@ export function CartSidebar({ mobileCartOpen, embedded, isPhoneViewport, mobileC
 
 
 
-            {payError && <p className="pay-error">{payError}</p>}
+            {payError && <Toast type="error" message={payError} />}
 
 
 

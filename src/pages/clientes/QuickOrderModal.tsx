@@ -1,3 +1,4 @@
+import Toast from '../../components/Toast'
 import { useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Minus, Plus, Search, X } from 'lucide-react'
@@ -138,7 +139,7 @@ export function QuickOrderModal({ bcvRate, client, isDemoMode, onClose, onCreate
           </div>
         </div>
 
-        {error && <p className="login-error mt-2">{error}</p>}
+        {error && <Toast type="error" message={error} onClose={() => setError('')} />}
         {isDemoMode && <p className="modal-sub-desc quick-order-demo-note">Vista previa — en modo demo no se crean pedidos reales.</p>}
 
         <div className="quick-order-total-row mt-3">

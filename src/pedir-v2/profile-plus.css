@@ -148,3 +148,12 @@
 .public-menu-page .customer-profile-page.customer-profile-auth *:not(.customer-profile-submit svg):not([class*="spinner"]):not(.fc-skeleton) { animation-duration: .18s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; filter: none; }
 .public-menu-page .customer-profile-auth .customer-profile-submit::after,
 .public-menu-page .customer-profile-auth .customer-profile-existing::after { display: none !important; }
+
+/* Cédula con selector V / E / J (círculos exactos), como en el carrito. */
+.customer-id-field { display: grid; gap: 6px; }
+.customer-id-field > label { font-weight: 700; }
+html .customer-profile-form .customer-id-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+html .customer-profile-form .customer-id-types { display: flex; flex: 0 0 auto; gap: 4px; }
+html .customer-profile-form .customer-id-types button { box-sizing: border-box; flex: 0 0 40px; width: 40px; height: 40px; min-width: 40px; min-height: 40px; padding: 0; border: 1px solid rgba(255, 255, 255, .16); border-radius: 50%; background: rgba(255, 255, 255, .06); color: #cfc6c4; font-weight: 800; cursor: pointer; transition: background .15s, color .15s; }
+html .customer-profile-form .customer-id-types button[aria-pressed='true'] { border-color: #d81420; background: #d81420; color: #fff; }
+html .customer-profile-form .customer-id-row input { flex: 1 1 0; width: 100%; min-width: 0; }

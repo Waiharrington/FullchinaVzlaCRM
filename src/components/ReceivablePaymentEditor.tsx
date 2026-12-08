@@ -1,3 +1,4 @@
+import Toast from './Toast'
 import { useEffect, useMemo, useState } from 'react'
 import { Plus, Trash2 } from 'lucide-react'
 import { StyledSelect } from './StyledSelect'
@@ -239,7 +240,7 @@ export function ReceivablePaymentEditor({ credit, accounts, exchangeRate, saving
     {totalUsd > credit.balancePending && <p className="receivable-editor-error">El abono total supera el saldo pendiente.</p>}
     {totalUsd <= credit.balancePending && totalUsd > 0 && <small>Saldo después del abono: ${(credit.balancePending - totalUsd).toFixed(2)}</small>}
     <label>Nota (opcional)<input type="text" maxLength={160} value={notes} onChange={event => setNotes(event.target.value)} /></label>
-    {error && <p className="receivable-editor-error" role="alert">{error}</p>}
+    {error && <Toast type="error" message={error} />}
     <button type="submit" className="receivable-editor-submit" disabled={saving || !totalUsd || totalUsd > credit.balancePending || lineData.some(line => !line.draft.accountId || line.appliedUsd <= 0 || (line.requiresReference && !line.draft.reference.trim()) || (line.draft.method === 'cash' && (line.receivedUsd < line.appliedUsd || (line.changeUsd > 0 && (!line.draft.changeAccountId || (line.draft.changeCurrency === 'VES' && !bcv))) || (line.draft.receivedCurrency === 'VES' && !bcv))) || (line.selectedAccount?.currency === 'VES' && !bcv))}>{saving ? 'Registrando…' : 'Confirmar abono'}</button>
   </form>
 }
