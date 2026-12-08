@@ -147,7 +147,7 @@
 @keyframes pd-lamp-on { 0% { opacity: .9; } 14% { opacity: 0; } 30% { opacity: 1; } 44% { opacity: .2; } 60%, 100% { opacity: 1; } }
 .pd-hero-photo .pd-photo-steam i { width: 30px; height: 130px; animation: pd-wisp 3.2s calc(.8s + var(--o, 0s)) ease-in-out infinite; }
 .pd-hero-photo.is-zoomed :is(.pd-photo-steam, .pd-hero-photo-light, .pd-hero-photo-hint) { opacity: 0; animation: none; }
-.pd-hero-photo-hint { position: absolute; left: 14px; top: 20px; padding: 8px 13px; border-radius: 12px; color: #fff; background: rgba(10, 7, 6, .72); font-size: 13px; font-weight: 650; pointer-events: none; animation: pd-fade-out .4s 4s both; }
+.pd-hero-photo-hint { position: absolute; left: 14px; top: max(20px, calc(env(safe-area-inset-top, 0px) + 10px)); padding: 8px 13px; border-radius: 12px; color: #fff; background: rgba(10, 7, 6, .72); font-size: 13px; font-weight: 650; pointer-events: none; animation: pd-fade-out .4s 4s both; }
 /* La foto misma se desvanece antes de su borde: así no queda ninguna línea al unirse con el texto. */
 .pd-hero-photo { -webkit-mask-image: linear-gradient(#000 calc(100% - 190px), rgba(0, 0, 0, .55) calc(100% - 110px), rgba(0, 0, 0, .12) calc(100% - 52px), transparent calc(100% - 14px)); mask-image: linear-gradient(#000 calc(100% - 190px), rgba(0, 0, 0, .55) calc(100% - 110px), rgba(0, 0, 0, .12) calc(100% - 52px), transparent calc(100% - 14px)); }
 .ppdm-image::after { content: ''; position: absolute; z-index: 1; inset: auto 0 -1px; height: 200px; background: linear-gradient(transparent, rgba(14, 9, 8, .5) 60%, transparent); pointer-events: none; }
