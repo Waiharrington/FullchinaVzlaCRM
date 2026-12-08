@@ -34,7 +34,7 @@ export function buildPromotionWhatsAppMessage(promo: PromotionForMessage): strin
     : null
 
   return [
-    '¡Hola [Nombre]! 👋',
+    '¡Hola [Nombre]! 👋🏻',
     '',
     heading || null,
     `*${title}*`,

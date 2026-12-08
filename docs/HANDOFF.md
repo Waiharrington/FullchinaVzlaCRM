@@ -1,9 +1,21 @@
 # Estado y continuidad de FullChinaVzla
 
-## Avisos, toasts, actualización sola y registro (2026-12-08, app publicada; base de datos PENDIENTE)
+## Emojis con tono de piel (2026-12-08, publicado y aplicado)
+- Notificaciones: «¡Pa' la cocina!» usa 👨🏻‍🍳 y «¡Entregada!» usa 🙌🏻 (migración `20261208030000_push_emoji_skin_tone.sql`, aplicada en el VPS).
+- Mensaje de promoción por WhatsApp: 👋 pasa a 👋🏻.
+- Regla: se pueden usar personas y manos, siempre con tono de piel, nunca amarillas.
+
+## Aviso «¡Cuenta creada!» en el perfil (2026-12-08)
+
+Tras `17767d2` la clienta entra directo al perfil al crear su cuenta, pero el aviso solo se dibujaba en el
+formulario y nunca se veía. Ahora sale en el perfil, cuando ya cargó (`src/components/CustomerLoyaltyProfile.tsx`).
+Commit `a02a1e4` (firma de Wai), publicado con `vercel --prod`. Lint, build y 358 pruebas pasan.
+Lámina 7 del carrusel regrabada con el flujo nuevo (borradores en `carrusel-instagram/out/v4/`).
+
+## Avisos, toasts, actualización sola y registro (2026-12-08, app publicada y base de datos aplicada)
 
 - **Avisos del teléfono** con emojis (elegido por la usuaria): migración `20261208010000_push_titles_personality.sql`
-  (solo títulos). **Pendiente de aplicar en el VPS junto con `20261208020000_push_new_customer_account.sql`** (aviso al crear cuenta de cliente). Respaldo ya hecho: `/root/backups/pre_push_titles_20261208_160857.dump`; las funciones vivas coinciden con el repo. Acceso: carpeta `Downloads/Inicia Aqui`. Ícono pequeño de Android:
+  (solo títulos). Aplicada el 2026-12-08 junto con `20261208020000_push_new_customer_account.sql` (aviso al crear cuenta). Respaldo previo: `/root/backups/pre_push_titles_20261208_160857.dump`; las funciones vivas coinciden con el repo. Acceso: carpeta `Downloads/Inicia Aqui`. Ícono pequeño de Android:
   `public/icons/notification-badge.png` (silueta blanca).
 - **Toasts** (`Toast.tsx`): estilo iPhone, desde arriba, con sonido (`lib/toastSound.ts`). Los mensajes que estaban
   metidos en pantallas y ventanas ahora son toasts. Siguen fijos: errores de carga con «Reintentar» y las guías junto a un campo.
@@ -627,4 +639,5 @@ Se creó y validó el backup `/root/fullchina-backups/fullchinavzla-pre-public-o
 - **Arreglo**: `pedir.html` e `index.html` incluyen un `@media (prefers-color-scheme: dark)` que repite exactamente los mismos colores (no cambia el diseño); sirve de señal para que Samsung Internet use el tema del sitio. Pendiente que el amigo lo confirme en su A14; en versiones viejas del navegador puede no bastar (desactivar el tema oscuro del navegador).
 
 ## Bitácora de Cambios
-* **[2026-12-08]:** avisos con emojis, toasts con sonido, actualización sola con aviso, entrada directa al registrarse y cédula V/E/J. Siguiente: publicar y aplicar la migración en el VPS con autorización.
+* **[2026-12-08]:** avisos con emojis, toasts con sonido, actualización sola con aviso, entrada directa al registrarse y cédula V/E/J. Publicado (commit 17767d2) y migraciones aplicadas en el VPS. Siguiente: probar sonido y avisos en un teléfono real.
+* **[2026-12-08]:** emojis de personas y manos con tono de piel (notificaciones y promoción). Publicado y aplicado con respaldo (`pre_emoji_skin_20261208_172604.dump`). Siguiente: probar avisos en un teléfono real.
