@@ -27,16 +27,16 @@ LOCAL_ORDER_TEST_MODE ? <div className="public-success"><Firecrackers /><span cl
                 <Firecrackers />
                 <span className="pd-sent-wok" aria-hidden="true"><Wok /></span>
                 <span className="pd-stamp" aria-hidden="true">Enviado</span>
-                <h3 className="pd-sent-title"><span><Fit>Falta un paso</Fit></span> <small><Fit>Confírmalo por WhatsApp</Fit></small></h3>
+                <h3 className="pd-sent-title"><span><Fit>¡Pedido enviado!</Fit></span> <small><Fit>Ahora te escribimos por WhatsApp</Fit></small></h3>
                 <strong className="public-track-code">#{orderCode || 'WEB-PENDIENTE'}</strong>
-                <p>Ya recibimos tu pedido. <b>No tienes que enviarlo otra vez:</b> en un momento te llegará la comanda por WhatsApp{(sentSummary?.phone ?? phone) ? <> al <b className="public-track-phone">{sentSummary?.phone ?? phone}</b></> : null} para que la revises y la confirmes respondiendo.</p>
+                <p><b>No tienes que escribirnos ni enviar nada.</b> Espera nuestro mensaje: en unos minutos te escribimos por WhatsApp{(sentSummary?.phone ?? phone) ? <> al <b className="public-track-phone">{sentSummary?.phone ?? phone}</b></> : null} con tu pedido. Solo respóndelo para confirmarlo.</p>
               </div>
               <section className="public-track-next" aria-labelledby="public-track-next-title">
                 <h4 id="public-track-next-title">¿Qué sigue?</h4>
                 <ol>
                   <li className="is-done"><span><Check aria-hidden="true" /></span><div><strong>Pedido recibido</strong><small>Lo registramos en Full China.</small></div></li>
-                  <li className="is-next"><span>2</span><div><strong>Te llega la comanda por WhatsApp</strong><small>La enviamos automáticamente al número que indicaste.</small></div></li>
-                  <li><span>3</span><div><strong>Confírmala respondiendo</strong><small>Respóndenos por WhatsApp para confirmar los detalles y el pago.</small></div></li>
+                  <li className="is-next"><span>2</span><div><strong>Espera nuestro WhatsApp</strong><small>Nosotros te escribimos al número que indicaste.</small></div></li>
+                  <li><span>3</span><div><strong>Responde ese mensaje</strong><small>Así confirmas tu pedido y coordinamos el pago.</small></div></li>
                   <li><span>4</span><div><strong>{(sentSummary?.orderType ?? orderType) === 'delivery' ? 'Te lo llevamos' : 'Lo retiras en Full China'}</strong><small>{(sentSummary?.orderType ?? orderType) === 'delivery' ? 'Te avisamos cuando salga el delivery.' : `Hora de retiro: ${describePickupTime(pickupTime)} · Te avisamos cuando esté listo.`}</small></div></li>
                 </ol>
               </section>
