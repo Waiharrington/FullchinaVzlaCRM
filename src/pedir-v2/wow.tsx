@@ -1,5 +1,5 @@
-import { useRef, useState, type CSSProperties, type PointerEvent } from 'react'
-import { Check, ChevronsRight, LoaderCircle } from 'lucide-react'
+import { useState, type CSSProperties } from 'react'
+import { Check, LoaderCircle, Send } from 'lucide-react'
 import { formatPickupClock, isValidPublicIdentification, normalizeVenezuelanPhone } from '../lib/publicOrderRules'
 import { cartLineKey, cartProductName, payLabel, type PayMethod } from '../lib/publicMenuFormat'
 import { type WebOrderCartItem } from '../lib/publicOrders'
@@ -98,46 +98,17 @@ export function TimeChips({ value, slots, onChange }: { value: string; slots: st
   )
 }
 
-/** Botón de envío: se puede deslizar la perilla o simplemente tocarlo. */
-export function SendSlider({ submitting, onSend }: { submitting: boolean; onSend: () => void }) {
-  const [offset, setOffset] = useState(0)
-  const drag = useRef({ start: 0, room: 0, moved: false, active: false })
-
-  const down = (event: PointerEvent<HTMLButtonElement>) => {
-    const button = event.currentTarget
-    drag.current = { start: event.clientX, room: Math.max(1, button.clientWidth - 56), moved: false, active: true }
-    button.setPointerCapture?.(event.pointerId)
-  }
-  const move = (event: PointerEvent<HTMLButtonElement>) => {
-    const state = drag.current
-    if (!state.active) return
-    const distance = Math.min(state.room, Math.max(0, event.clientX - state.start))
-    if (distance > 8) state.moved = true
-    setOffset(state.moved ? distance : 0)
-  }
-  const up = (event: PointerEvent<HTMLButtonElement>) => {
-    const state = drag.current
-    if (!state.active) return
-    state.active = false
-    setOffset(0)
-    if (state.moved && event.clientX - state.start >= state.room * 0.65) onSend()
-  }
-  const cancel = () => { drag.current.active = false; setOffset(0) }
-
+/** Botón de envío: un toque envía el pedido; mientras se envía queda bloqueado. */
+export function SendButton({ submitting, onSend }: { submitting: boolean; onSend: () => void }) {
   return (
     <button
       type="button"
-      className={`public-primary whatsapp public-whatsapp-cta pd-slider ${submitting ? 'is-sending' : ''}`}
+      className={`public-primary whatsapp public-whatsapp-cta ${submitting ? 'is-sending' : ''}`}
       disabled={submitting}
       aria-busy={submitting}
-      onPointerDown={down}
-      onPointerMove={move}
-      onPointerUp={up}
-      onPointerCancel={cancel}
-      // El clic que sigue a un arrastre ya se resolvió al soltar.
-      onClick={() => { if (drag.current.moved) { drag.current.moved = false; return } onSend() }}
+      onClick={onSend}
     >
-      <span className="public-confirm-check" aria-hidden="true" style={{ transform: `translateX(${offset}px)` }}>{submitting ? <LoaderCircle className="public-confirm-spinner" /> : <ChevronsRight />}</span>
+      <span className="public-confirm-check" aria-hidden="true">{submitting ? <LoaderCircle className="public-confirm-spinner" /> : <Send />}</span>
       <span className="public-whatsapp-copy"><strong>{submitting ? 'Enviando pedido…' : 'Enviar pedido'}</strong></span>
     </button>
   )

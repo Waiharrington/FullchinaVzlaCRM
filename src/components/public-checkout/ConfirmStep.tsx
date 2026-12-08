@@ -5,7 +5,7 @@ import { Pencil, MapPin, UserRound, Wallet, MessageSquareText, ShieldCheck } fro
 import { describePickupTime } from '../../lib/publicOrderRules'
 import Toast from '../../components/Toast'
 import { Fit, Thumb, Wok } from '../../pedir-v2/ui'
-import { SendSlider } from '../../pedir-v2/wow'
+import { SendButton } from '../../pedir-v2/wow'
 import { type WebOrderCartItem } from '../../lib/publicOrders'
 
 interface ConfirmStepProps {
@@ -43,7 +43,7 @@ export function ConfirmStep({ address, addressReference, cart, closeCart, delive
               <div className="public-total public-review-total"><span>Subtotal productos</span><strong>{money(total)}{priceBs(total) && <small className="public-total-bs">{priceBs(total)}</small>}</strong><div className="public-delivery-total-label">{orderType === 'delivery' ? 'Delivery' : 'Retiro'}</div><div className={`public-delivery-total-value ${orderType === 'takeaway' ? 'is-pickup' : ''}`}>{orderType === 'delivery' ? deliveryFeeText : 'En el local'}</div><b>Total <em>{money(orderTotal)}{priceBs(orderTotal) && <small className="public-total-bs">{priceBs(orderTotal)}</small>}</em></b></div>
                <div className="public-confirm-info"><button type="button" onClick={() => setStep(orderType === 'delivery' ? 'address' : 'pickup')}><MapPin /><div><strong>{orderType === 'delivery' ? 'Dirección de entrega' : 'Entrega'}</strong><span>{orderType === 'delivery' ? address : 'Retirar en Full China'}</span><small>{orderType === 'delivery' ? addressReference || 'Sin referencia adicional' : `Hora de retiro: ${describePickupTime(pickupTime)}`}</small></div><b>Editar</b></button><button type="button" onClick={() => setStep('details')}><UserRound /><div><strong>Datos de contacto</strong><span>{name}</span><small>{phone}</small></div><b>Editar</b></button><button type="button" onClick={() => setStep('details')}><Wallet /><div><strong>Método de pago</strong><span>{payMode === 'mixed' ? `${payLabel(payPrimary)} + ${payLabel(paySecondary)}` : payLabel(payPrimary)}</span><small>{payMode === 'mixed' ? 'Pago mixto: coordinamos cuánto va por cada método' : 'Coordinamos el pago por WhatsApp'}</small></div><b>Editar</b></button>{notes.trim() && <button type="button" onClick={() => setStep('details')}><MessageSquareText /><div><strong>Indicaciones para la cocina</strong><span className="public-confirm-info-notes">{notes.trim()}</span><small>Se enviarán con tu pedido</small></div><b>Editar</b></button>}{orderType === 'delivery' && deliveryNotes.trim() && <button type="button" onClick={() => setStep('address')}><MessageSquareText /><div><strong>Instrucciones para el repartidor</strong><span className="public-confirm-info-notes">{deliveryNotes.trim()}</span><small>Se enviarán con tu pedido</small></div><b>Editar</b></button>}</div>{error && <Toast type="error" message={error} onClose={() => setError('')} />}</div></div>
               {submitting && <span className="pd-sending-wok" aria-hidden="true"><Wok /></span>}
-              <SendSlider submitting={submitting} onSend={() => { void submitOrder() }} /><p className="public-order-security"><ShieldCheck aria-hidden="true" /><span>Después lo confirmas por WhatsApp</span></p>
+              <SendButton submitting={submitting} onSend={() => { void submitOrder() }} /><p className="public-order-security"><ShieldCheck aria-hidden="true" /><span>Después lo confirmas por WhatsApp</span></p>
             </div>
   )
 }
