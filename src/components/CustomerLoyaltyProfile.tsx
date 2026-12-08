@@ -663,13 +663,14 @@ export function CustomerLoyaltyProfile({ onRepeatOrder, favoriteIds = [], onTogg
           return
         }
         session = loginData
-        setNotice('¡Cuenta creada! Tu tarjeta comienza desde cero y sumará visitas en las comandas que pagues desde hoy.')
         setMode('login')
       }
       const { error: sessionError } = await customerSupabase.auth.setSession({ access_token: session.access_token, refresh_token: session.refresh_token })
       if (sessionError) throw sessionError
       sessionEstablished = true
       await loadProfile()
+      // El aviso sale ya en el perfil (antes se perdía al pasar del formulario al perfil).
+      if (mode === 'register') setNotice('¡Cuenta creada! Tu tarjeta comienza desde cero y sumará visitas en las comandas que pagues desde hoy.')
     } catch (cause) {
       setProfileLoading(false)
       if (sessionEstablished) failProfileLoad(true)
@@ -745,6 +746,7 @@ export function CustomerLoyaltyProfile({ onRepeatOrder, favoriteIds = [], onTogg
   const stamps = availableRewards.length ? threshold : profile.current_cycle_visits ?? profile.total_visits % threshold
   const displayedRewards = availableRewards.length
   return <main ref={profileRootRef} className="customer-profile-page customer-profile-member"><section className="customer-profile-dashboard">
+    {notice && <Toast type="success" message={notice} onClose={() => setNotice('')} duration={4500} />}
     {celebration && createPortal(<div className="customer-celebration-backdrop" onClick={closeCelebration}><div ref={celebrationDialog} className={`customer-stamp-celebration${celebration.complete ? ' is-complete' : ''}`} role="dialog" aria-modal="true" aria-labelledby="customer-celebration-title" onClick={event => event.stopPropagation()}>
       <button ref={celebrationClose} type="button" className="customer-celebration-close" aria-label="Cerrar celebración" onClick={closeCelebration}>×</button>
       <div key={celebration.id} className="customer-celebration-confetti" aria-hidden="true">{Array.from({ length: 36 }, (_, i) => <i key={i} style={{ '--piece-x': `${(i * 37) % 100}%`, '--piece-delay': `${(i % 9) * (celebration.complete ? .02 : .12)}s`, '--piece-turn': `${i * 47}deg`, '--piece-drift': `${(i % 2 ? 1 : -1) * (20 + i % 5 * 13)}px`, '--piece-color': ['#ff3851', '#ffd269', '#ff9850'][i % 3] } as CSSProperties} />)}</div>
