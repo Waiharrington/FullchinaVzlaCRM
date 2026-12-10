@@ -93,8 +93,20 @@ describe('buildOrderPayments', () => {
     expect(payments.map(p => p.amount)).toEqual([10, 12])
     expect(payments[1]).toMatchObject({ method: 'mobile', referenceNumber: 'R9' })
     expect(() => buildOrderPayments(split({ splitPrimaryAmountUsd: 22 }))).toThrow('dos montos mayores a cero')
-    expect(() => buildOrderPayments(split({ splitSecondaryMethod: 'cash' }))).toThrow('dos métodos de pago diferentes')
+    expect(() => buildOrderPayments(split({ splitPrimaryMethod: 'mobile', splitPrimaryReference: 'R1', splitSecondaryMethod: 'mobile' }))).toThrow('dos métodos de pago diferentes')
+    expect(() => buildOrderPayments(split({ splitSecondaryMethod: 'cash' }))).toThrow('uno debe ser en dólares y el otro en bolívares')
     expect(() => buildOrderPayments(split({ splitSecondaryReference: '' }))).toThrow('referencia del segundo método')
+  })
+
+  it('pago combinado permite efectivo en dólares y efectivo en bolívares', () => {
+    const { payments } = buildOrderPayments(base({
+      selectedPaymentTab: 'split', splitPrimaryAmountUsd: 10, splitPrimaryCashReceived: '10', changeAccountId: '',
+      splitSecondaryMethod: 'cash', splitSecondaryCashCurrency: 'VES', splitSecondaryCashReceived: '9600',
+      splitSecondaryAccountId: 'ves',
+    }))
+    expect(payments.map(p => p.amount)).toEqual([10, 12])
+    expect(payments[0]).toMatchObject({ method: 'cash', receivedCurrency: 'USD', accountId: 'usd' })
+    expect(payments[1]).toMatchObject({ method: 'cash', receivedCurrency: 'VES', receivedAmount: 9600, receivedExchangeRate: 800, accountId: 'ves' })
   })
 
   it('exige la cuenta destino en cualquier método', () => {

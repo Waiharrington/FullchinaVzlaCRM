@@ -1,6 +1,7 @@
 import { calculateCashChange, parseMoneyInput } from '../../lib/money'
 import type { FinancialAccount, OrderPaymentComponent, PaymentMethod, PersonalAccountOption } from '../../lib/dataService'
 import { requiresPaymentReference } from './model'
+import { splitConflictMessage, splitMethodsConflict } from '../../lib/splitPayment'
 
 type Currency = 'USD' | 'VES'
 type SplitMethod = Exclude<PaymentMethod, 'zelle' | 'other' | 'personal_account'>
@@ -107,8 +108,8 @@ export function buildPayment(input: BuildPaymentInput): BuiltPayment {
     if (primaryAmount <= 0 || secondaryAmount <= 0) {
       throw new Error('El pago combinado necesita dos montos mayores a cero')
     }
-    if (primary.method === secondary.method) {
-      throw new Error('Selecciona dos métodos de pago diferentes')
+    if (splitMethodsConflict(primary, secondary)) {
+      throw new Error(splitConflictMessage(primary.method))
     }
     if (requiresPaymentReference(primary.method) && !primary.reference.trim()) {
       throw new Error('Ingresa la referencia del primer método')

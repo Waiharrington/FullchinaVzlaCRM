@@ -1,4 +1,5 @@
 import { calculateCashChange, parseMoneyInput } from '../../lib/money'
+import { splitConflictMessage, splitMethodsConflict } from '../../lib/splitPayment'
 import type { FinancialAccount, PaymentMethod, PersonalAccountOption } from '../../lib/dataService'
 import { requiresPaymentReference, type ActivePaymentMethod, type ComandaOrder, type SplitPaymentMethod } from './model'
 
@@ -82,8 +83,8 @@ export function buildOrderPayments(state: OrderPaymentFormState) {
           if (primaryAmount <= 0 || secondaryAmount <= 0) {
             throw new Error('El pago combinado necesita dos montos mayores a cero')
           }
-          if (splitPrimaryMethod === splitSecondaryMethod) {
-            throw new Error('Selecciona dos métodos de pago diferentes')
+          if (splitMethodsConflict({ method: splitPrimaryMethod, cashCurrency: splitPrimaryCashCurrency }, { method: splitSecondaryMethod, cashCurrency: splitSecondaryCashCurrency })) {
+            throw new Error(splitConflictMessage(splitPrimaryMethod))
           }
           if (requiresPaymentReference(splitPrimaryMethod) && !splitPrimaryReference.trim()) {
             throw new Error('Ingresa la referencia del primer método')

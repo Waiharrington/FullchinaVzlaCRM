@@ -124,8 +124,34 @@ describe('buildPayment · pago combinado', () => {
   })
 
   it('rechaza el mismo método dos veces', () => {
-    expect(() => buildPayment(split({ splitSecondary: leg({ method: 'cash', accountId: 'acc-usd' }) })))
-      .toThrow('dos métodos de pago diferentes')
+    expect(() => buildPayment(split({
+      splitPrimary: leg({ method: 'mobile', accountId: 'acc-ves', reference: 'A1' }),
+      splitSecondary: leg({ method: 'mobile', accountId: 'acc-ves', reference: 'B2' }),
+    }))).toThrow('dos métodos de pago diferentes')
+  })
+
+  it('permite efectivo en dólares y efectivo en bolívares en la misma comanda', () => {
+    const r = buildPayment(split({
+      splitPrimary: leg({ cashReceived: '10', cashCurrency: 'USD', accountId: 'acc-usd' }),
+      splitSecondary: leg({ method: 'cash', cashReceived: '9600', cashCurrency: 'VES', accountId: 'acc-ves' }),
+    }))
+    expect(r.payments.map(p => p.amount)).toEqual([10, 12])
+    expect(r.payments[0]).toMatchObject({ method: 'cash', receivedCurrency: 'USD', accountId: 'acc-usd' })
+    expect(r.payments[1]).toMatchObject({ method: 'cash', receivedCurrency: 'VES', receivedAmount: 9600, receivedExchangeRate: 800, accountId: 'acc-ves' })
+  })
+
+  it('permite lo mismo con el efectivo en bolívares primero', () => {
+    const r = buildPayment(split({
+      splitPrimary: leg({ cashReceived: '8000', cashCurrency: 'VES', accountId: 'acc-ves' }),
+      splitSecondary: leg({ method: 'cash', cashReceived: '12', cashCurrency: 'USD', accountId: 'acc-usd' }),
+    }))
+    expect(r.payments.map(p => p.receivedCurrency)).toEqual(['VES', 'USD'])
+  })
+
+  it('rechaza efectivo en la misma moneda de los dos lados y explica qué hacer', () => {
+    expect(() => buildPayment(split({
+      splitSecondary: leg({ method: 'cash', cashReceived: '12', cashCurrency: 'USD', accountId: 'acc-usd' }),
+    }))).toThrow('uno debe ser en dólares y el otro en bolívares')
   })
 
   it('exige referencia por cada método que la requiere', () => {

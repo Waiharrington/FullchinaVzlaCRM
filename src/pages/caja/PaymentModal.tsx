@@ -1,4 +1,5 @@
 import Toast from '../../components/Toast'
+import { blockedSplitMethod, isSplitCurrencyTaken } from '../../lib/splitPayment'
 import { createPortal } from 'react-dom'
 import { MoneyWithBcv } from '../../components/MoneyWithBcv'
 import { PaymentMethodSelect } from '../../components/PaymentMethodSelect'
@@ -135,7 +136,7 @@ export function PaymentModal({ form, bcvRate, customerName, closingPayment, payi
                       ariaLabel="Primer método de pago"
                       value={splitPrimaryMethod}
                       options={SPLIT_PAYMENT_METHODS}
-                      disabledMethod={splitSecondaryMethod}
+                      disabledMethod={blockedSplitMethod(splitSecondaryMethod)}
                       onChange={(nextMethod) => {
                         const currentUsd = paymentInputToUsd(amountReceived, splitPrimaryMethod, bcvRate, splitPrimaryCashCurrency)
                         setSplitPrimaryMethod(nextMethod)
@@ -152,7 +153,7 @@ export function PaymentModal({ form, bcvRate, customerName, closingPayment, payi
                     {splitPrimaryMethod === 'cash' && (
                       <div className="cash-currency-toggle" role="group" aria-label="Moneda del efectivo del primer método">
                         {(['USD', 'VES'] as const).map((currency) => (
-                          <button key={currency} type="button" className={`cash-currency-btn ${splitPrimaryCashCurrency === currency ? 'active' : ''}`} onClick={() => {
+                          <button key={currency} type="button" disabled={isSplitCurrencyTaken(splitSecondaryMethod, splitSecondaryCashCurrency, splitPrimaryCashCurrency, currency)} className={`cash-currency-btn ${splitPrimaryCashCurrency === currency ? 'active' : ''}`} onClick={() => {
                             const currentUsd = paymentInputToUsd(amountReceived, 'cash', bcvRate, splitPrimaryCashCurrency)
                             const receivedUsd = paymentInputToUsd(splitPrimaryCashReceived, 'cash', bcvRate, splitPrimaryCashCurrency)
                             setSplitPrimaryCashCurrency(currency)
@@ -235,7 +236,7 @@ export function PaymentModal({ form, bcvRate, customerName, closingPayment, payi
                       ariaLabel="Segundo método de pago"
                       value={splitSecondaryMethod}
                       options={SPLIT_PAYMENT_METHODS}
-                      disabledMethod={splitPrimaryMethod}
+                      disabledMethod={blockedSplitMethod(splitPrimaryMethod)}
                       onChange={(nextMethod) => {
                         const currentUsd = paymentInputToUsd(amountReceivedSecondary, splitSecondaryMethod, bcvRate, splitSecondaryCashCurrency)
                         setSplitSecondaryMethod(nextMethod)
@@ -250,7 +251,7 @@ export function PaymentModal({ form, bcvRate, customerName, closingPayment, payi
                     {splitSecondaryMethod === 'cash' && (
                       <div className="cash-currency-toggle" role="group" aria-label="Moneda del efectivo del segundo método">
                         {(['USD', 'VES'] as const).map((currency) => (
-                          <button key={currency} type="button" className={`cash-currency-btn ${splitSecondaryCashCurrency === currency ? 'active' : ''}`} onClick={() => {
+                          <button key={currency} type="button" disabled={isSplitCurrencyTaken(splitPrimaryMethod, splitPrimaryCashCurrency, splitSecondaryCashCurrency, currency)} className={`cash-currency-btn ${splitSecondaryCashCurrency === currency ? 'active' : ''}`} onClick={() => {
                             const currentUsd = paymentInputToUsd(amountReceivedSecondary, 'cash', bcvRate, splitSecondaryCashCurrency)
                             const receivedUsd = paymentInputToUsd(splitSecondaryCashReceived, 'cash', bcvRate, splitSecondaryCashCurrency)
                             setSplitSecondaryCashCurrency(currency)

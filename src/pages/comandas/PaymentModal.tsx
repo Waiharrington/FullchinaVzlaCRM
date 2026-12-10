@@ -1,4 +1,5 @@
 import Toast from '../../components/Toast'
+import { blockedSplitMethod, isSplitCurrencyTaken } from '../../lib/splitPayment'
 import { createPortal } from 'react-dom'
 import { MoneyWithBcv } from '../../components/MoneyWithBcv'
 import { PaymentMethodSelect } from '../../components/PaymentMethodSelect'
@@ -138,7 +139,7 @@ export function PaymentModal({ form, closingPayment, paymentOrder, paymentRate, 
                 <div className="split-payment-grid mt-2">
                   <section className="split-method-card">
                     <div className="split-method-heading"><span className="split-method-number">1</span><span>Primer método</span></div>
-                    <PaymentMethodSelect ariaLabel="Primer método de pago" value={splitPrimaryMethod} options={SPLIT_PAYMENT_METHODS} disabledMethod={splitSecondaryMethod} onChange={(nextMethod) => {
+                    <PaymentMethodSelect ariaLabel="Primer método de pago" value={splitPrimaryMethod} options={SPLIT_PAYMENT_METHODS} disabledMethod={blockedSplitMethod(splitSecondaryMethod)} onChange={(nextMethod) => {
                       const currentUsd = paymentInputToUsd(amountReceived, splitPrimaryMethod, paymentRate)
                       setSplitPrimaryMethod(nextMethod)
                       if (nextMethod === 'cash') setSplitPrimaryCashReceived(currentUsd.toFixed(2))
@@ -165,7 +166,7 @@ export function PaymentModal({ form, closingPayment, paymentOrder, paymentRate, 
                     </span>
                     {splitPrimaryMethod === 'cash' && <>
                       <div className="cash-currency-toggle">
-                        {(['USD','VES'] as const).map(currency => <button key={currency} type="button" className={`cash-currency-btn ${splitPrimaryCashCurrency === currency ? 'active' : ''}`} onClick={() => {
+                        {(['USD','VES'] as const).map(currency => <button key={currency} type="button" disabled={isSplitCurrencyTaken(splitSecondaryMethod, splitSecondaryCashCurrency, splitPrimaryCashCurrency, currency)} className={`cash-currency-btn ${splitPrimaryCashCurrency === currency ? 'active' : ''}`} onClick={() => {
                           const usd = splitPrimaryCashCurrency === 'VES' ? parseMoneyInput(splitPrimaryCashReceived) / (paymentRate || 1) : parseMoneyInput(splitPrimaryCashReceived)
                           setSplitPrimaryCashCurrency(currency)
                           setSplitPrimaryCashReceived((currency === 'VES' ? usd * (paymentRate || 0) : usd).toFixed(2))
@@ -185,7 +186,7 @@ export function PaymentModal({ form, closingPayment, paymentOrder, paymentRate, 
 
                   <section className="split-method-card">
                     <div className="split-method-heading"><span className="split-method-number">2</span><span>Segundo método</span></div>
-                    <PaymentMethodSelect ariaLabel="Segundo método de pago" value={splitSecondaryMethod} options={SPLIT_PAYMENT_METHODS} disabledMethod={splitPrimaryMethod} onChange={(nextMethod) => {
+                    <PaymentMethodSelect ariaLabel="Segundo método de pago" value={splitSecondaryMethod} options={SPLIT_PAYMENT_METHODS} disabledMethod={blockedSplitMethod(splitPrimaryMethod)} onChange={(nextMethod) => {
                       const currentUsd = paymentInputToUsd(amountReceivedSecondary, splitSecondaryMethod, paymentRate)
                       setSplitSecondaryMethod(nextMethod)
                       if (nextMethod === 'cash') setSplitSecondaryCashReceived(currentUsd.toFixed(2))
@@ -210,7 +211,7 @@ export function PaymentModal({ form, closingPayment, paymentOrder, paymentRate, 
                     </span>
                     {splitSecondaryMethod === 'cash' && <>
                       <div className="cash-currency-toggle">
-                        {(['USD','VES'] as const).map(currency => <button key={currency} type="button" className={`cash-currency-btn ${splitSecondaryCashCurrency === currency ? 'active' : ''}`} onClick={() => {
+                        {(['USD','VES'] as const).map(currency => <button key={currency} type="button" disabled={isSplitCurrencyTaken(splitPrimaryMethod, splitPrimaryCashCurrency, splitSecondaryCashCurrency, currency)} className={`cash-currency-btn ${splitSecondaryCashCurrency === currency ? 'active' : ''}`} onClick={() => {
                           const usd = splitSecondaryCashCurrency === 'VES' ? parseMoneyInput(splitSecondaryCashReceived) / (paymentRate || 1) : parseMoneyInput(splitSecondaryCashReceived)
                           setSplitSecondaryCashCurrency(currency)
                           setSplitSecondaryCashReceived((currency === 'VES' ? usd * (paymentRate || 0) : usd).toFixed(2))
