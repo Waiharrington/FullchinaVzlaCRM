@@ -215,6 +215,8 @@
   .public-menu-page .public-home-prod-actions { margin-top: 9px; }
   .public-menu-page .public-home-promos-grid { gap: 18px; padding: 12px 2px; }
   .public-menu-page .pd-promo-front .public-home-promo-top { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 2px; width: 100%; padding: 0; text-align: left; }
+  /* Mismo tamaño en todos los títulos de promoción: el que le cabe al más largo (antes unos se encogían solos y otros no). */
+  .public-menu-page .pd-promo-front .public-home-promo-title { font-size: 14px; }
   .public-menu-page .pd-promo-front .public-home-promo-price { font-size: 22px; }
   .public-menu-page .pd-promo-front .public-home-promo-add-btn { margin-top: 8px; color: #17100E; background: var(--pd-yellow); box-shadow: 0 4px 0 #7A0A10; }
 
