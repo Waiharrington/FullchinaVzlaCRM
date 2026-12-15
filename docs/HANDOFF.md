@@ -1,5 +1,13 @@
 # Estado y continuidad de FullChinaVzla
 
+## Esqueletos y ventanas del administrador (2026-12-15, sin publicar)
+
+- **Revisado** con sesión de prueba y consultas retenidas/vacías (sin tocar datos reales): las 27 pantallas en 768×1024 (esqueletos) y las ventanas de cada una en 768×1024, 1024×768 y 390×844, con medición de contraste de todo el texto, desbordes y textos cortados.
+- **Esqueletos de página**: ya eran oscuros y coherentes en todas las pantallas; no se tocaron. Las ventanas siguen el modelo único de papel crema con toldo rojo (decisión previa, intacta).
+- **Corregido**: estado vacío (`EmptyState.css`) hereda el color de su superficie (el título salía blanco sobre crema en la ventana «Clientes» del Inicio); texto gris tenue en estados vacíos de Inventario dentro de ventanas (`InventarioV2.css`); esqueleto del Historial de comandas era un bloque negro sobre papel crema, ahora es un fantasma tostado del mismo papel (`Comandas.css`); Nueva compra: el buscador de proveedor cortaba su texto (el botón «Nuevo proveedor» pasa debajo si no cabe) y la fila Tipo/Cantidad/Unidad/Costo da más ancho a Unidad (`ComprasReal.css`).
+- **Sin arreglar a propósito**: botones deshabilitados con letra tenue (indican que falta algo) y días futuros del calendario atenuados.
+- Pendiente: revisar con datos reales (cuenta del dueño) los esqueletos dentro de ventanas con listas largas.
+
 ## /pedir en tablet vertical y horizontal (2026-12-15, sin publicar)
 
 - **Revisado** con capturas reales a 768×1024, 820×1180, 600×960, 1024×768, 1180×820 y 960×600: bienvenida, inicio, menú, detalle del plato, presentaciones, carrito y pasos, revisión, pedido enviado, contacto y registro.

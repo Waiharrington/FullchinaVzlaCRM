@@ -130,6 +130,8 @@ html body .inv-modal-overlay .inv-generate-order-btn:active { translate: 0 4px; 
 html body .inv-modal-overlay :is(.inv-history-row, .inv-movement-item, .inv-portion-row, .inv-alert-modal-item) { border: 2px solid #F0E3D4; border-radius: 16px; color: var(--ink); background: #fff; }
 html body .inv-modal-overlay :is(.inv-history-row strong, .inv-movement-name, .inv-movement-name strong, .inv-portion-name strong, .inv-alert-name) { color: var(--ink); }
 html body .inv-modal-overlay :is(.inv-history-row small, .inv-history-row time, .inv-movement-detail, .inv-movement-time, .inv-portion-name small, .inv-portion-cost, .inv-alert-detail, .inv-empty-state) { color: var(--soft) !important; }
+/* Estado vacío dentro de las ventanas (papel crema): el texto toma el color oscuro de la ventana, no el gris claro del tema oscuro. */
+html body .inv-modal-overlay .inv-empty-state :is(p, small) { color: var(--soft) !important; }
 html body .inv-modal-overlay :is(.inv-history-row > b, .inv-movement-amount, .inv-portion-quantity).positive { color: #14803F; }
 html body .inv-modal-overlay :is(.inv-history-row > b, .inv-movement-amount, .inv-portion-quantity).negative { color: #C10F19; }
 html body .inv-modal-overlay .inv-portion-total { border: 0; border-radius: 16px; color: #fff; background: var(--ink); }

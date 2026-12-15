@@ -19,7 +19,7 @@
 
 .empty-state h3 {
   margin: 0 0 6px;
-  color: var(--text-primary, #fff);
+  color: inherit; /* hereda el color de su superficie: claro sobre oscuro, oscuro sobre crema */
   font-size: 16px;
   font-weight: 800;
   letter-spacing: -0.2px;
@@ -30,7 +30,8 @@
   max-width: 320px;
   font-size: 13px;
   line-height: 1.5;
-  color: var(--text-secondary, #aeaeb2);
+  color: inherit;
+  opacity: 0.72;
 }
 
 .empty-state button {

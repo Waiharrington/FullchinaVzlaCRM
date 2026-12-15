@@ -3865,6 +3865,9 @@
   min-height: 68px;
   border-left: 3px solid #2a2a2e !important;
 }
+/* Dentro de la ventana de papel crema, el esqueleto es un fantasma tostado del mismo papel (no un bloque negro pesado). */
+.fc-skin .cmd-history-skeleton { --fc-skeleton-base: rgba(23, 16, 14, .07); --fc-skeleton-glow: rgba(23, 16, 14, .15); --ui-skeleton-base: rgba(23, 16, 14, .07); --ui-skeleton-glow: rgba(23, 16, 14, .15); }
+.fc-skin .cmd-history-skeleton-row { border: 0 !important; border-left: 3px solid #E4D0BC !important; background: #F6E9D8 !important; box-shadow: none !important; }
 .cmd-history-skeleton-cell { display: grid; gap: 7px; min-width: 0; }
 .cmd-history-skeleton-cell i { display: block; height: 10px; border-radius: 99px; }
 .cmd-history-skeleton-cell.is-time i:first-child { width: 44px; height: 14px; }
