@@ -169,8 +169,8 @@
 /* Tablet vertical: tarjeta flotante con aire y zona segura (antes medía 100dvh dentro de 16px de margen y se salía por abajo). */
 @media (min-width: 600px) and ((max-width: 899px) or (orientation: portrait)) {
   .public-modal-backdrop { padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)) !important; align-items: center; box-sizing: border-box; }
-  .public-modal-backdrop > .public-product-detail-modal { width: min(640px, 100%); max-width: 640px; height: 100%; max-height: 100%; border-radius: 28px; }
-  .ppdm-close { position: fixed; top: calc(max(16px, env(safe-area-inset-top, 0px)) + 14px); right: calc(max(16px, (100vw - 640px) / 2) + 14px); }
+  .public-modal-backdrop > .public-product-detail-modal { width: min(640px, 100%); max-width: 640px; height: 100%; max-height: 100%; border-radius: 28px; border: 2px solid var(--pd-red); box-shadow: 0 0 0 1px rgba(255, 255, 255, .06), 0 0 34px -4px rgba(217, 20, 30, .55), 0 24px 60px rgba(0, 0, 0, .8); }
+  .ppdm-close { position: fixed; top: calc(max(16px, env(safe-area-inset-top, 0px)) + 14px); right: calc(max(16px, (100vw - 640px) / 2) + 14px); box-shadow: 0 4px 16px rgba(0, 0, 0, .55); }
 }
 
 /* Presentaciones con foto completa */
