@@ -137,7 +137,9 @@ html body .prod-modal-overlay .prod-location-btn.active { border-color: var(--in
 html body .prod-modal-overlay .prod-raw-inputs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 html body .prod-modal-overlay :is(.prod-form-field, .prod-calc-item, .prod-batch-meta > div) label { display: block; margin-bottom: 6px; color: var(--ink) !important; font-size: 13px; font-weight: 900; }
 html body .prod-modal-overlay .prod-stock-available-badge { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 12px; border: 0; border-radius: 14px; color: var(--ink); background: #FFF1CC; font-size: 12.5px; font-weight: 700; line-height: 1.4; }
-html body .prod-modal-overlay .prod-stock-available-badge > span:nth-of-type(1) { flex: 1; min-width: 0; }
+html body .prod-modal-overlay .prod-stock-available-badge > span:nth-of-type(1) { flex: 1 1 auto; min-width: 0; }
+/* El aviso de stock insuficiente va en su propia línea: antes partía «Disponible en Almacén» palabra por palabra en teléfono. */
+html body .prod-modal-overlay .prod-stock-available-badge > span:nth-of-type(2) { flex: 1 1 100%; margin-left: 0 !important; padding-left: 19px; }
 html body .prod-modal-overlay .prod-stock-available-badge.low { color: #8E0710; background: #FFE3E0; }
 html body .prod-modal-overlay .prod-stock-available-badge span { color: inherit !important; }
 html body .prod-modal-overlay .prod-calc-head { display: flex; flex-direction: column; gap: 3px; }

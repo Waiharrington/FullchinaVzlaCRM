@@ -294,6 +294,7 @@ html body .cmp-modal-overlay .cmp-modal-total-row .money-ves { color: var(--ligh
 @container cmpm (max-width: 520px) {
   html body .cmp-modal-overlay .cmp-form-grid { grid-template-columns: minmax(0, 1fr); }
   html body .cmp-modal-overlay .cmp-prov-row { flex-direction: column; }
+  html body .cmp-modal-overlay .cmp-prov-row > :first-child { flex: 0 0 auto; }
   html body .cmp-modal-overlay .cmp-ai-options { grid-template-columns: minmax(0, 1fr); }
   html body .cmp-modal-overlay .cmp-ai-option { flex-direction: row; justify-content: flex-start; min-height: 66px; }
 }
