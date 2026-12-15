@@ -247,6 +247,8 @@ html[data-pwa-entry='cliente'] .toast-item .toast-icon { color: var(--pd-red); }
 .pd-fit { display: block; width: 100%; min-width: 0; overflow: hidden; overflow: clip; overflow-clip-margin: 6px; white-space: nowrap; }
 .pd-fit > span { display: inline-block; white-space: nowrap; }
 .pd-fit > .is-narrow { font-stretch: 78%; }
+/* El título nunca puede ser más ancho que su caja: dentro de una cuadrícula o fila se ensanchaba hasta el ancho de su texto, Fit creía que le sobraba espacio y no lo encogía (los títulos de promociones se cortaban). */
+:is(h1, h2, h3, h4, strong, p):has(> .pd-fit) { min-width: 0; max-width: 100%; }
 :is(.public-menu-page, .public-cart-drawer, .public-modal-backdrop, .public-variant-backdrop, .public-protein-removal-backdrop, .public-store-closed-backdrop) :is(h1, h2, h3, h4):not(:has(.pd-fit)) { white-space: nowrap; }
 .customer-stamp-celebration > strong, .customer-profile-page :is(h1, h2):not(:has(.pd-fit)) { text-wrap: balance; }
 .public-home-loyalty-copy > h2, .public-contact-hero-copy > h1, .customer-loyalty-promotion-copy > h2, .public-home-hero-food .public-hero-left > h1 { width: 100%; }

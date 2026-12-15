@@ -282,6 +282,8 @@ html body .cmp-modal-overlay .cmp-modal-total-row .money-ves { color: var(--ligh
 @container cmpm (max-width: 640px) {
   html body .cmp-modal-overlay .cmp-item-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   html body .cmp-modal-overlay .cmp-item-cell--destination { grid-column: 1 / -1; }
+  /* Unidad en fila completa: con media columna el placeholder «Seleccionar…» se cortaba. */
+  html body .cmp-modal-overlay .cmp-item-cell--unit { grid-column: 1 / -1; }
   html body .cmp-modal-overlay .cmp-item-cell--subtotal { grid-column: span 1; }
   html body .cmp-modal-overlay .cmp-src-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   html body .cmp-modal-overlay .cmp-src-grid > :first-child { grid-column: 1 / -1; }
