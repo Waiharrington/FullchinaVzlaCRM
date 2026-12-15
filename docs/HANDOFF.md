@@ -1,5 +1,14 @@
 # Estado y continuidad de FullChinaVzla
 
+## /pedir en tablet vertical y horizontal (2026-12-15, sin publicar)
+
+- **Revisado** con capturas reales a 768×1024, 820×1180, 600×960, 1024×768, 1180×820 y 960×600: bienvenida, inicio, menú, detalle del plato, presentaciones, carrito y pasos, revisión, pedido enviado, contacto y registro.
+- **Detalle del plato (vertical)**: medía el 100 % de la pantalla dentro de un margen de 16 px y se salía por abajo; ahora es una tarjeta flotante (640 px, esquinas suaves, zona segura) con la X alineada. `src/pedir-v2/vitrina.css`.
+- **Presentaciones y «quitar proteína» (vertical)**: pasan de hoja pegada abajo a tarjeta centrada con aire. `vitrina.css`.
+- **Horizontal 900–1180**: el título del héroe ya no toca la foto, el precio «Desde USD x» no toca el borde de la tarjeta y la barra de categorías no parte ni pega nombres (se desliza). `vitrina.css`.
+- **Contacto (vertical)**: la foto llena todo el ancho (antes tenía un borde duro a la derecha). `src/pedir-v2/street.css`.
+- Solo CSS; build, lint y 359 pruebas pasan. Pendiente: perfil con fidelidad ya con sesión iniciada y aviso del food truck, no revisados en tablet por requerir cuenta.
+
 ## Aviso de actualización y food truck del inicio (2026-12-08, publicado)
 - El aviso «Actualizando la app…» se va solo a los 4 s; recarga forzada a los 8 s y sin bucle (no repite en 5 min).
 - Food truck del dashboard (`TruckScene playful`): ya no recorre la calle; cada toque hace un truco (caballito, salto del wok, baile, fuego al wok, vuelo). CSS en `src/pedir-v2/street.css`.
@@ -643,6 +652,7 @@ Se creó y validó el backup `/root/fullchina-backups/fullchinavzla-pre-public-o
 - **Arreglo**: `pedir.html` e `index.html` incluyen un `@media (prefers-color-scheme: dark)` que repite exactamente los mismos colores (no cambia el diseño); sirve de señal para que Samsung Internet use el tema del sitio. Pendiente que el amigo lo confirme en su A14; en versiones viejas del navegador puede no bastar (desactivar el tema oscuro del navegador).
 
 ## Bitácora de Cambios
+* **[2026-12-15]:** revisión de /pedir en tablet (ver sección arriba); solo CSS en `vitrina.css` y `street.css`. Siguiente: probar en un iPad real y, si se aprueba, publicar (requiere autorización).
 * **[2026-12-08]:** avisos con emojis, toasts con sonido, actualización sola con aviso, entrada directa al registrarse y cédula V/E/J. Publicado (commit 17767d2) y migraciones aplicadas en el VPS. Siguiente: probar sonido y avisos en un teléfono real.
 * **[2026-12-08]:** emojis de personas y manos con tono de piel (notificaciones y promoción). Publicado y aplicado con respaldo (`pre_emoji_skin_20261208_172604.dump`). Siguiente: probar avisos en un teléfono real.
 * **[2026-12-08]:** el aviso de actualización se cierra solo y el food truck ya no va en reversa ni sale disparado. Siguiente: publicar y probar en el teléfono.

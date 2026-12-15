@@ -195,3 +195,10 @@
 .pd-trick-fly .pd-fx > i { left: calc(18% + var(--n) * 1.6%); bottom: 18%; width: 9px; height: 20px; border-radius: 50% 50% 50% 50% / 30% 30% 70% 70%; background: linear-gradient(#fff3b0, #ff8a1f 55%, rgba(224, 20, 31, 0)); animation: pd-t-jet .22s calc(var(--n) * .03s) linear 6 alternate; }
 .pd-trick-fly .pd-fx > i:nth-of-type(n+4) { left: calc(70% + (var(--n) - 3) * 1.6%); }
 @keyframes pd-t-jet { from { opacity: .95; transform: scaleY(.7); } to { opacity: .8; transform: translateY(3px) scaleY(1.25); } }
+
+/* Tablet vertical: la foto llena todo el ancho (antes quedaba cortada con un borde duro a la derecha). */
+@media (min-width: 600px) and (max-width: 1279px) and (orientation: portrait) {
+  .pd-street { height: 440px; }
+  .pd-street-photo > span { left: 50%; top: auto; bottom: 0; width: max(100%, 972px); height: auto; transform: translate(calc(-50% + var(--px) * -8px), calc(var(--py) * -5px)); }
+  .pd-truck { width: min(46%, 340px); }
+}

@@ -166,6 +166,12 @@
   /* Sin relleno al terminar la animación: así la X sí queda fija en la pantalla. */
   .public-modal-backdrop > .public-product-detail-modal { animation-fill-mode: backwards; }
 }
+/* Tablet vertical: tarjeta flotante con aire y zona segura (antes medía 100dvh dentro de 16px de margen y se salía por abajo). */
+@media (min-width: 600px) and ((max-width: 899px) or (orientation: portrait)) {
+  .public-modal-backdrop { padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)) !important; align-items: center; box-sizing: border-box; }
+  .public-modal-backdrop > .public-product-detail-modal { width: min(640px, 100%); max-width: 640px; height: 100%; max-height: 100%; border-radius: 28px; }
+  .ppdm-close { position: fixed; top: calc(max(16px, env(safe-area-inset-top, 0px)) + 14px); right: calc(max(16px, (100vw - 640px) / 2) + 14px); }
+}
 
 /* Presentaciones con foto completa */
 .public-variant-options { grid-auto-rows: max-content; }
@@ -305,3 +311,27 @@
   .public-address-search input::placeholder, .public-cart-drawer .public-cart-extras-search input::placeholder { font-size: 12px; }
 }
 .public-menu-page .pd-more { color: #FFC21A; font-size: 12px; font-weight: 700; text-align: left; text-decoration: underline; }
+
+/* ===== Tablet horizontal / pantallas medianas (900–1180): nada pegado ni encimado ===== */
+@media (min-width: 900px) and (max-width: 1180px) and (orientation: landscape) {
+  /* El título del héroe no llega hasta la foto. */
+  .public-menu-page .public-home-hero-food .public-hero-main-title { font-size: clamp(25px, 2.7vw, 31px); }
+  .public-menu-page .public-home-hero-food .public-hero-left { max-width: calc(100% - 44px); padding-right: 8px; }
+  /* Precio con "Desde": cabe en tarjetas angostas sin tocar el borde. */
+  .public-menu-page :is(.public-prod-price, .public-home-prod-price) { font-size: 17px; }
+  .public-menu-page :is(.public-prod-price, .public-home-prod-price) small { margin-right: 2px; }
+  .public-menu-page .public-home-prod-body { padding-inline: 12px; }
+}
+@media (min-width: 900px) and (max-width: 1180px) and (orientation: landscape) {
+  /* Categorías: sin nombres partidos ni pegados; si no caben todas, se deslizan como en el teléfono. */
+  .public-menu-page .public-desktop-main .public-categories-scroll { justify-content: flex-start; gap: 6px; overflow-x: auto; }
+  .public-menu-page .public-desktop-main .public-cat-btn { min-width: 84px; padding: 0 6px; white-space: nowrap; }
+  .public-menu-page .public-desktop-main .public-cat-btn > span { white-space: nowrap; }
+}
+
+/* Tablet vertical: presentaciones y "quitar proteína" flotan al centro con aire (antes eran hojas pegadas abajo con los lados sueltos). */
+@media (min-width: 600px) and ((max-width: 899px) or (orientation: portrait)) {
+  .public-variant-backdrop, .public-protein-removal-backdrop { align-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); box-sizing: border-box; }
+  .public-variant-picker { border-radius: 28px; max-height: calc(100dvh - 32px); animation-name: pd-pop-in; }
+  .public-protein-removal-dialog { border-radius: 28px; max-height: calc(100dvh - 32px); animation-name: pd-pop-in; }
+}
